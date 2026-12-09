@@ -30,3 +30,14 @@ test("login template reuses server data when including the header", () => {
   assert.match(header, /prefetched_boardinfo\s*\?\?/);
   assert.match(header, /prefetched_tokens\s*\?\?/);
 });
+
+test("header loads cbi.js unconditionally for LuCI bootstrap while gating translations on !blank_page", () => {
+  const header = source("ucode/template/themes/aurora/header.ut");
+  const headMatch = header.match(/<head>([\s\S]*?)<\/head>/);
+  assert.ok(headMatch, "header.ut must contain a <head>...</head> block");
+
+  const head = headMatch[1];
+  const pattern =
+    /\{%\s*if\s*\(!blank_page\):\s*%\}\s*<script\s+src="\{\{\s*dispatcher\.build_url\('admin\/translations',\s*dispatcher\.lang\)\s*\}\}"><\/script>\s*\{%\s*endif\s*%\}\s*<script\s+src="\{\{\s*resource\s*\}\}\/cbi\.js"><\/script>/;
+  assert.match(head, pattern);
+});
