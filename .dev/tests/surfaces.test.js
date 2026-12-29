@@ -216,3 +216,22 @@ test("tables get a hairline frame + sunken header, body stays unclipped", () => 
     `first-row corner radius missing: ${firstRow}`,
   );
 });
+
+test("tooltips keep scale-95 to hover containers and uncap rich table bubbles", () => {
+  const tip = read("../src/media/components/_tooltip.css");
+  const base = tip.match(/\.cbi-tooltip\s*\{[\s\S]*?@apply\s+([^;]+);/)?.[1] ?? "";
+  assert.ok(base.includes("max-w-xs"), `plain tooltips lost max-w-xs: ${base}`);
+  assert.ok(
+    !base.includes("scale-95"),
+    `base .cbi-tooltip must not stay stuck at scale-95 for ui.showTooltip: ${base}`,
+  );
+
+  const tableBranch =
+    tip.match(/&:has\(\.table,\s*table\)\s*\{\s*@apply\s+([^;]+);/)?.[1] ?? "";
+  assert.ok(
+    tableBranch.includes("max-w-[calc(100vw-2rem)]") &&
+      tableBranch.includes("overflow-x-auto") &&
+      tableBranch.includes("shadow-xl"),
+    `rich table tooltip branch missing cap/scroll/shadow: ${tableBranch}`,
+  );
+});

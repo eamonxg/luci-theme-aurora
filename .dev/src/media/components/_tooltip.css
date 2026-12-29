@@ -4,8 +4,28 @@
      page's scrollable overflow, so the horizontal scrollbar would survive the
      bubble's disappearance and the page could never snap back. `:hover`
      returns it via `inset-s-auto`; the inset isn't transitioned, so the move
-     is instant while opacity/scale animate. */
-  @apply bg-surface-overlay text-text border-hairline absolute inset-s-[-10000px] z-110 w-max max-w-xs scale-95 rounded-xl border px-3 py-2 text-xs break-normal whitespace-normal opacity-0 shadow-xl transition-[visibility,opacity,scale] duration-150 ease-out;
+     is instant while opacity/scale animate. Keep `scale-95` on the CSS-hover
+     container rule below rather than here: `ui.showTooltip` opens the global
+     `body > .cbi-tooltip` via inline `opacity` alone, so a base `scale-95`
+     would stay stuck at 95%. */
+  @apply bg-surface-overlay text-text border-hairline absolute inset-s-[-10000px] z-110 w-max max-w-xs rounded-xl border px-3 py-2 text-xs break-normal whitespace-normal opacity-0 shadow-xl transition-[visibility,opacity] duration-150 ease-out;
+
+  /* Rich tooltips carrying tabular content (e.g. luci-app-nlbwmon host
+     detail) cannot fit inside max-w-xs: cap to the viewport instead and
+     compact the nested table. Re-applying shadow-xl here also outranks
+     view stylesheets like nlbw.css's `.cbi-tooltip { box-shadow: ... }`. */
+  &:has(.table, table) {
+    @apply max-w-[calc(100vw-2rem)] overflow-x-auto shadow-xl;
+
+    & :is(table.table, .table) {
+      @apply mb-0 text-xs;
+
+      & :is(th, .th, td, .td) {
+        @apply md:px-2 md:py-1.5;
+      }
+    }
+  }
+
   &.error {
     @apply border-hairline bg-danger-surface text-danger;
   }

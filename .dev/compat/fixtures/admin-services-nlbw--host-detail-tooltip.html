@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>compat: nlbwmon host detail tooltip (#107)</title>
+<link rel="stylesheet" href="../../../htdocs/luci-static/aurora/main.css">
+<!-- Subset of applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw.css
+     that display.js injects AFTER main.css at runtime. -->
+<style>
+.pie label {
+  font-weight: bold;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.kpi ul { list-style: none; }
+.kpi li { margin: 10px; display: list-item; }
+.kpi big { font-weight: bold; }
+.head {
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.head .pie {
+  min-width: 200px;
+  padding: 5px;
+  flex: 1 1 30%;
+}
+.cbi-tooltip .head .pie {
+  min-width: 100px;
+}
+.head .kpi {
+  padding: 5px;
+  font-size: smaller;
+  text-align: left;
+  align-self: center;
+  flex: 1 0 33%;
+  min-width: 150px;
+  display: flex;
+  justify-content: center;
+}
+.head .kpi ul { margin: 0; }
+.cbi-tooltip {
+  box-shadow: 0 0 5px #000;
+}
+</style>
+<script>
+  const require = (condition, message) => {
+    if (!condition) throw new Error(message);
+  };
+
+  function openHostDetailTooltip() {
+    const tooltip = document.querySelector("body > .cbi-tooltip");
+    const anchor = document.querySelector('#host-data a[data-col="ip"]');
+    const rect = anchor.getBoundingClientRect();
+    // Mirrors applications/luci-app-nlbwmon/.../display.js renderHostDetail():
+    // wide screens place the bubble to the right of the anchor; <= 992px pins left: 0.
+    tooltip.style.opacity = "1";
+    if (window.innerWidth <= 992) {
+      tooltip.style.top = `${rect.top + rect.height + window.pageYOffset}px`;
+      tooltip.style.left = "0px";
+    } else {
+      tooltip.style.top = `${rect.top + window.pageYOffset}px`;
+      tooltip.style.left = `${rect.left + rect.width + window.pageXOffset}px`;
+    }
+    return tooltip;
+  }
+
+  function checkRichTooltipDesktop() {
+    const tooltip = openHostDetailTooltip();
+    const table = tooltip.querySelector("table.table");
+    const tipRect = tooltip.getBoundingClientRect();
+    const tblRect = table.getBoundingClientRect();
+    const tipStyle = getComputedStyle(tooltip);
+    const tblStyle = getComputedStyle(table);
+    const cellStyle = getComputedStyle(table.querySelector("td.td"));
+
+    require(tipRect.width > 320, `rich tooltip stayed capped at max-w-xs: width=${Math.round(tipRect.width)}`);
+    require(tblRect.left >= tipRect.left - 1 && tblRect.right <= tipRect.right + 1,
+      `nested table overflowed tooltip: table [${Math.round(tblRect.left)}, ${Math.round(tblRect.right)}] vs tooltip [${Math.round(tipRect.left)}, ${Math.round(tipRect.right)}]`);
+    require(tooltip.scrollWidth <= tooltip.clientWidth + 1,
+      `desktop tooltip needed horizontal scroll: ${tooltip.scrollWidth}/${tooltip.clientWidth}`);
+    require(tipStyle.scale === "none", `body > .cbi-tooltip stuck scaled: scale=${tipStyle.scale}`);
+    require(!tipStyle.boxShadow.includes("0px 0px 5px 0px"),
+      `nlbw.css black shadow leaked through: ${tipStyle.boxShadow}`);
+    require(tblStyle.marginBottom === "0px", `nested table kept margin-bottom: ${tblStyle.marginBottom}`);
+    require(tblStyle.fontSize === "12px", `nested table kept large font-size: ${tblStyle.fontSize}`);
+    require(cellStyle.paddingTop === "6px" && cellStyle.paddingLeft === "8px",
+      `nested table cells not compacted on desktop: padding=${cellStyle.padding}`);
+    return true;
+  }
+
+  function checkRichTooltipMobile() {
+    const tooltip = openHostDetailTooltip();
+    const tipRect = tooltip.getBoundingClientRect();
+    const cellStyle = getComputedStyle(tooltip.querySelector("td.td"));
+
+    require(tipRect.right <= window.innerWidth + 1,
+      `mobile tooltip overflowed viewport: right=${Math.round(tipRect.right)} > vw=${window.innerWidth}`);
+    require(tipRect.width <= window.innerWidth - 32 + 1,
+      `mobile tooltip exceeded calc(100vw - 2rem): width=${Math.round(tipRect.width)}`);
+    require(document.documentElement.scrollWidth <= window.innerWidth + 1,
+      `mobile page overflowed horizontally: ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
+    require(cellStyle.paddingTop === "4px" && cellStyle.paddingLeft === "4px",
+      `mobile table card padding was overridden: padding=${cellStyle.padding}`);
+    return true;
+  }
+
+  function checkPlainTooltipUnchanged() {
+    const plain = document.querySelector("body > .cbi-tooltip.plain-probe");
+    const style = getComputedStyle(plain);
+    require(style.maxWidth === "320px", `plain tooltip lost max-w-xs: maxWidth=${style.maxWidth}`);
+    require(style.scale === "none", `plain body tooltip stuck scaled: scale=${style.scale}`);
+
+    const inlineTip = document.querySelector(".cbi-tooltip-container > .cbi-tooltip");
+    const inlineStyle = getComputedStyle(inlineTip);
+    require(inlineStyle.maxWidth === "320px", `inline tooltip lost max-w-xs: maxWidth=${inlineStyle.maxWidth}`);
+    require(inlineStyle.scale === "0.95", `hover container tooltip lost scale-95 resting state: scale=${inlineStyle.scale}`);
+    return true;
+  }
+</script>
+<script type="application/json" id="compat">
+{
+  "ledger": "#107",
+  "viewports": [1280, 390],
+  "checks": [
+    { "js": "checkRichTooltipDesktop()", "viewports": [1280] },
+    { "js": "checkRichTooltipMobile()", "viewports": [390] },
+    { "js": "checkPlainTooltipUnchanged()", "viewports": [1280] }
+  ]
+}
+</script>
+</head>
+<body data-page="admin-services-nlbw">
+<div id="maincontent">
+  <div id="view">
+    <div class="cbi-section">
+      <table class="table" id="host-data">
+        <tr class="tr table-titles">
+          <th class="th left hostname">主机</th>
+          <th class="th right">MAC</th>
+          <th class="th right">连接</th>
+          <th class="th right">下载量 (字节)</th>
+          <th class="th right">下载量 (包)</th>
+          <th class="th right">上传量 (字节)</th>
+          <th class="th right">上传量 (包)</th>
+        </tr>
+        <tr class="tr cbi-rowstyle-1">
+          <td class="td left" data-title="主机"><div>iPhone</div></td>
+          <td class="td right" data-title="MAC"><a href="#6e:b5:2d:49:a6:c7" data-col="ip" data-tooltip="源 IP">6E:B5:2D:49:A6:C7</a></td>
+          <td class="td right" data-title="连接"><a href="#6e:b5:2d:49:a6:c7" data-col="layer7" data-tooltip="协议">539</a></td>
+          <td class="td right" data-title="下载量 (字节)">41.28 MiB</td>
+          <td class="td right" data-title="下载量 (包)">24.03 KP</td>
+          <td class="td right" data-title="上传量 (字节)">3.79 MiB</td>
+          <td class="td right" data-title="上传量 (包)">24.31 KP</td>
+        </tr>
+      </table>
+      <span class="cbi-tooltip-container">
+        ICMP
+        <span class="cbi-tooltip">ICMP with types echo-request, echo-reply</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Global tooltip node owned by luci-base ui.js, populated by nlbwmon display.js renderHostDetail(). -->
+<div class="cbi-tooltip">
+  <div class="head">
+    <div class="pie">
+      <label>下载</label>
+      <canvas id="bubble-pie1" width="100" height="100"></canvas>
+    </div>
+    <div class="pie">
+      <label>上传</label>
+      <canvas id="bubble-pie2" width="100" height="100"></canvas>
+    </div>
+    <div class="kpi">
+      <ul>
+        <li>主机名: <big id="bubble-hostname">iPhone.lan</big></li>
+        <li>厂商: <big id="bubble-vendor">Apple, Inc.</big></li>
+      </ul>
+    </div>
+  </div>
+  <table class="table">
+    <tr class="tr table-titles">
+      <th class="th">源 IP</th>
+      <th class="th">连接.</th>
+      <th class="th">下载量 (字节)</th>
+      <th class="th">下载量 (包)</th>
+      <th class="th">上传量 (字节)</th>
+      <th class="th">上传量 (包)</th>
+    </tr>
+    <tr class="tr cbi-rowstyle-1">
+      <td class="td" data-title="源 IP"><div>192.168.1.132</div></td>
+      <td class="td" data-title="连接.">539</td>
+      <td class="td" data-title="下载量 (字节)">41.28 MiB</td>
+      <td class="td" data-title="下载量 (包)">24.03 KP</td>
+      <td class="td" data-title="上传量 (字节)">3.79 MiB</td>
+      <td class="td" data-title="上传量 (包)">24.31 KP</td>
+    </tr>
+  </table>
+</div>
+
+<!-- Secondary probe for a plain-text ui.showTooltip() bubble (no nested table). -->
+<div class="cbi-tooltip plain-probe" style="top: 20px; left: 20px; opacity: 1;">
+  ▲ Requires update to 1.0.0 — plain text tooltips must stay capped at max-w-xs and full scale.
+</div>
+</body>
+</html>

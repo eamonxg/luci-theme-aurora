@@ -39,9 +39,11 @@ test("production assets stay within raw-transfer budgets", () => {
   // with a two-request limit, retry/timeout handling and data-saver gates.
   assert.ok(router <= 18_432, "router-aurora.js exceeds 18 KiB");
   assert.ok(logo <= 16_000, "logo.svg exceeds 16 KB");
+  // 265K: rich table tooltip cap/compaction in _tooltip.css added ~0.48 KB to
+  // main.css after router prewarm had left 8 B of headroom in 264K.
   assert.ok(
-    main + menu + router + font + logo <= 264_000,
-    "admin assets exceed 264 KB",
+    main + menu + router + font + logo <= 265_000,
+    "admin assets exceed 265 KB",
   );
   assert.ok(login + font + logo <= 55_000, "login assets exceed 55 KB");
 });
