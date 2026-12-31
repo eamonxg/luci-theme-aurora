@@ -330,7 +330,7 @@ return baseclass.extend({
     if (level > 1) return E([]);
 
     if (level === 0) {
-      const navType = document.body?.dataset?.navType || "mega-menu";
+      const navType = document.body?.dataset?.navType || "sidebar";
 
       if (navType === "sidebar") {
         this.renderSidebar(navigationItems || []);

@@ -29,7 +29,7 @@
 - **Custom Background**: Set your own wallpaper for the login page and the admin interface.
 - **Floating Toolbar**: Clickable button icons for quick access to frequently used pages.
 - **Installable (PWA)**: Ships a web app manifest and app icons, so LuCI can be installed to your home screen and launched like a native app.
-- **Customizable**: The [luci-app-aurora-config](https://github.com/eamonxg/luci-app-aurora-config) plugin ships five built-in theme presets and lets you customize Light/Dark color tokens, the navigation layout (Mega Menu, Dropdown, Sidebar), layout density, typography, branding, page backgrounds, and the floating toolbar — plus a theme store to browse and share complete themes.
+- **Customizable**: The [luci-app-aurora-config](https://github.com/eamonxg/luci-app-aurora-config) plugin ships five built-in theme presets and lets you customize Light/Dark color tokens, the navigation layout (Sidebar, Mega Menu, Dropdown), layout density, typography, branding, page backgrounds, and the floating toolbar — plus a theme store to browse and share complete themes.
 
 ## Preview
 

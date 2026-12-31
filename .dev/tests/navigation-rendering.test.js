@@ -641,6 +641,35 @@ test("renders sidebar items when the top menu is missing", () => {
   assert.ok(result instanceof FakeElement);
 });
 
+test("defaults navigation mode to sidebar when nav_type is unset", () => {
+  assert.match(
+    header,
+    /\bconst nav_type = tokens\.nav_type \|\| 'sidebar';/,
+    "header.ut must fall back to sidebar when aurora.theme.nav_type is unset",
+  );
+
+  const menu = loadMenuModule({
+    document: {
+      ...createFakeDocument(),
+      body: { dataset: {} },
+    },
+  });
+  const tree = {
+    children: {
+      status: { title: "Status" },
+    },
+  };
+  const items = [directItem()];
+  let renderedItems = null;
+
+  menu.renderSidebar = (navigationItems) => {
+    renderedItems = navigationItems;
+  };
+
+  menu.renderMainMenu(tree, "admin", 0, items);
+  assert.strictEqual(renderedItems, items);
+});
+
 test("generates stable collision-safe submenu IDs", () => {
   const menu = loadMenuModule();
 

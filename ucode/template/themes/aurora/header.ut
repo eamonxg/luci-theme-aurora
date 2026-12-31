@@ -61,7 +61,7 @@
 			token_css_dark += `--${replace(substr(key, 5), '_', '-')}:${val};`;
 	}
 
-	const nav_type = tokens.nav_type || 'mega-menu';
+	const nav_type = tokens.nav_type || 'sidebar';
 	const toolbar_enabled = tokens.toolbar_enabled ? tokens.toolbar_enabled == '1' : true;
 	const icon_cache_version = tokens.icon_cache_version || '0';
 	const font_css = readfile(`/www${media}/fonts/aurora-font.css`);
