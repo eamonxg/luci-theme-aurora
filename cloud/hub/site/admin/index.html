@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aurora Themes Hub — Admin</title>
+<!-- Root-absolute, not relative. The Worker serves this same document at two
+     URLs: /admin/ (the assets binding's canonical path) and /admin (rewritten
+     to /admin/ on the SUBREQUEST only, so the browser's document URL keeps no
+     trailing slash). A relative "./admin.css" resolves against the document
+     URL, which means /admin/admin.css from one and /admin.css — a 404 — from
+     the other. The module imports inside app.js/views.js/drawer.js/review.js
+     stay relative on purpose: those resolve against the module's own URL
+     (/admin/app.js), which is the same from either entry. -->
+<link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+
+<!-- Both screens are born hidden. Whichever one is right gets shown by the
+     inline bootstrap at the bottom of this file, before the first paint.
+     Marking the login screen visible here instead would show a password box
+     to everyone who is already signed in, on every refresh, for as long as
+     app.js takes to load — see that script's comment. -->
+<div id="login-view" hidden>
+  <h2>Aurora Themes Hub — Admin</h2>
+  <form id="login-form">
+    <input type="password" id="login-token" placeholder="ADMIN_TOKEN" autocomplete="off" />
+    <button type="submit" class="primary">Sign in</button>
+    <div id="login-error"></div>
+  </form>
+</div>
+
+<div id="app-view" hidden>
+  <header class="top">
+    <h1>Aurora Themes Hub — Admin</h1>
+    <nav class="stats" id="stats-bar"></nav>
+    <span class="spacer"></span>
+    <button id="log-btn">日志</button>
+    <button id="logout-btn">退出</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab" data-tab="configs">配置</button>
+    <button class="tab" data-tab="devices">创作者</button>
+    <button class="tab" data-tab="reports">举报</button>
+    <button class="tab" data-tab="notices">通知</button>
+    <button class="tab" data-tab="schemas">Schema 策略</button>
+  </nav>
+
+  <section class="toolbar" id="config-toolbar">
+    <input type="text" id="config-search" placeholder="搜索名字、id 或作者" />
+    <select id="config-status">
+      <option value="all">全部</option>
+      <option value="active">上线中</option>
+      <option value="pending">待审</option>
+      <option value="removed">已下架</option>
+      <option value="reported">被举报</option>
+    </select>
+    <select id="config-sort">
+      <option value="updated">最近更新</option>
+      <option value="new">最新</option>
+      <option value="downloads">下载量</option>
+    </select>
+  </section>
+
+  <section class="toolbar" id="device-toolbar" hidden>
+    <input type="text" id="device-search" placeholder="搜索昵称或 device id" />
+    <select id="device-banned">
+      <option value="all">全部</option>
+      <option value="yes">已封禁</option>
+      <option value="no">未封禁</option>
+    </select>
+  </section>
+
+  <section class="panel-form" id="notice-form-section" hidden>
+    <form id="notice-form" class="form-grid">
+      <label>主题
+        <select name="theme">
+          <option value="aurora">aurora</option>
+          <option value="*">* (全部主题)</option>
+        </select>
+      </label>
+      <label>级别
+        <select name="level">
+          <option value="info">info (仅收件箱)</option>
+          <option value="warning">warning (全局横幅)</option>
+          <option value="critical">critical (全局横幅)</option>
+        </select>
+      </label>
+      <label>受众
+        <select name="audience">
+          <option value="all">all (所有人)</option>
+          <option value="creators">creators (有受影响分享的创作者)</option>
+        </select>
+      </label>
+      <label class="wide">标题 (英文,默认文案)
+        <input type="text" name="title" maxlength="120" required />
+      </label>
+      <div class="wide md-field">
+        <label>正文 (英文,Markdown)
+          <textarea name="body" maxlength="4000" rows="6"></textarea>
+          <span class="muted">支持:段落、# ~ ### 标题、**粗**、*斜*、`行内代码`、``` 代码块、- / 1. 单层列表、> 引用、--- 分隔线、[文字](https://… 或 admin/…);HTML 与图片按原文显示</span>
+        </label>
+        <div class="md-preview" data-preview-for="body" aria-label="正文预览"></div>
+      </div>
+      <label class="wide">链接 (可空;只接受 https 链接,或 admin/ 开头的 LuCI 路径)
+        <input type="text" name="url" maxlength="500" />
+      </label>
+      <label class="wide">zh-cn 标题 (可空)
+        <input type="text" name="zh_title" maxlength="120" />
+      </label>
+      <div class="wide md-field">
+        <label>zh-cn 正文 (可空,Markdown)
+          <textarea name="zh_body" maxlength="4000" rows="6"></textarea>
+          <span class="muted">支持:段落、# ~ ### 标题、**粗**、*斜*、`行内代码`、``` 代码块、- / 1. 单层列表、> 引用、--- 分隔线、[文字](https://… 或 admin/…);HTML 与图片按原文显示</span>
+        </label>
+        <div class="md-preview" data-preview-for="zh_body" aria-label="zh-cn 正文预览"></div>
+      </div>
+      <label>min_schema (可空)
+        <input type="number" name="min_schema" min="1" step="1" />
+      </label>
+      <label>max_schema (可空)
+        <input type="number" name="max_schema" min="1" step="1" />
+      </label>
+      <label>生效时间 (本地时间,可空 = 立即)
+        <input type="datetime-local" name="starts_at" />
+      </label>
+      <label>过期时间 (本地时间,可空 = 不过期)
+        <input type="datetime-local" name="expires_at" />
+      </label>
+      <div class="card-actions wide">
+        <button type="submit" class="primary">发布通知</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="tab-body"><div class="empty">加载中…</div></main>
+
+  <footer class="pager" id="pager" hidden>
+    <button id="prev-page">上一页</button>
+    <span id="page-label"></span>
+    <button id="next-page">下一页</button>
+  </footer>
+</div>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+  <aside class="drawer-panel" id="drawer-panel"></aside>
+</div>
+
+<!-- Runs synchronously, at the end of the body, before the document is first
+     painted and long before app.js executes: a type="module" script is
+     deferred, and app.js only decides which screen to show after it and every
+     module it imports (views.js, drawer.js, and drawer.js's own imports) have
+     been fetched and evaluated. Leaving the initial choice to app.js means one
+     to several frames of the wrong screen — which for an already signed-in
+     operator is a password prompt flashing on every refresh.
+     This only picks the screen; app.js still corrects it from the real answer
+     (a stored token that the server has since rejected lands on 401 and gets
+     bounced back to login by apiFetch).
+     TOKEN_KEY is duplicated from app.js on purpose — it has to be readable
+     before any module loads. pages.test.js fails if the two ever drift. -->
+<script>
+  (function () {
+    var TOKEN_KEY = "aurora_hub_admin_token";
+    var signedIn = false;
+    try {
+      signedIn = Boolean(sessionStorage.getItem(TOKEN_KEY));
+    } catch (err) {
+      // Storage blocked (private mode, third-party cookie rules). Falling
+      // back to the login screen is the honest guess: without storage there
+      // is no session to resume.
+      signedIn = false;
+    }
+    document.getElementById(signedIn ? "app-view" : "login-view").hidden = false;
+  })();
+</script>
+
+<script type="module" src="/admin/app.js"></script>
+</body>
+</html>

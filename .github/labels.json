@@ -1,0 +1,114 @@
+{
+  "labels": [
+    {
+      "name": "bug",
+      "color": "d73a4a",
+      "description": "Confirmed defect or broken behavior in themes, apps, or online services"
+    },
+    {
+      "name": "enhancement",
+      "color": "a2eeef",
+      "description": "New feature, visual polish, or UX improvement"
+    },
+    {
+      "name": "compatibility",
+      "color": "e08228",
+      "description": "Third-party LuCI plugin styling patch, browser, or OpenWrt firmware support"
+    },
+    {
+      "name": "performance",
+      "color": "5319e7",
+      "description": "Router flash/RAM footprint, bundle budget, or runtime latency optimization"
+    },
+    {
+      "name": "documentation",
+      "color": "0075ca",
+      "description": "Improvements or additions to READMEs, architecture docs, or guides"
+    },
+    {
+      "name": "dependencies",
+      "color": "0366d6",
+      "description": "Workspace dependency, OpenWrt SDK container, or GitHub Action updates"
+    },
+    {
+      "name": "security",
+      "color": "b60205",
+      "description": "Vulnerability fix, signing key, CSP, sanitization, or auth hardening"
+    },
+    {
+      "name": "pkg: aurora",
+      "color": "0ea5e9",
+      "description": "themes/luci-theme-aurora — Flagship customizable LuCI theme"
+    },
+    {
+      "name": "pkg: shadcn",
+      "color": "64748b",
+      "description": "themes/luci-theme-shadcn — Minimalist shadcn/ui sidebar LuCI theme"
+    },
+    {
+      "name": "pkg: config",
+      "color": "10b981",
+      "description": "applications/luci-app-aurora-config — Theme Studio, assets & Preset Store"
+    },
+    {
+      "name": "area: devkit",
+      "color": "6366f1",
+      "description": "packages/devkit & packages/tokens — Build pipeline, SPA router & OKLCH engine"
+    },
+    {
+      "name": "area: feed",
+      "color": "0284c7",
+      "description": "cloud/feed & build-luci-package — Signed opkg/apk feed, SDK builder & installer"
+    },
+    {
+      "name": "area: hub",
+      "color": "8b5cf6",
+      "description": "cloud/hub — Themes Hub Worker, D1/R2 storage & /admin console"
+    },
+    {
+      "name": "area: ci",
+      "color": "475569",
+      "description": ".github/workflows — CI gates, release pipelines & repository automation"
+    },
+    {
+      "name": "needs info",
+      "color": "f9d0c4",
+      "description": "Missing version, DOM snapshot, logs, or context required to diagnose"
+    },
+    {
+      "name": "needs reproduction",
+      "color": "ffa500",
+      "description": "Cannot reproduce yet; minimal steps or saved HTML snapshot needed"
+    },
+    {
+      "name": "good first issue",
+      "color": "7057ff",
+      "description": "Well-scoped task suitable for first-time contributors"
+    },
+    {
+      "name": "pr welcome",
+      "color": "008672",
+      "description": "Design agreed upon — community pull requests are welcome"
+    },
+    {
+      "name": "duplicate",
+      "color": "cfd3d7",
+      "description": "This issue or pull request already exists"
+    },
+    {
+      "name": "invalid",
+      "color": "e4e669",
+      "description": "Unrelated, malformed, or spam report"
+    },
+    {
+      "name": "wontfix",
+      "color": "eeeeee",
+      "description": "Out of scope or intentionally not planned"
+    }
+  ],
+  "obsolete": [
+    "accessibility",
+    "help wanted",
+    "question"
+  ]
+}

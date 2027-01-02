@@ -1,0 +1,23 @@
+#!/bin/sh
+# Fake wget: supports optional `-T <sec>` followed by `-qO <dest> <url>`.
+echo "wget $*" >> "$FAKE_LOG"
+[ -z "${FAKE_WGET_FAIL:-}" ] || exit 4
+if [ "${1:-}" = "-T" ]; then
+  shift 2
+fi
+[ "${1:-}" = "-qO" ] || exit 1
+dest=$2
+url=${3:-}
+keys_dir="$(dirname "$0")/../../../keys"
+if [ -n "${FAKE_EMPTY_KEY:-}" ]; then
+  : > "$dest"
+elif [ -n "${FAKE_BAD_KEY:-}" ]; then
+  echo "tampered-key-material" > "$dest"
+else
+  case "$url" in
+    */eamonxg.pem) cp "$keys_dir/eamonxg.pem" "$dest" ;;
+    */eamonxg.pub) cp "$keys_dir/eamonxg.pub" "$dest" ;;
+    *) echo "fake-key-material" > "$dest" ;;
+  esac
+fi
+exit 0

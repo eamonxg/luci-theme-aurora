@@ -1,0 +1,53 @@
+#!/bin/sh
+# Fake apk. Same FAKE_* contract as the fake opkg.
+echo "apk $*" >> "$FAKE_LOG"
+lookup() {
+  for kv in $2; do
+    case "$kv" in "$1="*) echo "${kv#*=}"; return 0 ;; esac
+  done
+  return 1
+}
+has() {
+  for n in $2; do [ "$n" = "$1" ] && return 0; done
+  return 1
+}
+cmd=$1; shift
+case "$cmd" in
+  update)
+    [ -z "${FAKE_UPDATE_FAIL:-}" ] || { echo "apk: update failed" >&2; exit 1; }
+    echo "fetch ok"; exit 0 ;;
+  info)
+    case "$1" in
+      -e)
+        if [ -n "${FAKE_REMOVED_FILE:-}" ] && [ -f "$FAKE_REMOVED_FILE" ] && grep -qxF "$2" "$FAKE_REMOVED_FILE" 2>/dev/null; then
+          exit 0
+        fi
+        has "$2" "$FAKE_INSTALLED" && echo "$2"; exit 0 ;;
+      -L) echo "$2-1.0 contains:"
+          echo "www/luci-static/resources/menu-${2#luci-theme-}.js"
+          echo "www/luci-static/${2#luci-theme-}/cascade.css"; exit 0 ;;
+    esac; exit 0 ;;
+  list)
+    if [ "$1" = "-I" ]; then
+      has "$2" "$FAKE_INSTALLED" || exit 0
+      echo "$2-$(lookup "$2" "$FAKE_INSTALLED_VER" || echo 0.0.0) noarch {$2} (GPL) [installed]"
+    else
+      for kv in $FAKE_AVAIL; do
+        case "$kv" in "$1="*) echo "$1-${kv#*=} noarch {$1} (GPL)" ;; esac
+      done
+    fi; exit 0 ;;
+  version)
+    [ "$1" = "-t" ] || exit 0
+    if [ "$2" = "$3" ]; then echo "="
+    elif [ "$(printf '%s\n%s\n' "$2" "$3" | sort -V | tail -n1)" = "$2" ]; then echo ">"
+    else echo "<"; fi; exit 0 ;;
+  add|upgrade|del)
+    for p in "$@"; do
+      if has "$p" "$FAKE_FAIL"; then echo "apk: $p failed" >&2; exit 1; fi
+      if [ "$cmd" = "del" ] && [ -n "${FAKE_REMOVED_FILE:-}" ]; then
+        printf '%s\n' "$p" >> "$FAKE_REMOVED_FILE"
+      fi
+      echo "Installing $p"
+    done; exit 0 ;;
+esac
+exit 0

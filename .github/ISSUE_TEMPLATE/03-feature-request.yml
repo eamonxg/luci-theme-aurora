@@ -1,0 +1,53 @@
+name: "Feature Request / 功能建议"
+description: "Propose a new capability, UX improvement, or workflow enhancement across the Aurora monorepo / 为主题、配置工作台或在线服务提出新功能与体验优化建议"
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Select one or more packages/areas involved / 选择建议涉及的软件包或模块（可多选）
+      multiple: true
+      options:
+        - "luci-theme-aurora (Aurora LuCI Theme)"
+        - "luci-theme-shadcn (Shadcn LuCI Theme)"
+        - "luci-app-aurora-config (Aurora Config Studio & Preset Store)"
+        - "Package Feed & Installer (openwrt.eamonxg.fun / install.sh)"
+        - "Themes Hub & Online Sharing (themes.eamonxg.fun)"
+        - "Build / OpenWrt SDK / Workspace Tooling (devkit, tokens, CI)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem or Use Case
+      description: |
+        What user workflow or router management pain point does this address?
+        这项建议希望解决什么实际使用痛点或场景需求？
+      placeholder: "When managing my OpenWrt router on ..., I often need to ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: |
+        Describe how the feature should look and behave. Keep embedded router flash/RAM constraints and native-CSS lightweight design in mind.
+        请描述期望的交互体验或技术方案（需兼顾嵌入式路由器闪存体积预算与轻量化原则）。
+      placeholder: "Describe the expected UI, UCI option, or workflow..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Mockups, Alternatives, or Prior Art (optional)
+      description: |
+        Attach sketches, reference links, or alternative workarounds you have considered.
+        如有参考截图、设计草图或相关上游实现链接，欢迎一并附上。
+      placeholder: "Links, screenshots, or alternative approaches..."
+    validations:
+      required: false

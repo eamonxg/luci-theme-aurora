@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="484" viewBox="0 0 840 484" role="img" aria-label="为速度而生">
+  <defs>
+    <clipPath id="canvasClip"><rect x="0" y="0" width="840" height="484" rx="16"/></clipPath>
+    <linearGradient id="auroraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#25DE9C"/>
+      <stop offset="38%" stop-color="#0FCECE"/>
+      <stop offset="72%" stop-color="#1CB7F9"/>
+      <stop offset="100%" stop-color="#516BFC"/>
+    </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea371"/>
+      <stop offset="55%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(37, 222, 156, 0.30)"/>
+      <stop offset="100%" stop-color="rgba(37, 222, 156, 0.30)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(28, 183, 249, 0.24)"/>
+      <stop offset="100%" stop-color="rgba(28, 183, 249, 0.24)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(113, 70, 241, 0.20)"/>
+      <stop offset="100%" stop-color="rgba(113, 70, 241, 0.20)" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="rgba(9, 9, 11, 0.10)"/>
+    </pattern>
+    <linearGradient id="dotFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="dotMask"><rect width="840" height="120" fill="url(#dotFade)"/></mask>
+    <pattern id="ghostHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(107, 110, 120, 0.22)" stroke-width="2"/>
+    </pattern>
+    <filter id="barGlow" x="-20%" y="-150%" width="140%" height="400%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="owrtClip"><rect x="0" y="0" width="24" height="24" rx="6"/></clipPath>
+    <radialGradient id="auLeg" gradientUnits="userSpaceOnUse" cx="557" cy="302" r="426">
+      <stop offset="0" stop-color="#25DE9C"/>
+      <stop offset="0.35" stop-color="#0FCECE"/>
+      <stop offset="0.6" stop-color="#1CB7F9"/>
+      <stop offset="1" stop-color="#7146F1"/>
+    </radialGradient>
+    <radialGradient id="auCrown" gradientUnits="userSpaceOnUse" cx="359" cy="581" r="290">
+      <stop offset="0" stop-color="#5E47EB"/>
+      <stop offset="0.5" stop-color="#1CB7F9"/>
+      <stop offset="1" stop-color="#0FCECE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="auSweep" gradientUnits="userSpaceOnUse" x1="314" y1="666" x2="690" y2="500">
+      <stop offset="0" stop-color="#14C1C6"/>
+      <stop offset="0.44" stop-color="#25DE9C"/>
+      <stop offset="1" stop-color="#5190FF"/>
+    </linearGradient>
+    <path id="auroraArch" d="M314.8 565 L421.4 359 C435.4 332 456.1 292 512 292 C567.9 292 588.6 332 602.6 359 L750.9 645.5 A42.8 42.8 0 0 1 712.8 708 A42.8 42.8 0 0 1 674.8 684.9 L586.9 515 L557.1 517.3 L566.1 495.3 A9 9 0 0 0 570.4 483 L531.6 408.1 A20 20 0 0 0 512 394 A20 20 0 0 0 492.4 408.1 L405.5 576.1 A11 11 0 0 0 419.8 591.1 L414.8 611.1 L327.8 597 Z"/>
+    <path id="auroraWave" d="M291 611 L331 533.7 C310.3 573.7 346 622 411 595 C498 558.9 540 484 616 484 C654 484 676.5 501.9 691.1 530 L711.6 569.7 C687.3 522.7 612 561.1 540 616 C462 675.4 402 708 352 708 C304.7 708 279.1 683.3 279.9 649.7 C280.4 631.5 288.5 615.9 291 611 Z"/>
+    <linearGradient id="emblemBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="emblemRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.8"/>
+    </linearGradient>
+    <radialGradient id="emblemHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boltGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <clipPath id="clip-0-0"><rect x="204" y="144" width="69" height="16" rx="4"/></clipPath>
+    <clipPath id="clip-0-1"><rect x="204" y="316" width="113" height="16" rx="4"/></clipPath>
+    <clipPath id="clip-1-0"><rect x="204" y="144" width="62" height="16" rx="4"/></clipPath>
+    <clipPath id="clip-1-1"><rect x="204" y="316" width="63" height="16" rx="4"/></clipPath>
+    <clipPath id="clip-2-0"><rect x="204" y="144" width="233" height="16" rx="4"/></clipPath>
+    <clipPath id="clip-2-1"><rect x="204" y="316" width="173" height="16" rx="4"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .h-title { font-size: 19px; font-weight: 700; fill: #0b0c0f; letter-spacing: -0.02em; }
+    .h-sub { font-size: 12.5px; fill: #6b6e78; }
+    .tab { font-size: 11.5px; font-weight: 600; fill: #6b6e78; }
+    .tab-on { fill: #0b0c0f; }
+    .c-title { font-size: 13.5px; font-weight: 700; fill: #0b0c0f; }
+    .c-hint { font-size: 12px; fill: #6b6e78; }
+    .name { font-size: 13px; font-weight: 600; fill: #0b0c0f; }
+    .name-base { font-size: 13px; font-weight: 500; fill: #6b6e78; }
+    .ver { font-size: 10.5px; fill: #9a9da8; }
+    .pkg { font-size: 12.5px; font-weight: 600; fill: #0b0c0f; }
+    .val { font-size: 13px; font-weight: 700; fill: #0b0c0f; }
+    .val-base { font-size: 13px; font-weight: 500; fill: #6b6e78; }
+    .slower { font-size: 12px; font-weight: 500; fill: #9a9da8; }
+    .win { font-size: 12px; font-weight: 700; fill: #059669; }
+    .ghost-val { font-size: 10.5px; fill: #9a9da8; }
+    .foot { font-size: 11px; fill: #9a9da8; }
+    .hero-num { font-size: 46px; font-weight: 800; letter-spacing: -0.045em; }
+    .hero-lbl { font-size: 12.5px; font-weight: 600; fill: #6b6e78; }
+    .hero { transform-box: fill-box; transform-origin: 100% 100%; animation: rise 24s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    @keyframes rise { 0%, 1.46% { opacity: 0; transform: translateY(8px) scale(0.92); } 4.38%, 100% { opacity: 1; transform: translateY(0px) scale(1); } }
+    .slot { animation: slot 24s linear infinite both; }
+    .bar { transform-box: fill-box; transform-origin: 0% 50%; animation: grow 24s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    .pop { animation: pop 24s ease-out infinite both; }
+    .shimmer { animation: shimmer 24s ease-in-out infinite both; }
+    .pill { animation: pill 24s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+    .prog { transform-box: fill-box; transform-origin: 0% 50%; animation: prog 8s linear infinite both; }
+    .halo { animation: halo 2.4s ease-in-out infinite; }
+    .spark { transform-box: fill-box; transform-origin: 50% 50%; animation: spark 1.6s ease-in-out infinite; }
+    .drift-a { animation: drift-a 16s ease-in-out infinite alternate; }
+    .drift-b { animation: drift-b 19s ease-in-out infinite alternate; }
+    .drift-c { animation: drift-c 22s ease-in-out infinite alternate; }
+    @keyframes slot { 0% { opacity: 0; } 1.46% { opacity: 1; } 31.88% { opacity: 1; } 33.33% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes grow { 0% { transform: scaleX(0); } 3.54% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
+    @keyframes pop { 0%, 2.29% { opacity: 0; } 3.96%, 100% { opacity: 1; } }
+    @keyframes shimmer { 0%, 4.58% { transform: translateX(-90px); opacity: 0; } 5.21% { opacity: 1; } 10.83% { transform: translateX(480px); opacity: 1; } 11.46%, 100% { transform: translateX(480px); opacity: 0; } }
+    @keyframes pill { 0%, 31.46% { transform: translateX(0px); } 33.33%, 64.79% { transform: translateX(88px); } 66.67%, 98.13% { transform: translateX(176px); } 100% { transform: translateX(0px); } }
+    @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes halo { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @keyframes spark { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.25); opacity: 1; } }
+    @keyframes drift-a { from { transform: translate(0px, 0px); } to { transform: translate(70px, 14px); } }
+    @keyframes drift-b { from { transform: translate(0px, 0px); } to { transform: translate(-60px, 18px); } }
+    @keyframes drift-c { from { transform: translate(0px, 0px); } to { transform: translate(-80px, 10px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#canvasClip)">
+    <rect width="840" height="484" fill="#f5f6f8"/>
+    <ellipse class="drift-a" cx="120" cy="10" rx="300" ry="130" fill="url(#glowA)"/>
+    <ellipse class="drift-b" cx="460" cy="-10" rx="280" ry="110" fill="url(#glowB)"/>
+    <ellipse class="drift-c" cx="780" cy="20" rx="260" ry="120" fill="url(#glowC)"/>
+    <rect width="840" height="120" fill="url(#dots)" mask="url(#dotMask)"/>
+  <g transform="translate(32, 26)">
+    <rect x="0" y="2" width="44" height="44" rx="12" fill="rgba(15, 23, 42, 0.18)"/>
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="url(#emblemBg)" stroke="url(#emblemRim)" stroke-width="1"/>
+    <circle class="halo" cx="22" cy="21" r="17" fill="url(#emblemHalo)"/>
+    <path d="M24.6 7.8L12.2 23.6h8.5l-1.9 12.6 13.0-16.2h-8.4l1.2-12.2z" fill="url(#boltGold)"/>
+    <path d="M24.6 7.8L12.2 23.6h8.5l1.1-5.4 2.8-10.4z" fill="#fef08a" fill-opacity="0.55"/>
+  </g>
+    <text class="h-title" x="90" y="46">为速度而生</text>
+    <text class="h-sub" x="90" y="66">OpenWrt 真机实测 · 对比官方默认主题</text>
+  <g>
+    <rect x="536" y="31" width="272" height="34" rx="10" fill="#eceef1" stroke="#e0e2e7"/>
+    <g class="pill">
+      <rect x="540" y="36" width="88" height="26" rx="7" fill="rgba(16, 24, 40, 0.10)"/>
+      <rect x="540" y="35" width="88" height="26" rx="7" fill="#ffffff" stroke="#d9dce2"/>
+      <rect class="prog" x="554" y="58" width="60" height="1.5" rx="0.75" fill="url(#auroraGrad)"/>
+    </g>
+    <text class="tab" x="584" y="52" text-anchor="middle">IPQ60xx</text>
+    <text class="tab" x="672" y="52" text-anchor="middle">MT7981</text>
+    <text class="tab" x="760" y="52" text-anchor="middle">x86 N100</text>
+  </g>
+    <rect x="16" y="94" width="808" height="344" rx="12" fill="rgba(16, 24, 40, 0.06)"/>
+    <rect x="16" y="92" width="808" height="344" rx="12" fill="#ffffff" stroke="#e6e8ec"/>
+    <line x1="32" y1="262" x2="808" y2="262" stroke="#f0f1f4"/>
+    <text x="32" y="124"><tspan class="c-title">切换页面</tspan><tspan class="c-hint" dx="10">点击菜单 → 新页面可操作</tspan></text>
+    <g transform="translate(32, 140) scale(1.0000)">
+      <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#ffffff" stroke="#e3e5e9"/>
+      <g transform="translate(2.4, 2.2) scale(0.0369) translate(-261, -258)">
+        <use href="#auroraArch" fill="url(#auLeg)"/>
+        <use href="#auroraArch" fill="url(#auCrown)"/>
+        <use href="#auroraWave" fill="url(#auSweep)"/>
+      </g>
+    </g>
+    <text x="66" y="156.5"><tspan class="name">Aurora</tspan><tspan class="ver mono" dx="7">v1.5</tspan></text>
+    <g transform="translate(32, 180) scale(1.0000)">
+      <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#09090b" stroke="#27272a"/>
+      <g transform="scale(0.024)">
+        <path d="M244 625 590 279M461 638 677 420M669 642l90-90" fill="none" stroke="#ffffff" stroke-width="58" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text x="66" y="196.5"><tspan class="name">Shadcn</tspan><tspan class="ver mono" dx="7">v0.7</tspan></text>
+    <g transform="translate(32, 220) scale(1.0000)">
+      <g clip-path="url(#owrtClip)">
+        <g transform="scale(0.24) translate(9, 1)">
+          <path d="m -9 -1h100v100h-100z" fill="#00B5E2"/>
+          <path d="m40.5 50.8a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2m-40.5-33.9 7 6.8a47.5 47.5 0 0 1 67.2 0l7-6.8a57.2 57.2 0 0 0-81.2 0" fill="#fff"/>
+          <path d="m12.5 29.2 6.8 7a30 30 0 0 1 42.6 0l6.8-7a39.7 39.7 0 0 0-56.3 0" fill="#fff"/>
+          <path d="m24.8 41.6 6.8 6.9a12.6 12.6 0 0 1 18 0l6.8-6.9a22.3 22.3 0 0 0-31.6 0" fill="#fff"/>
+          <path d="m64.9 39.7a30.2 30.2 0 1 1-48.7 0l-6.9-7a39.9 39.9 0 1 0 62.5 0z" fill="#002B49"/>
+        </g>
+      </g>
+      <rect x="0.5" y="0.5" width="23" height="23" rx="5.5" fill="none" stroke="#d9dce2" stroke-width="0.9"/>
+    </g>
+    <text x="66" y="236.5"><tspan class="name-base">官方默认</tspan><tspan class="ver mono" dx="7">Bootstrap</tspan></text>
+    <line x1="652" y1="142" x2="652" y2="240" stroke="#f0f1f4" stroke-width="1.5"/>
+    <text x="32" y="296"><tspan class="c-title">打开登录页</tspan><tspan class="c-hint" dx="10">输入网址 → 可以输入密码</tspan></text>
+    <g transform="translate(32, 312) scale(1.0000)">
+      <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#ffffff" stroke="#e3e5e9"/>
+      <g transform="translate(2.4, 2.2) scale(0.0369) translate(-261, -258)">
+        <use href="#auroraArch" fill="url(#auLeg)"/>
+        <use href="#auroraArch" fill="url(#auCrown)"/>
+        <use href="#auroraWave" fill="url(#auSweep)"/>
+      </g>
+    </g>
+    <text x="66" y="328.5"><tspan class="name">Aurora</tspan><tspan class="ver mono" dx="7">v1.5</tspan></text>
+    <g transform="translate(32, 352) scale(1.0000)">
+      <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#09090b" stroke="#27272a"/>
+      <g transform="scale(0.024)">
+        <path d="M244 625 590 279M461 638 677 420M669 642l90-90" fill="none" stroke="#ffffff" stroke-width="58" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text x="66" y="368.5"><tspan class="name">Shadcn</tspan><tspan class="ver mono" dx="7">v0.7</tspan></text>
+    <g transform="translate(32, 392) scale(1.0000)">
+      <g clip-path="url(#owrtClip)">
+        <g transform="scale(0.24) translate(9, 1)">
+          <path d="m -9 -1h100v100h-100z" fill="#00B5E2"/>
+          <path d="m40.5 50.8a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2m-40.5-33.9 7 6.8a47.5 47.5 0 0 1 67.2 0l7-6.8a57.2 57.2 0 0 0-81.2 0" fill="#fff"/>
+          <path d="m12.5 29.2 6.8 7a30 30 0 0 1 42.6 0l6.8-7a39.7 39.7 0 0 0-56.3 0" fill="#fff"/>
+          <path d="m24.8 41.6 6.8 6.9a12.6 12.6 0 0 1 18 0l6.8-6.9a22.3 22.3 0 0 0-31.6 0" fill="#fff"/>
+          <path d="m64.9 39.7a30.2 30.2 0 1 1-48.7 0l-6.9-7a39.9 39.9 0 1 0 62.5 0z" fill="#002B49"/>
+        </g>
+      </g>
+      <rect x="0.5" y="0.5" width="23" height="23" rx="5.5" fill="none" stroke="#d9dce2" stroke-width="0.9"/>
+    </g>
+    <text x="66" y="408.5"><tspan class="name-base">官方默认</tspan><tspan class="ver mono" dx="7">Bootstrap</tspan></text>
+    <line x1="652" y1="314" x2="652" y2="412" stroke="#f0f1f4" stroke-width="1.5"/>
+  <g class="slot" style="animation-delay:0s">
+    <text class="tab tab-on" x="584" y="52" text-anchor="middle">IPQ60xx</text>
+    <g class="hero" style="animation-delay:0.1s">
+      <text class="hero-num mono" x="804" y="198" text-anchor="end" fill="url(#heroGrad)">5.1×</text>
+      <text class="hero-lbl" x="804" y="222" text-anchor="end">比官方默认快</text>
+    </g>
+    <rect class="bar" style="animation-delay:0s" x="204" y="147" width="69" height="14" rx="4" fill="rgba(15, 206, 206, 0.38)" filter="url(#barGlow)"/>
+    <rect class="bar" style="animation-delay:0s" x="204" y="144" width="69" height="16" rx="4" fill="url(#auroraGrad)"/>
+    <g clip-path="url(#clip-0-0)"><rect class="shimmer" style="animation-delay:0s" x="194" y="144" width="80" height="16" fill="url(#shimmerGrad)" opacity="0"/></g>
+    <text class="pop mono val" style="animation-delay:0s" x="283" y="156.5">121 ms</text>
+    <rect class="bar" style="animation-delay:0.08s" x="204" y="184" width="64" height="16" rx="4" fill="#26272b"/>
+    <text class="pop mono val" style="animation-delay:0.08s" x="278" y="196.5">112 ms</text>
+    <g class="pop" style="animation-delay:0.08s"><path class="spark" d="M339.0 185l-4.2 6.2h2.9l-.8 4.8 4.6-6.2h-3l.5-4.8z" fill="#f59e0b"/></g>
+    <rect class="bar" style="animation-delay:0.16s" x="204" y="224" width="330" height="16" rx="4" fill="#dcdee3"/>
+    <text class="pop mono val-base" style="animation-delay:0.16s" x="544" y="236.5">574 ms</text>
+    <g class="hero" style="animation-delay:0.25s">
+      <text class="hero-num mono" x="804" y="370" text-anchor="end" fill="url(#heroGrad)">3.4×</text>
+      <text class="hero-lbl" x="804" y="394" text-anchor="end">比官方默认快</text>
+    </g>
+    <rect class="bar" style="animation-delay:0.15s" x="204" y="319" width="113" height="14" rx="4" fill="rgba(15, 206, 206, 0.38)" filter="url(#barGlow)"/>
+    <rect class="bar" style="animation-delay:0.15s" x="204" y="316" width="113" height="16" rx="4" fill="url(#auroraGrad)"/>
+    <g clip-path="url(#clip-0-1)"><rect class="shimmer" style="animation-delay:0.15s" x="194" y="316" width="80" height="16" fill="url(#shimmerGrad)" opacity="0"/></g>
+    <text class="pop mono val" style="animation-delay:0.15s" x="327" y="328.5">194 ms</text>
+    <rect class="bar" style="animation-delay:0.23s" x="204" y="356" width="98" height="16" rx="4" fill="#26272b"/>
+    <text class="pop mono val" style="animation-delay:0.23s" x="312" y="368.5">170 ms</text>
+    <g class="pop" style="animation-delay:0.23s"><path class="spark" d="M373.0 357l-4.2 6.2h2.9l-.8 4.8 4.6-6.2h-3l.5-4.8z" fill="#f59e0b"/></g>
+    <rect class="bar" style="animation-delay:0.31s" x="204" y="396" width="330" height="16" rx="4" fill="#dcdee3"/>
+    <text class="pop mono val-base" style="animation-delay:0.31s" x="544" y="408.5">569 ms</text>
+  </g>
+  <g class="slot" style="animation-delay:-16s" opacity="0">
+    <text class="tab tab-on" x="672" y="52" text-anchor="middle">MT7981</text>
+    <g class="hero" style="animation-delay:-15.9s">
+      <text class="hero-num mono" x="804" y="198" text-anchor="end" fill="url(#heroGrad)">5.3×</text>
+      <text class="hero-lbl" x="804" y="222" text-anchor="end">比官方默认快</text>
+    </g>
+    <rect class="bar" style="animation-delay:-16s" x="204" y="147" width="62" height="14" rx="4" fill="rgba(15, 206, 206, 0.38)" filter="url(#barGlow)"/>
+    <rect class="bar" style="animation-delay:-16s" x="204" y="144" width="62" height="16" rx="4" fill="url(#auroraGrad)"/>
+    <g clip-path="url(#clip-1-0)"><rect class="shimmer" style="animation-delay:-16s" x="194" y="144" width="80" height="16" fill="url(#shimmerGrad)" opacity="0"/></g>
+    <text class="pop mono val" style="animation-delay:-16s" x="276" y="156.5">75 ms</text>
+    <g class="pop" style="animation-delay:-16s"><path class="spark" d="M329.2 145l-4.2 6.2h2.9l-.8 4.8 4.6-6.2h-3l.5-4.8z" fill="#f59e0b"/></g>
+    <rect class="bar" style="animation-delay:-15.92s" x="204" y="184" width="74" height="16" rx="4" fill="#26272b"/>
+    <text class="pop mono val" style="animation-delay:-15.92s" x="288" y="196.5">89 ms</text>
+    <rect class="bar" style="animation-delay:-15.84s" x="204" y="224" width="330" height="16" rx="4" fill="#dcdee3"/>
+    <text class="pop mono val-base" style="animation-delay:-15.84s" x="544" y="236.5">397 ms</text>
+    <g class="hero" style="animation-delay:-15.75s">
+      <text class="hero-num mono" x="804" y="370" text-anchor="end" fill="url(#heroGrad)">6.9×</text>
+      <text class="hero-lbl" x="804" y="394" text-anchor="end">比官方默认快</text>
+    </g>
+    <rect class="bar" style="animation-delay:-15.85s" x="204" y="319" width="63" height="14" rx="4" fill="rgba(15, 206, 206, 0.38)" filter="url(#barGlow)"/>
+    <rect class="bar" style="animation-delay:-15.85s" x="204" y="316" width="63" height="16" rx="4" fill="url(#auroraGrad)"/>
+    <g clip-path="url(#clip-1-1)"><rect class="shimmer" style="animation-delay:-15.85s" x="194" y="316" width="80" height="16" fill="url(#shimmerGrad)" opacity="0"/></g>
+    <text class="pop mono val" style="animation-delay:-15.85s" x="277" y="328.5">127 ms</text>
+    <rect class="bar" style="animation-delay:-15.77s" x="204" y="356" width="48" height="16" rx="4" fill="#26272b"/>
+    <text class="pop mono val" style="animation-delay:-15.77s" x="262" y="368.5">97 ms</text>
+    <g class="pop" style="animation-delay:-15.77s"><path class="spark" d="M315.2 357l-4.2 6.2h2.9l-.8 4.8 4.6-6.2h-3l.5-4.8z" fill="#f59e0b"/></g>
+    <rect class="bar" style="animation-delay:-15.69s" x="204" y="396" width="330" height="16" rx="4" fill="#dcdee3"/>
+    <text class="pop mono val-base" style="animation-delay:-15.69s" x="544" y="408.5">670 ms</text>
+  </g>
+  <g class="slot" style="animation-delay:-8s" opacity="0">
+    <text class="tab tab-on" x="760" y="52" text-anchor="middle">x86 N100</text>
+    <g class="hero" style="animation-delay:-7.9s">
+      <text class="hero-num mono" x="804" y="198" text-anchor="end" fill="url(#heroGrad)">1.6×</text>
+      <text class="hero-lbl" x="804" y="222" text-anchor="end">比官方默认快</text>
+    </g>
+    <rect class="bar" style="animation-delay:-8s" x="204" y="147" width="233" height="14" rx="4" fill="rgba(15, 206, 206, 0.38)" filter="url(#barGlow)"/>
+    <rect class="bar" style="animation-delay:-8s" x="204" y="144" width="233" height="16" rx="4" fill="url(#auroraGrad)"/>
+    <g clip-path="url(#clip-2-0)"><rect class="shimmer" style="animation-delay:-8s" x="194" y="144" width="80" height="16" fill="url(#shimmerGrad)" opacity="0"/></g>
+    <text class="pop mono val" style="animation-delay:-8s" x="447" y="156.5">65 ms</text>
+    <rect class="bar" style="animation-delay:-7.92s" x="204" y="184" width="212" height="16" rx="4" fill="#26272b"/>
+    <text class="pop mono val" style="animation-delay:-7.92s" x="426" y="196.5">59 ms</text>
+    <g class="pop" style="animation-delay:-7.92s"><path class="spark" d="M479.2 185l-4.2 6.2h2.9l-.8 4.8 4.6-6.2h-3l.5-4.8z" fill="#f59e0b"/></g>
+    <rect class="bar" style="animation-delay:-7.84s" x="204" y="224" width="330" height="16" rx="4" fill="#dcdee3"/>
+    <text class="pop mono val-base" style="animation-delay:-7.84s" x="544" y="236.5">92 ms</text>
+    <g class="hero" style="animation-delay:-7.75s">
+      <text class="hero-num mono" x="804" y="370" text-anchor="end" fill="url(#heroGrad)">1.9×</text>
+      <text class="hero-lbl" x="804" y="394" text-anchor="end">比官方默认快</text>
+    </g>
+    <rect class="bar" style="animation-delay:-7.85s" x="204" y="319" width="173" height="14" rx="4" fill="rgba(15, 206, 206, 0.38)" filter="url(#barGlow)"/>
+    <rect class="bar" style="animation-delay:-7.85s" x="204" y="316" width="173" height="16" rx="4" fill="url(#auroraGrad)"/>
+    <g clip-path="url(#clip-2-1)"><rect class="shimmer" style="animation-delay:-7.85s" x="194" y="316" width="80" height="16" fill="url(#shimmerGrad)" opacity="0"/></g>
+    <text class="pop mono val" style="animation-delay:-7.85s" x="387" y="328.5">46 ms</text>
+    <g class="pop" style="animation-delay:-7.85s"><path class="spark" d="M440.2 317l-4.2 6.2h2.9l-.8 4.8 4.6-6.2h-3l.5-4.8z" fill="#f59e0b"/></g>
+    <rect class="bar" style="animation-delay:-7.77s" x="204" y="356" width="180" height="16" rx="4" fill="#26272b"/>
+    <text class="pop mono val" style="animation-delay:-7.77s" x="394" y="368.5">48 ms</text>
+    <rect class="bar" style="animation-delay:-7.69s" x="204" y="396" width="330" height="16" rx="4" fill="#dcdee3"/>
+    <text class="pop mono val-base" style="animation-delay:-7.69s" x="544" y="408.5">88 ms</text>
+  </g>
+    <text class="foot" x="32" y="462">越短越快 · 标签自动轮播 IPQ60xx / MT7981 / x86 N100 · 原始数据见 docs/benchmarks</text>
+  </g>
+  <rect x="0.5" y="0.5" width="839" height="483" rx="15.5" fill="none" stroke="#e3e5e9"/>
+</svg>

@@ -1,0 +1,73 @@
+name: "Plugin & Firmware Compatibility / 插件与固件适配"
+description: "Report unstyled or broken layout on third-party LuCI apps (luci-app-*) or specific firmware builds / 反馈第三方 LuCI 插件样式错位、深色模式未适配或特定固件兼容问题"
+title: "[compat]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Third-party LuCI packages (`luci-app-*`) often ship custom unlayered CSS or non-standard DOM markup. Providing the **upstream repository URL**, **Light/Dark screenshots**, and **saved HTML / DOM structure** lets us craft a targeted `patches/*.css` adaptation without bloating core theme styles.
+        第三方 LuCI 插件常自带自定义样式或非标 DOM 结构。提供**插件仓库地址**、**亮/暗色截图**及**页面 HTML / DOM 结构**，可帮助我们在不增加核心体积的前提下精准编写适配补丁。
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Which LuCI theme exhibits the compatibility issue? / 需要适配哪款主题？
+      options:
+        - "luci-theme-aurora (Aurora LuCI Theme)"
+        - "luci-theme-shadcn (Shadcn LuCI Theme)"
+        - "Both Themes (luci-theme-aurora & luci-theme-shadcn)"
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-source
+    attributes:
+      label: Third-Party Plugin Name & Source Repository
+      description: |
+        Provide the exact package name (and version) plus its upstream GitHub repository URL or OpenWrt feed name so we can inspect its templates/CSS.
+        请填写第三方插件的完整包名（及版本）与上游 GitHub 仓库地址（若属官方源请注明包名）。
+      placeholder: "e.g. luci-app-qmodem-next v1.2.3 (https://github.com/...)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: visual-issue
+    attributes:
+      label: Visual / Functional Compatibility Details & Screenshots
+      description: |
+        Describe what looks broken (e.g. unreadable dark-mode contrast, clipped table/modal, overridden progress bar) and attach screenshots.
+        请描述具体的错位、遮挡或深色模式对比度异常现象，并附上截图（推荐同时附上亮色与暗色模式对比）。
+      placeholder: "Explain the layout/contrast issue and drag-and-drop screenshots here..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: dom-structure
+    attributes:
+      label: Saved HTML or Problematic DOM Structure
+      description: |
+        In Chrome/Edge/Safari/Firefox, open the problematic LuCI page, press `Cmd+S` (macOS) or `Ctrl+S` (Windows/Linux) to save as HTML (or right-click the broken container in DevTools -> Copy -> Copy outerHTML), and paste or upload it below (strip sensitive data first).
+        在浏览器打开异常页面，按 `Cmd+S` / `Ctrl+S` 保存 HTML 上传，或在开发者工具右键异常节点复制 `outerHTML` 粘贴至下方（注意剔除敏感信息）。
+      placeholder: "Paste outerHTML / inline <style> rules here, or attach a saved .html / .zip file..."
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Theme Version & OpenWrt Firmware
+      description: Installed theme version and OpenWrt / ImmortalWrt build / 当前安装的主题版本与固件版本
+      placeholder: "e.g. luci-theme-aurora 1.5.0-r1 on ImmortalWrt 24.10.4 (opkg)"
+    validations:
+      required: true
+
+  - type: input
+    id: client-env
+    attributes:
+      label: Browser & Viewport (optional)
+      description: Browser version and desktop vs. mobile viewport width / 浏览器版本及桌面端或移动端视口尺寸
+      placeholder: "e.g. Mobile Safari iOS 26 (390px width) / Chrome 142 Desktop"
+    validations:
+      required: false

@@ -1,0 +1,143 @@
+name: Auto Label Issues & PRs
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: labeler-${{ github.event_name }}-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Derive and apply monorepo scope labels
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const wanted = new Set();
+            let targetNumber;
+            let currentLabels = [];
+
+            if (context.payload.issue) {
+              targetNumber = context.payload.issue.number;
+              currentLabels = (context.payload.issue.labels || []).map((l) =>
+                typeof l === "string" ? l : l.name,
+              );
+
+              const body = context.payload.issue.body || "";
+              const match = body.match(/### Affected Component\s+([\s\S]*?)(?=\n### |\s*$)/);
+              const section = match ? match[1] : "";
+
+              if (section.includes("luci-theme-aurora")) wanted.add("pkg: aurora");
+              if (section.includes("luci-theme-shadcn")) wanted.add("pkg: shadcn");
+              if (section.includes("luci-app-aurora-config")) wanted.add("pkg: config");
+              if (section.includes("Package Feed & Installer")) wanted.add("area: feed");
+              if (section.includes("Themes Hub")) wanted.add("area: hub");
+              if (section.includes("Build / OpenWrt SDK / Workspace Tooling")) {
+                wanted.add("area: devkit");
+              }
+            } else if (context.payload.pull_request) {
+              targetNumber = context.payload.pull_request.number;
+              currentLabels = (context.payload.pull_request.labels || []).map((l) =>
+                typeof l === "string" ? l : l.name,
+              );
+
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner,
+                repo,
+                pull_number: targetNumber,
+                per_page: 100,
+              });
+
+              for (const file of files) {
+                const p = file.filename;
+                if (p.startsWith("themes/luci-theme-aurora/")) {
+                  wanted.add("pkg: aurora");
+                } else if (p.startsWith("themes/luci-theme-shadcn/")) {
+                  wanted.add("pkg: shadcn");
+                } else if (p.startsWith("applications/luci-app-aurora-config/")) {
+                  wanted.add("pkg: config");
+                } else if (
+                  p.startsWith("packages/devkit/") ||
+                  p.startsWith("packages/tokens/")
+                ) {
+                  wanted.add("area: devkit");
+                } else if (
+                  p.startsWith("cloud/feed/") ||
+                  p.startsWith(".github/actions/build-luci-package/")
+                ) {
+                  wanted.add("area: feed");
+                } else if (p.startsWith("cloud/hub/")) {
+                  wanted.add("area: hub");
+                } else if (p.startsWith(".github/")) {
+                  wanted.add("area: ci");
+                }
+              }
+
+              if (
+                files.length > 0 &&
+                files.every(
+                  (f) => f.filename.endsWith(".md") || f.filename.startsWith("docs/"),
+                )
+              ) {
+                wanted.add("documentation");
+              }
+
+              const actor = (context.payload.pull_request.user?.login || "").toLowerCase();
+              if (actor === "dependabot[bot]" || actor === "renovate[bot]") {
+                wanted.add("dependencies");
+              }
+            }
+
+            if (!targetNumber || wanted.size === 0) {
+              core.info("No automatic scope labels matched.");
+              return;
+            }
+
+            const existingSet = new Set(currentLabels.map((n) => n.toLowerCase()));
+            const missingOnItem = [...wanted].filter((n) => !existingSet.has(n.toLowerCase()));
+            if (missingOnItem.length === 0) {
+              core.info("All matching scope labels are already applied.");
+              return;
+            }
+
+            const repoLabels = await github.paginate(github.rest.issues.listLabelsForRepo, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+            const repoLabelMap = new Map(
+              repoLabels.map((l) => [l.name.toLowerCase(), l.name]),
+            );
+
+            const toApply = [];
+            for (const label of missingOnItem) {
+              const canonical = repoLabelMap.get(label.toLowerCase());
+              if (canonical) {
+                toApply.push(canonical);
+              } else {
+                core.info(
+                  `Skipping unprovisioned label "${label}" — run "bash .github/scripts/sync-labels.sh" to bootstrap repository labels.`,
+                );
+              }
+            }
+
+            if (toApply.length > 0) {
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number: targetNumber,
+                labels: toApply,
+              });
+              core.info(`Applied labels: ${toApply.join(", ")}`);
+            }

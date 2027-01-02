@@ -1,0 +1,408 @@
+name: Build and Deploy Feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and assemble everything, verify locally, but do not deploy
+        type: boolean
+        default: false
+      allow_same_version:
+        description: Allow overwriting existing feed filenames with new hashes (for intentional same-version rebuilds)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "themes/**"
+      - "applications/**"
+      - "cloud/feed/**"
+      - ".github/actions/build-luci-package/**"
+      - ".github/workflows/deploy-feed.yml"
+  schedule:
+    - cron: "25 19 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feed-pipeline
+  cancel-in-progress: false
+
+jobs:
+  # Check environment secret presence using boolean flags only (no raw secrets
+  # exported into shell env, no repo checkout, and skipped completely on dry_run).
+  check:
+    runs-on: ubuntu-latest
+    if: ${{ !inputs.dry_run }}
+    environment: production
+    outputs:
+      ready: ${{ steps.c.outputs.ready }}
+      feed_host: ${{ steps.c.outputs.feed_host }}
+    steps:
+      - name: Check credentials
+        id: c
+        env:
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+          HAS_USIGN: ${{ secrets.USIGN_PRIVATE_KEY != '' && 'true' || '' }}
+          HAS_APK: ${{ secrets.APK_PRIVATE_KEY != '' && 'true' || '' }}
+          HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'true' || '' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FEED_HOST_VAR" ] || [ -z "$HAS_USIGN" ] || [ -z "$HAS_APK" ] || [ -z "$HAS_CF" ]; then
+            echo "::notice::Signing or Cloudflare credentials are not yet configured in the 'production' environment; skipping feed deployment."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "feed_host=" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "feed_host=$FEED_HOST_VAR" >> "$GITHUB_OUTPUT"
+          fi
+
+  plan:
+    runs-on: ubuntu-latest
+    needs: [check]
+    if: always() && (inputs.dry_run || needs.check.result == 'success')
+    outputs:
+      cells: ${{ steps.p.outputs.cells }}
+      tools: ${{ steps.p.outputs.tools }}
+      proceed: ${{ steps.p.outputs.proceed }}
+      feed_host: ${{ steps.p.outputs.feed_host }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: p
+        env:
+          IS_DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          READY: ${{ inputs.dry_run && 'true' || needs.check.outputs.ready }}
+          FEED_HOST_VAR: ${{ needs.check.outputs.feed_host || vars.FEED_HOST }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$READY" != "true" ]; then
+            {
+              echo "cells=[]"
+              echo "tools=[]"
+              echo "proceed=false"
+              echo "feed_host="
+            } >> "$GITHUB_OUTPUT"
+            echo '{}' > plan.json
+            echo '{}' > live.json
+            exit 0
+          fi
+          if [ -n "$FEED_HOST_VAR" ]; then
+            http_code=$(curl -sS --retry 3 -o live.json -w '%{http_code}' "https://$FEED_HOST_VAR/manifest.json" || echo "000")
+            if [ "$http_code" = "200" ]; then
+              jq -e 'type=="object"' live.json >/dev/null || {
+                echo "::error::https://$FEED_HOST_VAR/manifest.json returned invalid JSON"
+                exit 1
+              }
+            elif [ "$http_code" = "404" ]; then
+              echo "::notice::https://$FEED_HOST_VAR/manifest.json returned HTTP 404; bootstrapping initial feed manifest."
+              echo '{}' > live.json
+            elif [ "$IS_DRY_RUN" = "true" ]; then
+              echo "::warning::Could not fetch https://$FEED_HOST_VAR/manifest.json (HTTP $http_code) during dry_run; proceeding with empty live.json."
+              echo '{}' > live.json
+            else
+              echo "::error::Failed to fetch https://$FEED_HOST_VAR/manifest.json (HTTP $http_code); refusing live deploy with unknown live state."
+              exit 1
+            fi
+          else
+            echo '{}' > live.json
+          fi
+          cloud/feed/scripts/plan.sh cloud/feed/packages.json live.json > plan.json
+          jq . plan.json
+          echo "cells=$(jq -c '[.cells[] | select(.build|length>0)]' plan.json)" >> "$GITHUB_OUTPUT"
+          echo "tools=$(jq -c '[.sdk | to_entries[] | {fmt:.key, sdk:.value}]' plan.json)" >> "$GITHUB_OUTPUT"
+          echo "feed_host=${FEED_HOST_VAR:-feed.dry-run.local}" >> "$GITHUB_OUTPUT"
+          any=$(jq -r .any_changed plan.json)
+          if [ "$EVENT_NAME" = schedule ] && [ "$any" = false ]; then echo "proceed=false"; else echo "proceed=true"; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.p.outputs.proceed == 'true'
+        with:
+          name: plan
+          path: |
+            plan.json
+            live.json
+
+  verify:
+    runs-on: ubuntu-latest
+    needs: plan
+    if: needs.plan.outputs.proceed == 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Rebuild workspace and verify clean tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm run build
+          git diff --exit-code -- packages/ themes/ applications/
+          test -z "$(git status --porcelain -- packages/ themes/ applications/)"
+      - name: Run feed and build-action shell suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash .github/actions/build-luci-package/tests/run.sh
+          bash cloud/feed/tests/run.sh
+      - name: Setup Chrome for browser compatibility tests
+        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1
+        id: chrome
+      - name: Run workspace test suites
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: pnpm test
+
+  tools:
+    runs-on: ubuntu-latest
+    needs: plan
+    if: needs.plan.outputs.proceed == 'true'
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.tools) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: tools-${{ matrix.fmt }}
+          key: feed-tools-${{ matrix.fmt }}-${{ matrix.sdk }}-${{ matrix.sdk == '25.12.5' && 'e916b7cc5558' || (matrix.sdk == '24.10.4' && '40473ed9d60f' || 'unpinned') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: ./.github/actions/build-luci-package
+        with:
+          sdk: ${{ matrix.sdk }}
+          packages: "[]"
+          out: tools-out
+      - if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          FMT: ${{ matrix.fmt }}
+        run: mkdir -p "tools-$FMT" && cp tools-out/.tools/* "tools-$FMT/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tools-${{ matrix.fmt }}
+          path: tools-${{ matrix.fmt }}
+
+  # Isolated build job: NO 'production' environment and NO signing keys exposed
+  # to the SDK container that compiles external feeds.
+  build:
+    name: ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    needs: plan
+    if: needs.plan.outputs.proceed == 'true' && needs.plan.outputs.cells != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.cells) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Rewrite local workspace package specs
+        id: specs
+        shell: bash
+        env:
+          RAW_BUILD: ${{ toJSON(matrix.build) }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          specs=$(jq -c --arg repo "$REPO" --arg url "https://github.com/${REPO}.git" --arg sha "$SHA" '
+            map(
+              if (has("feed") | not) and (.repo == $url or .repo == $repo) and .ref == $sha then
+                { pkg, path: (.subpath // "."), arch, langs }
+              else
+                .
+              end
+            )
+          ' <<<"$RAW_BUILD")
+          echo "packages=$specs" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/build-luci-package
+        with:
+          sdk: ${{ matrix.sdk }}
+          arch: ${{ matrix.arch }}
+          packages: ${{ steps.specs.outputs.packages }}
+          out: art/${{ matrix.id }}
+          index_tools: "false"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cell-${{ matrix.id }}
+          path: art
+
+  # Dry-run assembly & verification: NO 'production' environment and ZERO access
+  # to production private signing keys (uses ephemeral one-shot test keys).
+  dry-run:
+    runs-on: ubuntu-latest
+    needs: [plan, verify, tools, build]
+    if: always() && inputs.dry_run && needs.plan.outputs.proceed == 'true' && needs.verify.result == 'success' && needs.tools.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.build.result == 'success'
+        with:
+          pattern: cell-*
+          path: art
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: tools-*
+          path: tools
+      - name: Assemble, sign with ephemeral keys, and verify dist locally
+        shell: bash
+        env:
+          FEED_HOST_VAR: ${{ needs.plan.outputs.feed_host }}
+          STRICT_VERSION_BUMP: ${{ inputs.allow_same_version && '0' || '1' }}
+          VERIFY_SKIP_HEADERS: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p art cloud/feed/dist
+          chmod +x tools/*/*
+
+          eph="$RUNNER_TEMP/ephemeral-keys"
+          mkdir -p "$eph"
+          chmod 700 "$eph"
+          openssl ecparam -name prime256v1 -genkey -noout -out "$eph/apk.key" 2>/dev/null
+          openssl pkey -in "$eph/apk.key" -pubout -out "$eph/eamonxg.pem" 2>/dev/null
+          tools/tools-opkg/usign -G -s "$eph/usign.sec" -p "$eph/eamonxg.pub" -c "ephemeral dry-run key" >/dev/null 2>&1
+
+          export APK_KEY="$(cat "$eph/apk.key")"
+          export USIGN_KEY="$(cat "$eph/usign.sec")"
+
+          cloud/feed/scripts/sign-apks.sh tools/tools-apk/apk art
+          cloud/feed/scripts/fetch-unchanged.sh plan.json live.json "https://$FEED_HOST_VAR" cache
+          cloud/feed/scripts/assemble.sh plan.json art cache live.json cloud/feed/dist
+          jq -c '[.cells[] | {dir, fmt, target}] | unique | .[]' plan.json | while read -r c; do
+            dir=$(jq -r .dir <<<"$c"); fmt=$(jq -r .fmt <<<"$c"); target=$(jq -r .target <<<"$c")
+            cloud/feed/scripts/index-dir.sh "cloud/feed/dist/$dir" "$fmt" "$target" "tools/tools-$fmt"
+          done
+          cloud/feed/scripts/retain-prev.sh cache cloud/feed/dist
+          cp "$eph/eamonxg.pub" "$eph/eamonxg.pem" cloud/feed/dist/
+          FPR=$(cloud/feed/scripts/usign-fpr.sh cloud/feed/dist/eamonxg.pub)
+          APK_FPR="SHA256:$(openssl pkey -pubin -in cloud/feed/dist/eamonxg.pem -outform DER | openssl dgst -sha256 -binary | openssl base64)"
+          cloud/feed/scripts/gen-manifest.sh cloud/feed/dist "$(jq -r .feed plan.json)" "$(jq -c .sdk plan.json)"
+          cloud/feed/scripts/render-site.sh cloud/feed/site cloud/feed/dist "$FEED_HOST_VAR" "$FPR" "$APK_FPR"
+          find cloud/feed/dist -type f | sort
+
+          python3 -m http.server -d cloud/feed/dist 18080 >/dev/null 2>&1 &
+          srv=$!
+          trap 'kill $srv 2>/dev/null || true' EXIT
+          sleep 1
+          cloud/feed/scripts/verify-feed.sh http://127.0.0.1:18080 apk  snapshots/apk  tools/tools-apk  cloud/feed/dist/eamonxg.pem luci-theme-aurora luci-theme-shadcn luci-app-aurora-config luci-mod-dashboard luci-i18n-dashboard-zh-cn
+          cloud/feed/scripts/verify-feed.sh http://127.0.0.1:18080 opkg snapshots/opkg tools/tools-opkg cloud/feed/dist/eamonxg.pub luci-theme-aurora luci-theme-shadcn luci-app-aurora-config luci-mod-dashboard luci-i18n-dashboard-zh-cn
+          for a in $(jq -r '.arches[]' plan.json); do
+            VERIFY_ARCH="$a" cloud/feed/scripts/verify-feed.sh http://127.0.0.1:18080 apk "snapshots/apk/$a" tools/tools-apk cloud/feed/dist/eamonxg.pem luci-theme-aurora
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dist
+          path: cloud/feed/dist
+
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    needs: [check, plan, verify, tools, build]
+    if: always() && !inputs.dry_run && needs.plan.outputs.proceed == 'true' && needs.verify.result == 'success' && needs.tools.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.build.result == 'success'
+        with:
+          pattern: cell-*
+          path: art
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: tools-*
+          path: tools
+      - name: Normalise artifact layout
+        run: mkdir -p art cloud/feed/dist && chmod +x tools/*/*
+      - name: Sign newly built .apk packages on trusted host
+        env:
+          APK_KEY: ${{ secrets.APK_PRIVATE_KEY }}
+        run: cloud/feed/scripts/sign-apks.sh tools/tools-apk/apk art
+      - name: Reuse unchanged and N-1 rollover files
+        env:
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+        run: cloud/feed/scripts/fetch-unchanged.sh plan.json live.json "https://$FEED_HOST_VAR" cache
+      - name: Assemble
+        env:
+          STRICT_VERSION_BUMP: ${{ inputs.allow_same_version && '0' || '1' }}
+        run: cloud/feed/scripts/assemble.sh plan.json art cache live.json cloud/feed/dist
+      - name: Index and sign
+        env:
+          USIGN_KEY: ${{ secrets.USIGN_PRIVATE_KEY }}
+          APK_KEY: ${{ secrets.APK_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          jq -c '[.cells[] | {dir, fmt, target}] | unique | .[]' plan.json | while read -r c; do
+            dir=$(jq -r .dir <<<"$c"); fmt=$(jq -r .fmt <<<"$c"); target=$(jq -r .target <<<"$c")
+            cloud/feed/scripts/index-dir.sh "cloud/feed/dist/$dir" "$fmt" "$target" "tools/tools-$fmt"
+          done
+      - name: Retain N-1 previous binaries for CDN rollover
+        run: cloud/feed/scripts/retain-prev.sh cache cloud/feed/dist
+      - name: Manifest and site
+        env:
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+        run: |
+          set -euo pipefail
+          cp cloud/feed/keys/eamonxg.pub cloud/feed/keys/eamonxg.pem cloud/feed/dist/
+          FPR=$(cloud/feed/scripts/usign-fpr.sh cloud/feed/keys/eamonxg.pub)
+          APK_FPR="SHA256:$(openssl pkey -pubin -in cloud/feed/keys/eamonxg.pem -outform DER | openssl dgst -sha256 -binary | openssl base64)"
+          cloud/feed/scripts/gen-manifest.sh cloud/feed/dist "$(jq -r .feed plan.json)" "$(jq -c .sdk plan.json)"
+          cloud/feed/scripts/render-site.sh cloud/feed/site cloud/feed/dist "$FEED_HOST_VAR" "$FPR" "$APK_FPR"
+          sed "s/__FEED_HOST__/$FEED_HOST_VAR/g" cloud/feed/wrangler.template.jsonc > cloud/feed/wrangler.jsonc
+          find cloud/feed/dist -type f | sort
+      - name: Verify dist as a device would (local)
+        env:
+          VERIFY_SKIP_HEADERS: "1"
+        run: |
+          set -euo pipefail
+          python3 -m http.server -d cloud/feed/dist 18080 >/dev/null 2>&1 &
+          srv=$!
+          trap 'kill $srv 2>/dev/null || true' EXIT
+          sleep 1
+          cloud/feed/scripts/verify-feed.sh http://127.0.0.1:18080 apk  snapshots/apk  tools/tools-apk  cloud/feed/dist/eamonxg.pem luci-theme-aurora luci-theme-shadcn luci-app-aurora-config luci-mod-dashboard luci-i18n-dashboard-zh-cn
+          cloud/feed/scripts/verify-feed.sh http://127.0.0.1:18080 opkg snapshots/opkg tools/tools-opkg cloud/feed/dist/eamonxg.pub luci-theme-aurora luci-theme-shadcn luci-app-aurora-config luci-mod-dashboard luci-i18n-dashboard-zh-cn
+          for a in $(jq -r '.arches[]' plan.json); do
+            VERIFY_ARCH="$a" cloud/feed/scripts/verify-feed.sh http://127.0.0.1:18080 apk "snapshots/apk/$a" tools/tools-apk cloud/feed/dist/eamonxg.pem luci-theme-aurora
+          done
+      - name: Install Wrangler workspace dependency
+        run: pnpm install --frozen-lockfile --filter themes-hub
+      - name: Deploy
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloud/hub
+          command: deploy --config ../feed/wrangler.jsonc
+      - name: Verify live as a device would
+        env:
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+        run: |
+          set -euo pipefail
+          host="$FEED_HOST_VAR"
+          verify() {
+            cloud/feed/scripts/verify-feed.sh "https://$host" apk  snapshots/apk  tools/tools-apk  cloud/feed/dist/eamonxg.pem luci-theme-aurora luci-theme-shadcn luci-app-aurora-config luci-mod-dashboard luci-i18n-dashboard-zh-cn || return 1
+            cloud/feed/scripts/verify-feed.sh "https://$host" opkg snapshots/opkg tools/tools-opkg cloud/feed/dist/eamonxg.pub luci-theme-aurora luci-theme-shadcn luci-app-aurora-config luci-mod-dashboard luci-i18n-dashboard-zh-cn || return 1
+            for a in $(jq -r '.arches[]' plan.json); do
+              VERIFY_ARCH="$a" cloud/feed/scripts/verify-feed.sh "https://$host" apk "snapshots/apk/$a" tools/tools-apk cloud/feed/dist/eamonxg.pem luci-theme-aurora || return 1
+            done
+          }
+          for i in $(seq 1 12); do
+            verify && exit 0
+            echo "live verify attempt $i failed; retrying in 15s for edge rollover"
+            sleep 15
+          done
+          verify

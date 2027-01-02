@@ -1,0 +1,98 @@
+name: Build LuCI packages
+description: Build a set of packages in an official OpenWrt SDK image and emit a directory with metadata
+inputs:
+  sdk:
+    description: OpenWrt SDK version, e.g. 25.12.5, 24.10.4 or main
+    required: true
+  arch:
+    description: Package architecture, e.g. x86_64 or aarch64_cortex-a53
+    required: false
+    default: x86_64
+  packages:
+    description: JSON array of package specs (pkg + path|repo[+subpath][+ref][+feed], arch, langs)
+    required: true
+  feed_name:
+    description: Name of the src-link feed the local/repo packages are built from
+    required: false
+    default: eamonxg
+  out:
+    description: Directory (relative to the workspace) to place the built packages in
+    required: false
+    default: out
+  image:
+    description: SDK image repository
+    required: false
+    default: ghcr.io/openwrt/sdk
+  index_tools:
+    description: Also export apk/usign and the index scripts under <out>/.tools
+    required: false
+    default: "true"
+outputs:
+  pkg_type:
+    description: apk or ipk, as decided by the SDK
+    value: ${{ steps.done.outputs.pkg_type }}
+  arch:
+    description: The architecture that was built
+    value: ${{ inputs.arch }}
+  out:
+    description: The output directory
+    value: ${{ inputs.out }}
+runs:
+  using: composite
+  steps:
+    - name: Validate and materialise sources
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        PACKAGES: ${{ inputs.packages }}
+      run: |
+        set -euo pipefail
+        WORK="$RUNNER_TEMP/blp-work"; rm -rf "$WORK"; mkdir -p "$WORK"
+        printf '%s' "$PACKAGES" | bash "$ACTION_PATH/scripts/validate-spec.sh" > "$WORK/spec.norm.json"
+        bash "$ACTION_PATH/scripts/materialize.sh" "$WORK/spec.norm.json" "$WORK"
+        echo "WORK=$WORK" >> "$GITHUB_ENV"
+
+    - name: Build in OpenWrt SDK container (signing keys isolated on host)
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        IMAGE: ${{ inputs.image }}
+        ARCH: ${{ inputs.arch }}
+        SDK: ${{ inputs.sdk }}
+        FEED_NAME: ${{ inputs.feed_name }}
+        INDEX_TOOLS: ${{ inputs.index_tools }}
+      run: |
+        set -euo pipefail
+        IMG="${IMAGE}:${ARCH}-${SDK}"
+        # Pin official OpenWrt release SDK images to immutable OCI digests.
+        case "$IMG" in
+          ghcr.io/openwrt/sdk:x86_64-25.12.5)
+            IMG="ghcr.io/openwrt/sdk@sha256:e916b7cc555890bdc4725c926e139b888294f0c8f56561b88d8da3a6348616a2"
+            ;;
+          ghcr.io/openwrt/sdk:x86_64-24.10.4)
+            IMG="ghcr.io/openwrt/sdk@sha256:40473ed9d60fb79c4049204c6eb631b6bc2b89c6c2793bcd19c7e51388c42647"
+            ;;
+        esac
+        docker pull -q "$IMG"
+        sudo chown -R 1000:1000 "$WORK"
+        docker run --rm \
+          -v "$WORK:/work" \
+          -v "$ACTION_PATH/entrypoint.sh:/entrypoint.sh:ro" \
+          -v "$ACTION_PATH/scripts:/scripts:ro" \
+          -e ARCH="$ARCH" -e SDK="$SDK" \
+          -e FEED_NAME="$FEED_NAME" -e INDEX_TOOLS="$INDEX_TOOLS" \
+          "$IMG" bash /entrypoint.sh
+        sudo chown -R "$(id -u):$(id -g)" "$WORK"
+
+    - name: Stage output
+      id: done
+      shell: bash
+      env:
+        OUT_DIR: ${{ inputs.out }}
+      run: |
+        set -euo pipefail
+        rm -rf "$OUT_DIR"; mkdir -p "$(dirname "$OUT_DIR")"
+        cp -R "$WORK/out" "$OUT_DIR"
+        pkg_type=$(sed 's/^pkg_type=//' "$OUT_DIR/.pkg_type")
+        echo "pkg_type=$pkg_type" >> "$GITHUB_OUTPUT"
+        echo "== $OUT_DIR =="; ls -la "$OUT_DIR"

@@ -1,0 +1,127 @@
+name: "Bug Report / 缺陷反馈"
+description: "Report a defect in LuCI themes, Aurora Config Studio, signed package feed, or Themes Hub / 反馈主题、配置工作台、签名软件源或预设中心的缺陷"
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! For **third-party LuCI plugin styling issues** (`luci-app-*`), consider using the dedicated **Plugin & Firmware Compatibility** form so we receive the required DOM snapshot right away.
+        感谢反馈！若问题仅出现在**第三方 LuCI 插件页面**的排版或样式适配上，建议优先使用 **Plugin & Firmware Compatibility** 模板提交 DOM 快照。
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight Checks
+      description: Please verify before submitting / 提交前请先确认以下事项
+      options:
+        - label: "I searched existing Issues to avoid duplicates / 已检索现有 Issue，确认未重复提交"
+          required: true
+        - label: "I hard-refreshed browser cache (`Cmd+Shift+R` / `Ctrl+F5`) after upgrading packages / 升级包后已强制刷新浏览器缓存"
+          required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Select the package or online service where the bug occurs (auto-tagged by triage) / 选择问题所属的软件包或在线服务
+      options:
+        - "luci-theme-aurora (Aurora LuCI Theme)"
+        - "luci-theme-shadcn (Shadcn LuCI Theme)"
+        - "luci-app-aurora-config (Aurora Config Studio & Preset Store)"
+        - "Both Themes (luci-theme-aurora & luci-theme-shadcn)"
+        - "Package Feed & Installer (openwrt.eamonxg.fun / install.sh)"
+        - "Themes Hub & Online Sharing (themes.eamonxg.fun)"
+        - "Build / OpenWrt SDK / Workspace Tooling (devkit, tokens, CI)"
+    validations:
+      required: true
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Package Version(s) / Commit
+      description: |
+        Check on your router with `apk list -I | grep -E 'aurora|shadcn'` or `opkg list-installed | grep -E 'aurora|shadcn'`.
+        请在路由器终端执行上述命令查看已安装版本号（或填写源码编译的 Git Commit SHA）。
+      placeholder: "e.g. luci-theme-aurora 1.5.0-r1, luci-app-aurora-config 1.3.0-r1 (or commit 199326f)"
+    validations:
+      required: true
+
+  - type: input
+    id: openwrt-version
+    attributes:
+      label: OpenWrt / Firmware Version & Architecture
+      description: |
+        Include distro, release/snapshot version, package manager (`opkg` / `apk`), and target arch if relevant.
+        请填写固件发行版与版本号、包管理器（`opkg` 或 `apk`）及设备架构。
+      placeholder: "e.g. OpenWrt 24.10.4 x86_64 (opkg) / OpenWrt 25.12.5 aarch64_cortex-a53 (apk)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-source
+    attributes:
+      label: Installation Method
+      description: How was the package installed? / 该软件包通过何种方式安装？
+      options:
+        - "Official Aurora Feed / install.sh (openwrt.eamonxg.fun)"
+        - "GitHub Releases (.apk / .ipk manual install)"
+        - "Compiled from OpenWrt Source Feed (src-git / SDK)"
+        - "Pre-installed in Third-Party Firmware"
+    validations:
+      required: false
+
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Describe the Bug
+      description: |
+        Clearly explain what happened vs. what you expected, and drag-and-drop screenshots or screen recordings here.
+        请清晰描述实际现象与预期行为，并尽量附上截图或录屏。
+      placeholder: "Describe the issue and attach screenshots if applicable..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal step-by-step instructions to trigger the bug / 触发该问题的最小复现步骤
+      placeholder: |
+        1. Navigate to 'System -> Aurora Config' (or run `...`)
+        2. Click '...'
+        3. Observe '...'
+    validations:
+      required: false
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: DOM Snapshot / Console or Terminal Logs (optional)
+      description: |
+        - **UI / Layout bugs**: Press `Cmd+S` (macOS) or `Ctrl+S` (Windows/Linux) to save the page HTML and attach it, or paste the relevant DOM structure & browser DevTools Console errors.
+        - **Config / Feed / CLI bugs**: Paste terminal output, `ubus call luci.aurora ...` reply, or `/etc/config/aurora` snippet (redact private tokens/IPs).
+        UI 异常请保存上传页面 HTML 或粘贴相关 DOM 与浏览器控制台报错；配置或安装异常请粘贴终端输出（注意脱敏公网 IP 或密钥）。
+      placeholder: "Paste console errors, ubus/rpcd output, or DOM snippet, or drag-and-drop a saved .html file..."
+    validations:
+      required: false
+
+  - type: input
+    id: plugin-source
+    attributes:
+      label: Third-Party Plugin Package / Repo (optional)
+      description: |
+        If the bug only happens inside a third-party LuCI plugin page, provide its package name or GitHub repository URL.
+        若问题发生在第三方 LuCI 插件页，请提供完整包名或上游 GitHub 仓库地址以便安装复现。
+      placeholder: "e.g. luci-app-openclash / https://github.com/owner/luci-app-xxx"
+    validations:
+      required: false
+
+  - type: input
+    id: client-env
+    attributes:
+      label: Browser & OS (optional)
+      description: Client browser vendor/version and operating system / 访问后台所使用的浏览器名称、版本与操作系统
+      placeholder: "e.g. Chrome 142 on macOS 15.4 / Safari on iOS 26 / Firefox 136 on Windows 11"
+    validations:
+      required: false

@@ -1,0 +1,78 @@
+/snapshots/opkg/:file.ipk
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=3600, no-transform
+
+/snapshots/opkg/:arch/*.ipk
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=3600, no-transform
+
+/snapshots/apk/:file.apk
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=3600, no-transform
+
+/snapshots/apk/:arch/*.apk
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=3600, no-transform
+
+/snapshots/opkg/Packages
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/Packages.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/Packages.sig
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/:arch/Packages
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/:arch/Packages.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/:arch/Packages.sig
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/index.json
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/opkg/:arch/index.json
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/apk/packages.adb
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/apk/:arch/packages.adb
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/apk/index.json
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/snapshots/apk/:arch/index.json
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+
+/manifest.json
+  Cache-Control: public, max-age=30, must-revalidate, no-transform
+  # Read cross-origin by luci-app-aurora-config: the settings page compares the
+  # installed version against this manifest from the browser, so the router
+  # itself never has to reach the network to know an update exists.
+  Access-Control-Allow-Origin: *
+
+/
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+
+/install.sh
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=300, must-revalidate
+
+/uninstall.sh
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=604800

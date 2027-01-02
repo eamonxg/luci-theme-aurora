@@ -1,0 +1,58 @@
+name: Rollback Themes Hub
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hub-prod
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Check deployment credentials
+        env:
+          HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HUB_HOST_VAR: ${{ vars.HUB_HOST }}
+          HUB_D1_VAR: ${{ vars.HUB_D1_ID }}
+        run: |
+          if [ -z "$HAS_CF" ] || [ -z "$HUB_HOST_VAR" ] || [ -z "$HUB_D1_VAR" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN, HUB_HOST, or HUB_D1_ID is not configured in the 'production' environment."
+            exit 1
+          fi
+      - name: Install Wrangler workspace dependency
+        run: pnpm install --frozen-lockfile --filter themes-hub
+      - name: Render wrangler config
+        env:
+          HUB_HOST_VAR: ${{ vars.HUB_HOST }}
+          HUB_D1_VAR: ${{ vars.HUB_D1_ID }}
+        run: cloud/hub/scripts/render-config.sh "$HUB_HOST_VAR" "$HUB_D1_VAR"
+      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloud/hub
+          command: rollback --message "manual rollback" --yes --config wrangler.jsonc
+      - name: Post-rollback smoke
+        env:
+          HUB_HOST_VAR: ${{ vars.HUB_HOST }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 6); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$HUB_HOST_VAR/api/v1/ping" || true)
+            [ "$code" = 200 ] && { echo "rollback smoke OK"; exit 0; }
+            sleep 5
+          done
+          echo "::error::Post-rollback smoke check failed (HTTP $code)"
+          exit 1

@@ -1,0 +1,384 @@
+name: Release LuCI Package
+
+on:
+  push:
+    tags: ["luci-*-v*"]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: LuCI package to release using its current Makefile PKG_VERSION
+        required: true
+        type: choice
+        options:
+          - luci-theme-aurora
+          - luci-theme-shadcn
+          - luci-app-aurora-config
+      tag:
+        description: Optional existing tag override to rebuild (e.g. luci-theme-aurora-v1.5.0); leave empty to release <package>-v<PKG_VERSION>
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.package || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      sha: ${{ steps.meta.outputs.sha }}
+      pkg: ${{ steps.meta.outputs.pkg }}
+      ver: ${{ steps.meta.outputs.ver }}
+      subpath: ${{ steps.meta.outputs.subpath }}
+      langs: ${{ steps.meta.outputs.langs }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve target commit, tag, and package Makefile
+        id: meta
+        shell: bash
+        env:
+          INPUT_PKG: ${{ inputs.package }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force --quiet origin || true
+
+          subpath_for() {
+            case "$1" in
+              theme) echo "themes/$2" ;;
+              app)   echo "applications/$2" ;;
+              mod)   echo "modules/$2" ;;
+              proto) echo "protocols/$2" ;;
+              *) echo "::error::Unsupported LuCI category '$1'" >&2; exit 1 ;;
+            esac
+          }
+
+          target_ref="HEAD"
+          if [ "$REF_TYPE" = "tag" ]; then
+            tag="$REF_NAME"
+            if ! git rev-parse -q --verify "refs/tags/$tag^{commit}" >/dev/null; then
+              echo "::error::Tag 'refs/tags/$tag' does not exist"
+              exit 1
+            fi
+            target_ref="refs/tags/$tag"
+          elif [ -n "$INPUT_TAG" ]; then
+            pkg="$INPUT_PKG"
+            if [[ ! "$pkg" =~ ^luci-(theme|app|mod|proto)-[a-z0-9-]+$ ]]; then
+              echo "::error::Invalid package name '$pkg'"
+              exit 1
+            fi
+            tag="$(printf '%s' "$INPUT_TAG" | tr -d '[:space:]')"
+            if [[ "$tag" != "${pkg}-v"* ]]; then
+              echo "::error::Tag '$tag' does not match '${pkg}-v*'"
+              exit 1
+            fi
+            if [[ ! "$tag" =~ ^luci-(theme|app|mod|proto)-[a-z0-9-]+-v[0-9]+\.[0-9]+\.[0-9]+([-_][0-9A-Za-z._-]+)?$ ]]; then
+              echo "::error::Tag '$tag' does not match <pkg>-v<semver>"
+              exit 1
+            fi
+            if ! git rev-parse -q --verify "refs/tags/$tag^{commit}" >/dev/null; then
+              echo "::error::Tag 'refs/tags/$tag' does not exist in repository"
+              exit 1
+            fi
+            target_ref="refs/tags/$tag"
+          else
+            pkg="$INPUT_PKG"
+            if [[ ! "$pkg" =~ ^luci-(theme|app|mod|proto)-[a-z0-9-]+$ ]]; then
+              echo "::error::Invalid package name '$pkg'"
+              exit 1
+            fi
+            subpath="$(subpath_for "${BASH_REMATCH[1]}" "$pkg")"
+            [ -f "$subpath/Makefile" ] || { echo "::error::Missing $subpath/Makefile"; exit 1; }
+            mk_ver="$(sed -n 's/^PKG_VERSION:=//p' "$subpath/Makefile" | head -n1 | tr -d '[:space:]')"
+            [ -n "$mk_ver" ] || { echo "::error::Empty PKG_VERSION in $subpath/Makefile"; exit 1; }
+            tag="${pkg}-v${mk_ver}"
+            if git rev-parse -q --verify "refs/tags/$tag^{commit}" >/dev/null; then
+              target_ref="refs/tags/$tag"
+            fi
+          fi
+
+          if [[ ! "$tag" =~ ^(luci-(theme|app|mod|proto)-[a-z0-9-]+)-v([0-9]+\.[0-9]+\.[0-9]+([-_][0-9A-Za-z._-]+)?)$ ]]; then
+            echo "::error::Tag '$tag' does not match <pkg>-v<semver>"
+            exit 1
+          fi
+          pkg="${BASH_REMATCH[1]}"
+          cat_kind="${BASH_REMATCH[2]}"
+          ver="${BASH_REMATCH[3]}"
+          prerel_suffix="${BASH_REMATCH[4]:-}"
+          subpath="$(subpath_for "$cat_kind" "$pkg")"
+
+          target_dir="$RUNNER_TEMP/target-src"
+          rm -rf "$target_dir"
+          git worktree add -q --detach "$target_dir" "$target_ref"
+
+          [ -f "$target_dir/$subpath/Makefile" ] || { echo "::error::Missing $subpath/Makefile at $target_ref"; exit 1; }
+          mk_ver="$(sed -n 's/^PKG_VERSION:=//p' "$target_dir/$subpath/Makefile" | head -n1 | tr -d '[:space:]')"
+          if [ "$mk_ver" != "$ver" ]; then
+            echo "::error::Tag version '$ver' != $subpath/Makefile PKG_VERSION '$mk_ver'"
+            exit 1
+          fi
+
+          sha="$(git -C "$target_dir" rev-parse HEAD)"
+          if [ -n "$prerel_suffix" ]; then prerelease="true"; else prerelease="false"; fi
+
+          langs='[]'
+          if [ -d "$target_dir/$subpath/po" ]; then
+            mapped=()
+            for d in "$target_dir/$subpath"/po/*/; do
+              [ -d "$d" ] || continue
+              raw=$(basename "$d")
+              [ "$raw" = "templates" ] && continue
+              case "$raw" in
+                zh_Hans) code="zh-cn" ;;
+                zh_Hant) code="zh-tw" ;;
+                pt_BR)   code="pt-br" ;;
+                nb_NO)   code="no" ;;
+                bn_BD)   code="bn" ;;
+                *)       code=$(printf '%s' "$raw" | tr '_' '-' | tr '[:upper:]' '[:lower:]') ;;
+              esac
+              mapped+=("$code")
+            done
+            if [ "${#mapped[@]}" -gt 0 ]; then
+              langs=$(printf '%s\n' "${mapped[@]}" | sort -u | jq -R . | jq -sc .)
+            fi
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "sha=$sha"
+            echo "pkg=$pkg"
+            echo "ver=$ver"
+            echo "subpath=$subpath"
+            echo "langs=$langs"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+
+  # Extract host signing binaries (apk, usign) in clean SDK containers with
+  # packages: "[]" so writable package compilation jobs never supply signing tools.
+  tools:
+    name: Signing Tools (${{ matrix.fmt }} / SDK ${{ matrix.sdk }})
+    needs: parse
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fmt: apk
+            sdk: "25.12.5"
+            bin: apk
+          - fmt: opkg
+            sdk: "24.10.4"
+            bin: usign
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - id: cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: tools-${{ matrix.fmt }}
+          key: feed-tools-${{ matrix.fmt }}-${{ matrix.sdk }}-${{ matrix.sdk == '25.12.5' && 'e916b7cc5558' || (matrix.sdk == '24.10.4' && '40473ed9d60f' || 'unpinned') }}
+
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: ./.github/actions/build-luci-package
+        with:
+          sdk: ${{ matrix.sdk }}
+          packages: "[]"
+          out: tools-out
+          index_tools: "true"
+
+      - if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          FMT: ${{ matrix.fmt }}
+          BIN: ${{ matrix.bin }}
+        run: |
+          set -euo pipefail
+          mkdir -p "tools-$FMT"
+          cp tools-out/.tools/* "tools-$FMT/"
+          [ -x "tools-$FMT/$BIN" ]
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sign-tools-${{ matrix.fmt }}
+          path: tools-${{ matrix.fmt }}/${{ matrix.bin }}
+
+  build:
+    name: Build (${{ matrix.fmt }} / SDK ${{ matrix.sdk }})
+    needs: parse
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fmt: apk
+            sdk: "25.12.5"
+          - fmt: ipk
+            sdk: "24.10.4"
+    steps:
+      - name: Checkout trusted release tooling
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout target package source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.parse.outputs.sha }}
+          path: target-src
+
+      - name: Encode package spec JSON
+        id: spec
+        shell: bash
+        env:
+          PKG: ${{ needs.parse.outputs.pkg }}
+          SUBPATH: ${{ needs.parse.outputs.subpath }}
+          LANGS_JSON: ${{ needs.parse.outputs.langs }}
+        run: |
+          set -euo pipefail
+          spec=$(jq -nc --arg p "$PKG" --arg s "target-src/$SUBPATH" --argjson l "$LANGS_JSON" '[{pkg:$p, path:$s, langs:$l}]')
+          echo "json=$spec" >> "$GITHUB_OUTPUT"
+
+      - uses: ./.github/actions/build-luci-package
+        with:
+          sdk: ${{ matrix.sdk }}
+          packages: ${{ steps.spec.outputs.json }}
+          out: out-${{ matrix.fmt }}
+          index_tools: "false"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pkg-${{ matrix.fmt }}
+          path: |
+            out-${{ matrix.fmt }}/*.apk
+            out-${{ matrix.fmt }}/*.ipk
+            out-${{ matrix.fmt }}/build-info.json
+
+  release:
+    needs: [parse, tools, build]
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: release-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout trusted release tooling
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout target package source history for release notes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.parse.outputs.sha }}
+          path: target-src
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: pkg-*
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: sign-tools-*
+          path: sign-tools
+          merge-multiple: true
+
+      - name: Sign release .apk packages and SHA256SUMS on trusted host
+        shell: bash
+        env:
+          APK_KEY: ${{ secrets.APK_PRIVATE_KEY }}
+          USIGN_KEY: ${{ secrets.USIGN_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APK_KEY:-}" ] || [ -z "${USIGN_KEY:-}" ]; then
+            echo "::error::APK_PRIVATE_KEY and USIGN_PRIVATE_KEY must both be configured in the 'production' environment; refusing unsigned release."
+            exit 1
+          fi
+          chmod +x sign-tools/apk sign-tools/usign
+          cloud/feed/scripts/sign-apks.sh sign-tools/apk dist
+
+          (
+            cd dist
+            rm -f build-info.json
+            sha256sum *.apk *.ipk > SHA256SUMS
+            cat SHA256SUMS
+          )
+
+          key_file=$(mktemp)
+          chmod 600 "$key_file"
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s\n' "$USIGN_KEY" > "$key_file"
+          sign-tools/usign -S -m dist/SHA256SUMS -s "$key_file" -x dist/SHA256SUMS.sig
+          [ -s dist/SHA256SUMS.sig ]
+
+      - name: Generate package-scoped release notes
+        id: prep
+        shell: bash
+        env:
+          PKG: ${{ needs.parse.outputs.pkg }}
+          VER: ${{ needs.parse.outputs.ver }}
+          TAG: ${{ needs.parse.outputs.tag }}
+          SUBPATH: ${{ needs.parse.outputs.subpath }}
+          PRERELEASE: ${{ needs.parse.outputs.prerelease }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          changelog="target-src/docs/changelogs/${PKG}/v${VER}.md"
+          notes="$RUNNER_TEMP/release-notes.md"
+          if [ -f "$changelog" ]; then
+            echo "Using curated changelog: $changelog"
+            cp "$changelog" "$notes"
+          else
+            if [ "$PRERELEASE" = "true" ]; then
+              prev_tag="$(git -C target-src tag -l "${PKG}-v*" --merged HEAD --sort=-v:refname | grep -Fxv "$TAG" | head -n1 || true)"
+            else
+              prev_tag="$(git -C target-src tag -l "${PKG}-v*" --merged HEAD --sort=-v:refname | grep -Fxv "$TAG" | grep -E "^${PKG}-v[0-9]+\.[0-9]+\.[0-9]+$" | head -n1 || true)"
+            fi
+
+            if [ -n "$prev_tag" ]; then
+              commits="$(git -C target-src log --no-merges --pretty=format:'- %s (%h)' "${prev_tag}..HEAD" -- "$SUBPATH")"
+            else
+              commits="$(git -C target-src log --no-merges --pretty=format:'- %s (%h)' HEAD -- "$SUBPATH")"
+            fi
+
+            {
+              echo "## What's Changed"
+              echo ""
+              if [ -n "$commits" ]; then
+                printf '%s\n' "$commits"
+              else
+                echo "- Maintenance rebuild and packaging refresh for \`${PKG}\` \`v${VER}\`."
+              fi
+              if [ -n "$prev_tag" ]; then
+                echo ""
+                echo "**Full Changelog**: https://github.com/${REPO}/compare/${prev_tag}...${TAG}"
+              fi
+            } > "$notes"
+          fi
+
+          cat "$notes"
+          echo "notes_path=$notes" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          name: "${{ needs.parse.outputs.pkg }} v${{ needs.parse.outputs.ver }}"
+          tag_name: ${{ needs.parse.outputs.tag }}
+          target_commitish: ${{ needs.parse.outputs.sha }}
+          body_path: ${{ steps.prep.outputs.notes_path }}
+          generate_release_notes: false
+          prerelease: ${{ needs.parse.outputs.prerelease == 'true' }}
+          files: |
+            dist/*.apk
+            dist/*.ipk
+            dist/SHA256SUMS
+            dist/SHA256SUMS.sig

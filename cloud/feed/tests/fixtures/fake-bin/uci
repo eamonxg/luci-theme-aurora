@@ -1,0 +1,16 @@
+#!/bin/sh
+echo "uci $*" >> "$FAKE_LOG"
+if [ "$1" = "-q" ] && [ "$2" = "get" ] && [ "$3" = "luci.main.lang" ]; then
+  [ -n "${FAKE_LANG:-}" ] || exit 1
+  echo "$FAKE_LANG"; exit 0
+fi
+if [ "$1" = "-q" ] && [ "$2" = "get" ] && [ "$3" = "luci.main.mediaurlbase" ]; then
+  [ -n "${FAKE_THEME:-}" ] || exit 1
+  echo "$FAKE_THEME"; exit 0
+fi
+if { [ "$1" = "-q" ] && [ "$2" = "show" ] && [ "$3" = "luci.themes" ]; } \
+   || { [ "$1" = "show" ] && [ "$2" = "luci.themes" ]; }; then
+  [ -n "${FAKE_LUCI_THEMES:-}" ] || exit 1
+  printf '%s\n' "$FAKE_LUCI_THEMES"; exit 0
+fi
+exit 0

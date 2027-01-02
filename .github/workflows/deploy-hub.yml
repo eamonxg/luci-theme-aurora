@@ -1,0 +1,128 @@
+name: Deploy Themes Hub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloud/hub/**"
+      - "packages/tokens/**"
+      - "applications/luci-app-aurora-config/root/usr/share/aurora/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-hub.yml"
+  pull_request:
+    paths:
+      - "cloud/hub/**"
+      - "packages/tokens/**"
+      - "applications/luci-app-aurora-config/root/usr/share/aurora/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-hub.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('hub-pr-{0}', github.ref) || 'hub-prod' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify shared contract files and preset seed generation
+        run: |
+          node cloud/hub/scripts/sync-markdown.mjs --check
+          node cloud/hub/scripts/sync-sanitize-svg.mjs --check
+          node cloud/hub/scripts/seed-presets.mjs --dry
+
+      - name: Run Themes Hub test suite
+        run: pnpm --filter themes-hub test
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name != 'pull_request'
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Check deployment credentials
+        id: creds
+        env:
+          HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'true' || '' }}
+          HUB_HOST_VAR: ${{ vars.HUB_HOST }}
+          HUB_D1_VAR: ${{ vars.HUB_D1_ID }}
+        run: |
+          if [ -z "$HAS_CF" ] || [ -z "$HUB_HOST_VAR" ] || [ -z "$HUB_D1_VAR" ]; then
+            echo "::notice::Cloudflare credentials are not yet configured in the 'production' environment; skipping Hub deployment."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Wrangler workspace dependency
+        if: steps.creds.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile --filter themes-hub
+
+      - name: Render wrangler config
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          HUB_HOST_VAR: ${{ vars.HUB_HOST }}
+          HUB_D1_VAR: ${{ vars.HUB_D1_ID }}
+        run: cloud/hub/scripts/render-config.sh "$HUB_HOST_VAR" "$HUB_D1_VAR"
+
+      - name: Validate Worker bundle before applying D1 migrations
+        if: steps.creds.outputs.ready == 'true'
+        run: pnpm --filter themes-hub exec wrangler deploy --dry-run --outdir /tmp/hub-bundle --config wrangler.jsonc
+
+      - name: Apply D1 migrations
+        if: steps.creds.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloud/hub
+          command: d1 migrations apply themes-hub --remote --config wrangler.jsonc
+
+      - name: Deploy
+        if: steps.creds.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloud/hub
+          command: deploy --config wrangler.jsonc
+
+      - name: Post-deploy smoke
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          HUB_HOST_VAR: ${{ vars.HUB_HOST }}
+        run: |
+          set -euo pipefail
+          host="$HUB_HOST_VAR"
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host/api/v1/ping" || true)
+            [ "$code" = 200 ] && break
+            echo "attempt $i: HTTP $code — waiting 15s (domain/cert propagation)"; sleep 15
+          done
+          [ "$code" = 200 ] || { echo "smoke failed: HTTP $code"; exit 1; }
+          echo "smoke OK"

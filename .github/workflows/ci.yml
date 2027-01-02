@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Zero-Tailwind lockfile & source gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -E '"(@tailwindcss/vite|tailwindcss|prettier-plugin-tailwindcss)"' package.json packages/*/package.json themes/*/.dev/package.json applications/*/.dev/package.json cloud/*/package.json 2>/dev/null; then
+            echo "::error::Forbidden Tailwind dependency found in package.json"
+            exit 1
+          fi
+          if grep -E '^  /?(@tailwindcss/vite|tailwindcss|prettier-plugin-tailwindcss)@' pnpm-lock.yaml; then
+            echo "::error::Forbidden Tailwind package found in pnpm-lock.yaml"
+            exit 1
+          fi
+          if grep -rnE '@apply\b|@theme\b|@tailwind\b|--tw-[a-z0-9-]+' \
+            packages/devkit/css packages/tokens/dist \
+            themes/*/.dev/src/media themes/*/htdocs; then
+            echo "::error::Forbidden Tailwind CSS directive or --tw-* variable found"
+            exit 1
+          fi
+
+      - name: In-repo first-party dependency boundary gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            for (const p of ["packages/tokens/package.json", "packages/devkit/package.json"]) {
+              const pkg = JSON.parse(fs.readFileSync(p, "utf8"));
+              if (pkg.private !== true) {
+                console.error(`::error::${p} must remain "private": true inside openwrt-aurora`);
+                process.exit(1);
+              }
+            }
+            const manifests = [
+              "package.json",
+              ...fs.globSync("packages/*/package.json"),
+              ...fs.globSync("themes/*/.dev/package.json"),
+              ...fs.globSync("applications/*/.dev/package.json"),
+              ...fs.globSync("cloud/*/package.json"),
+            ];
+            for (const m of manifests) {
+              const pkg = JSON.parse(fs.readFileSync(m, "utf8"));
+              for (const field of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
+                for (const [dep, spec] of Object.entries(pkg[field] || {})) {
+                  if (dep.startsWith("@eamonxg/") && spec !== "workspace:*") {
+                    console.error(`::error::${m} -> ${dep} must use "workspace:*", found "${spec}"`);
+                    process.exit(1);
+                  }
+                }
+              }
+            }
+          '
+          if grep -E "'?@eamonxg/[^']+'?:$" -A 2 pnpm-lock.yaml | grep -E 'version: [0-9]|registry\.npmjs\.org'; then
+            echo "::error::First-party @eamonxg/* package resolved from external registry in pnpm-lock.yaml"
+            exit 1
+          fi
+          if grep -rnE 'uses:[[:space:]]*eamonxg/|registry\.npmjs\.org/@eamonxg' .github/ cloud/ packages/ themes/ applications/ 2>/dev/null; then
+            echo "::error::External first-party eamonxg action or npm registry URL detected"
+            exit 1
+          fi
+
+      - name: OpenWrt feed structure & shell syntax gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mk in themes/*/Makefile applications/*/Makefile; do
+            [ -f "$mk" ] || continue
+            grep -q '^PKG_VERSION:=' "$mk" || { echo "::error::$mk missing PKG_VERSION"; exit 1; }
+            grep -q '^PKG_RELEASE:=' "$mk" || { echo "::error::$mk missing PKG_RELEASE"; exit 1; }
+            grep -q '^LUCI_TITLE:=' "$mk" || { echo "::error::$mk missing LUCI_TITLE"; exit 1; }
+            grep -q 'include \$(TOPDIR)/feeds/luci/luci\.mk' "$mk" || { echo "::error::$mk must include \$(TOPDIR)/feeds/luci/luci.mk"; exit 1; }
+            grep -q '# call BuildPackage' "$mk" || { echo "::error::$mk missing BuildPackage signature"; exit 1; }
+          done
+          for sh_file in applications/*/root/usr/libexec/rpcd/* applications/*/root/etc/uci-defaults/* themes/*/root/etc/uci-defaults/*; do
+            [ -f "$sh_file" ] || continue
+            sh -n "$sh_file"
+          done
+
+      - name: Lint CSS
+        run: pnpm run lint:css
+
+      - name: Rebuild all packages and verify committed artifacts are fresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm run build
+          git diff --exit-code -- packages/ themes/ applications/
+          test -z "$(git status --porcelain -- packages/ themes/ applications/)"
+
+      - name: Verify cloud sync contracts & feed/action shell suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          node cloud/hub/scripts/sync-markdown.mjs --check
+          node cloud/hub/scripts/sync-sanitize-svg.mjs --check
+          bash .github/actions/build-luci-package/tests/run.sh
+          bash cloud/feed/tests/run.sh
+
+      - name: Setup Chrome for browser compatibility tests
+        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1
+        id: chrome
+
+      - name: Execute workspace test suites
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: pnpm test
+
+  feed-tools-verify:
+    name: Feed real-tool verification (usign + apk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - id: cache-apk
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: tools-apk
+          key: feed-tools-apk-25.12.5-e916b7cc5558
+
+      - if: steps.cache-apk.outputs.cache-hit != 'true'
+        uses: ./.github/actions/build-luci-package
+        with:
+          sdk: "25.12.5"
+          packages: "[]"
+          out: tools-apk-out
+
+      - if: steps.cache-apk.outputs.cache-hit != 'true'
+        run: mkdir -p tools-apk && cp tools-apk-out/.tools/* tools-apk/
+
+      - id: cache-opkg
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: tools-opkg
+          key: feed-tools-opkg-24.10.4-40473ed9d60f
+
+      - if: steps.cache-opkg.outputs.cache-hit != 'true'
+        uses: ./.github/actions/build-luci-package
+        with:
+          sdk: "24.10.4"
+          packages: "[]"
+          out: tools-opkg-out
+
+      - if: steps.cache-opkg.outputs.cache-hit != 'true'
+        run: mkdir -p tools-opkg && cp tools-opkg-out/.tools/* tools-opkg/
+
+      - name: Run feed suites with real OpenWrt usign and apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          merged="$RUNNER_TEMP/feed-tools"
+          mkdir -p "$merged"
+          cp tools-opkg/* "$merged/"
+          cp tools-apk/apk "$merged/apk"
+          chmod +x "$merged"/*
+          FEED_TOOLS="$merged" bash cloud/feed/tests/run.sh

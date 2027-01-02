@@ -1,0 +1,13 @@
+{
+  "feed": "eamonxg",
+  "sdk": { "apk": "25.12.5", "opkg": "24.10.4" },
+  "arches": null,
+  "packages": [
+    { "pkg": "luci-theme-aurora",      "repo": "eamonxg/openwrt-aurora", "subpath": "themes/luci-theme-aurora" },
+    { "pkg": "luci-theme-shadcn",      "repo": "eamonxg/openwrt-aurora", "subpath": "themes/luci-theme-shadcn" },
+    { "pkg": "luci-app-aurora-config", "repo": "eamonxg/openwrt-aurora", "subpath": "applications/luci-app-aurora-config",
+      "langs": ["zh-cn","zh-tw","de","es","fr","id","it","ja","ko","nl","pl","ru","tr","uk"] },
+    { "pkg": "luci-mod-dashboard",     "repo": "eamonxg/luci", "ref": "network-topology", "subpath": "modules/luci-mod-dashboard",
+      "langs": ["zh-cn","zh-tw","de","es","fr","id","it","ja","ko","nl","pl","ru","tr","uk"] }
+  ]
+}

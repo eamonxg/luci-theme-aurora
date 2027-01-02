@@ -1,0 +1,110 @@
+name: Rollback Feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_id:
+        description: Optional Cloudflare Worker Version ID to roll back to (defaults to previous deployment)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: feed-pipeline
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Check deployment credentials
+        env:
+          HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'true' || '' }}
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+        run: |
+          if [ -z "$HAS_CF" ] || [ -z "$FEED_HOST_VAR" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN or FEED_HOST is not configured in the 'production' environment."
+            exit 1
+          fi
+      - name: Install Wrangler workspace dependency
+        run: pnpm install --frozen-lockfile --filter themes-hub
+      - name: Render wrangler config
+        env:
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+        run: |
+          mkdir -p cloud/feed/dist
+          sed "s/__FEED_HOST__/$FEED_HOST_VAR/g" cloud/feed/wrangler.template.jsonc > cloud/feed/wrangler.jsonc
+      - name: Roll back Worker deployment
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_ID: ${{ inputs.version_id }}
+        run: |
+          set -euo pipefail
+          args=(rollback --message "manual rollback" --yes --config ../feed/wrangler.jsonc)
+          if [ -n "${VERSION_ID:-}" ]; then
+            vid="$(printf '%s' "$VERSION_ID" | tr -d '[:space:]')"
+            if [[ ! "$vid" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+              echo "::error::Invalid version_id '$vid' (expected UUID)"
+              exit 1
+            fi
+            args+=(--version-id "$vid")
+          fi
+          pnpm --filter themes-hub exec wrangler "${args[@]}"
+      - name: Post-rollback verification
+        shell: bash
+        env:
+          FEED_HOST_VAR: ${{ vars.FEED_HOST }}
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+
+          verify_live() {
+            local base="https://$FEED_HOST_VAR"
+            curl -fsS "$base/manifest.json" -o "$tmp/manifest.json" || return 1
+            jq -e 'type=="object" and (.channels.snapshots|type)=="object"' "$tmp/manifest.json" >/dev/null || return 1
+
+            curl -fsS "$base/snapshots/apk/packages.adb" -o "$tmp/packages.adb" || return 1
+            [ -s "$tmp/packages.adb" ] || return 1
+            curl -fsS "$base/snapshots/opkg/Packages.gz" -o "$tmp/Packages.gz" || return 1
+            gunzip -t "$tmp/Packages.gz" || return 1
+            curl -fsS "$base/snapshots/opkg/Packages.sig" -o "$tmp/Packages.sig" || return 1
+            [ -s "$tmp/Packages.sig" ] || return 1
+
+            while IFS=$'\t' read -r rel want_size want_sha; do
+              [ -n "$rel" ] || continue
+              curl -fsS "$base/$rel" -o "$tmp/sample.bin" || return 1
+              got_size=$(wc -c < "$tmp/sample.bin" | tr -d ' ')
+              got_sha=$(sha256sum "$tmp/sample.bin" | awk '{print $1}')
+              [ "$got_size" = "$want_size" ] || { echo "size mismatch for $rel ($got_size != $want_size)" >&2; return 1; }
+              [ "$got_sha" = "$want_sha" ] || { echo "sha256 mismatch for $rel ($got_sha != $want_sha)" >&2; return 1; }
+            done < <(jq -r '
+              [
+                (.channels.snapshots.apk[0]? | select(. != null) | ["snapshots/apk/\(.file)", (.size|tostring), .sha256]),
+                (.channels.snapshots.opkg[0]? | select(. != null) | ["snapshots/opkg/\(.file)", (.size|tostring), .sha256]),
+                ((.arches // {}) | to_entries[] | .key as $a | .value | to_entries[] | .key as $f | .value[0]? | select(. != null)
+                  | ["snapshots/\($f)/\($a)/\(.file)", (.size|tostring), .sha256])
+              ] | .[] | @tsv
+            ' "$tmp/manifest.json")
+          }
+
+          for i in $(seq 1 8); do
+            if verify_live; then
+              echo "rollback verification OK"
+              exit 0
+            fi
+            echo "post-rollback verification attempt $i incomplete; retrying in 5s"
+            sleep 5
+          done
+          echo "::error::Post-rollback feed verification failed"
+          exit 1

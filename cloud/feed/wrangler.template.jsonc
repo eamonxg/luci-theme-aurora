@@ -1,0 +1,10 @@
+{
+  "name": "openwrt-feed",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true
+  },
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "__FEED_HOST__", "custom_domain": true }]
+}
