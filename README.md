@@ -73,10 +73,10 @@ wget -qO- https://openwrt.eamonxg.fun/install.sh | sh
 **Build with OpenWrt Source Feed** (pre-built assets included — no Node.js required):
 
 ```sh
-echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
-./scripts/feeds update aurora
-./scripts/feeds install -a -p aurora                  # install all packages, or:
-./scripts/feeds install -p aurora <package-name>      # install a single package
+echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default  # (or feeds.conf if present)
+./scripts/feeds update -a
+./scripts/feeds install -a -p aurora                  # install all Aurora packages (+ deps), or:
+./scripts/feeds install -p aurora <package-name>      # install a single package (+ deps)
 ```
 
 ## Credits

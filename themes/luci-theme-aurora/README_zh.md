@@ -66,9 +66,9 @@ apk add --allow-untrusted /tmp/luci-theme-aurora-*.apk
 生产环境静态资源已预构建并提交至 `htdocs/` 与 `ucode/`，使用 OpenWrt 源码树或 [SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk) 编译时**无需安装 Node.js**。
 
 ```sh
-# 在 OpenWrt 源码或 SDK 根目录执行
+# 在 OpenWrt 源码或 SDK 根目录执行（若存在 feeds.conf 则追加至 feeds.conf）
 echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
-./scripts/feeds update -a && ./scripts/feeds install -a
+./scripts/feeds update -a
 ./scripts/feeds install -p aurora luci-theme-aurora
 
 # 在 menuconfig 中勾选：LuCI → 4. Themes → luci-theme-aurora
@@ -76,11 +76,12 @@ make menuconfig
 make package/luci-theme-aurora/compile -j$(nproc) V=s
 ```
 
-也可不改 `feeds.conf.default`，仅稀疏检出本主题目录至 `package/`：
+也可不改 `feeds.conf.default`，仅稀疏检出本主题目录至 `package/`（需先拉取官方 `luci` 等依赖源）：
 
 ```sh
+./scripts/feeds update -a && ./scripts/feeds install luci-base rpcd-mod-ucode
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eamonxg/openwrt-aurora.git package/aurora
-git -C package/aurora sparse-checkout set themes/luci-theme-aurora
+git -C package/aurora sparse-checkout add themes/luci-theme-aurora
 ```
 
 <br>

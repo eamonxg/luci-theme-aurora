@@ -66,9 +66,9 @@ apk add --allow-untrusted /tmp/luci-theme-aurora-*.apk
 Pre-minified assets are committed in `htdocs/` and `ucode/` — **no Node.js required** in OpenWrt Buildroot or the [SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk).
 
 ```sh
-# From your OpenWrt source tree or SDK root
+# From your OpenWrt source tree or SDK root (use feeds.conf if present)
 echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
-./scripts/feeds update -a && ./scripts/feeds install -a
+./scripts/feeds update -a
 ./scripts/feeds install -p aurora luci-theme-aurora
 
 # Select in menuconfig: LuCI → 4. Themes → luci-theme-aurora
@@ -76,11 +76,12 @@ make menuconfig
 make package/luci-theme-aurora/compile -j$(nproc) V=s
 ```
 
-Or pull only this theme into `package/` via sparse checkout:
+Or pull only this theme into `package/` via sparse checkout (requires `luci` and `packages` feeds updated):
 
 ```sh
+./scripts/feeds update -a && ./scripts/feeds install luci-base rpcd-mod-ucode
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eamonxg/openwrt-aurora.git package/aurora
-git -C package/aurora sparse-checkout set themes/luci-theme-aurora
+git -C package/aurora sparse-checkout add themes/luci-theme-aurora
 ```
 
 <br>

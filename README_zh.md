@@ -73,10 +73,10 @@ wget -qO- https://openwrt.eamonxg.fun/install.sh | sh
 **接入 OpenWrt 源码编译**（已内置生产构建产物，编译主机无需安装 Node.js）：
 
 ```sh
-echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
-./scripts/feeds update aurora
-./scripts/feeds install -a -p aurora                  # 全量引入源内所有包，或：
-./scripts/feeds install -p aurora <包名>              # 仅按需引入单个指定包
+echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default  # （若存在 feeds.conf 则追加至 feeds.conf）
+./scripts/feeds update -a
+./scripts/feeds install -a -p aurora                  # 全量引入源内所有包（含依赖），或：
+./scripts/feeds install -p aurora <包名>              # 仅按需引入单个指定包（含依赖）
 ```
 
 ## 致谢
