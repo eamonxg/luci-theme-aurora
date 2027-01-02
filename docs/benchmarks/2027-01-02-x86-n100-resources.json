@@ -1,0 +1,873 @@
+{
+  "mode": "live",
+  "date": "2027-01-02T09:39:56.371Z",
+  "host": "192.168.1.1",
+  "device": {
+    "model": "QEMU Standard PC (Q35 + ICH9, 2009)",
+    "arch": "x86_64",
+    "cpus": 2,
+    "release": "OpenWrt 25.12.5"
+  },
+  "config": {
+    "themes": [
+      "bootstrap",
+      "aurora",
+      "shadcn"
+    ],
+    "views": [
+      "admin/status/routesj",
+      "admin/status/nftables",
+      "admin/status/logs/syslog",
+      "admin/status/processes",
+      "admin/status/realtime/load",
+      "admin/system/system",
+      "admin/system/admin/password"
+    ],
+    "clicksPerNavRound": 14,
+    "rounds": 3,
+    "leakClicks": 30,
+    "idleSec": 20
+  },
+  "themes": {
+    "bootstrap": {
+      "activeNavRounds": [
+        {
+          "round": 1,
+          "clicks": 14,
+          "wallMs": 3533.6,
+          "router": {
+            "daemonTotalMs": 540,
+            "daemonSelfMs": 110,
+            "daemonChildMs": 430,
+            "sysActiveMs": 610,
+            "sysCpuPct": 7.92,
+            "cachedDeltaKiB": 4,
+            "memAvailDeltaKiB": 6496,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 30,
+                "childMs": 380,
+                "totalMs": 410,
+                "rssBeforeKiB": 2140,
+                "rssAfterKiB": 2148,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 70,
+                "childMs": 50,
+                "totalMs": 120,
+                "rssBeforeKiB": 2616,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2968
+              },
+              "ubusd": {
+                "selfMs": 10,
+                "childMs": 0,
+                "totalMs": 10,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 261.4,
+            "scriptDeltaMs": 16.1,
+            "recalcStyleDeltaMs": 17.5,
+            "layoutDeltaMs": 38.1,
+            "jsHeapUsedMiB": 4.96,
+            "nodes": 15419,
+            "listeners": 844,
+            "rendererRssMiB": 249.56
+          },
+          "network": {
+            "wireKiB": 1087.1,
+            "reqCount": 319,
+            "cgiCount": 28,
+            "ubusCount": 32
+          }
+        },
+        {
+          "round": 2,
+          "clicks": 14,
+          "wallMs": 3563,
+          "router": {
+            "daemonTotalMs": 550,
+            "daemonSelfMs": 140,
+            "daemonChildMs": 410,
+            "sysActiveMs": 620,
+            "sysCpuPct": 7.99,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 2488,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 50,
+                "childMs": 380,
+                "totalMs": 430,
+                "rssBeforeKiB": 2140,
+                "rssAfterKiB": 2144,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 70,
+                "childMs": 30,
+                "totalMs": 100,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2996
+              },
+              "ubusd": {
+                "selfMs": 20,
+                "childMs": 0,
+                "totalMs": 20,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 241.6,
+            "scriptDeltaMs": 14,
+            "recalcStyleDeltaMs": 24,
+            "layoutDeltaMs": 35.1,
+            "jsHeapUsedMiB": 4.98,
+            "nodes": 15419,
+            "listeners": 844,
+            "rendererRssMiB": 248.03
+          },
+          "network": {
+            "wireKiB": 1088.6,
+            "reqCount": 322,
+            "cgiCount": 28,
+            "ubusCount": 34
+          }
+        },
+        {
+          "round": 3,
+          "clicks": 14,
+          "wallMs": 3525.9,
+          "router": {
+            "daemonTotalMs": 510,
+            "daemonSelfMs": 110,
+            "daemonChildMs": 400,
+            "sysActiveMs": 640,
+            "sysCpuPct": 8.33,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 624,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 30,
+                "childMs": 370,
+                "totalMs": 400,
+                "rssBeforeKiB": 2148,
+                "rssAfterKiB": 2144,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 60,
+                "childMs": 30,
+                "totalMs": 90,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2996
+              },
+              "ubusd": {
+                "selfMs": 20,
+                "childMs": 0,
+                "totalMs": 20,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 269.4,
+            "scriptDeltaMs": 16.5,
+            "recalcStyleDeltaMs": 20.9,
+            "layoutDeltaMs": 33.4,
+            "jsHeapUsedMiB": 4.97,
+            "nodes": 15565,
+            "listeners": 844,
+            "rendererRssMiB": 247.33
+          },
+          "network": {
+            "wireKiB": 1087.1,
+            "reqCount": 322,
+            "cgiCount": 28,
+            "ubusCount": 35
+          }
+        }
+      ],
+      "coldPageCacheRounds": [
+        {
+          "round": 1,
+          "routerCachedDeltaKiB": 4152,
+          "routerDaemonCpuMs": 460,
+          "loginBrowser": {
+            "taskMs": 53.9,
+            "scriptMs": 6.1,
+            "recalcStyleMs": 3.3,
+            "layoutMs": 14.3,
+            "jsHeapUsedMiB": 1.24,
+            "rendererRssMiB": 133.45
+          },
+          "totalWireKiB": 1036.6
+        },
+        {
+          "round": 2,
+          "routerCachedDeltaKiB": 4204,
+          "routerDaemonCpuMs": 430,
+          "loginBrowser": {
+            "taskMs": 51.6,
+            "scriptMs": 6.2,
+            "recalcStyleMs": 3.8,
+            "layoutMs": 12.4,
+            "jsHeapUsedMiB": 1.24,
+            "rendererRssMiB": 132.66
+          },
+          "totalWireKiB": 1036.3
+        }
+      ],
+      "spaLeakCheck": {
+        "clicks": 30,
+        "checkpoints": [
+          {
+            "click": 1,
+            "view": "admin/status/routesj",
+            "jsHeapUsedMiB": 2.6,
+            "nodes": 1603,
+            "listeners": 101,
+            "documents": 7,
+            "rendererRssMiB": 166.08
+          },
+          {
+            "click": 10,
+            "view": "admin/status/logs/syslog",
+            "jsHeapUsedMiB": 4.96,
+            "nodes": 15543,
+            "listeners": 841,
+            "documents": 14,
+            "rendererRssMiB": 258.05
+          },
+          {
+            "click": 20,
+            "view": "admin/system/system",
+            "jsHeapUsedMiB": 5.02,
+            "nodes": 15419,
+            "listeners": 844,
+            "documents": 12,
+            "rendererRssMiB": 255.83
+          },
+          {
+            "click": 30,
+            "view": "admin/status/nftables",
+            "jsHeapUsedMiB": 5.02,
+            "nodes": 15419,
+            "listeners": 844,
+            "documents": 12,
+            "rendererRssMiB": 236.84
+          }
+        ],
+        "heapGrowthMiB": 2.42,
+        "nodeGrowth": 13816,
+        "listenerGrowth": 743
+      },
+      "backgroundIdle": {
+        "durationSec": 20,
+        "visibilityState": "hidden",
+        "ubusRequests": 0,
+        "totalRequests": 0,
+        "wireKiB": 0,
+        "routerDaemonCpuMs": 10,
+        "routerUhttpdMs": 0,
+        "routerRpcdMs": 10,
+        "routerUbusdMs": 0,
+        "browserTaskDeltaMs": 7.1
+      },
+      "summary": {
+        "navWallMedianMs": 3533.6,
+        "routerDaemonCpuMedianMs": 540,
+        "routerUhttpdCpuMedianMs": 410,
+        "routerUhttpdChildCpuMedianMs": 380,
+        "routerSysCpuMedianMs": 620,
+        "routerUhttpdRssKiB": 2144,
+        "routerUhttpdHwmKiB": 2740,
+        "routerColdCachedDeltaKiB": 4178,
+        "browserNavTaskMedianMs": 261.4,
+        "browserNavScriptMedianMs": 16.1,
+        "browserNavStyleMedianMs": 20.9,
+        "browserNavLayoutMedianMs": 35.1,
+        "browserJsHeapMedianMiB": 4.97,
+        "browserRendererRssMedianMiB": 248.03,
+        "navWireMedianKiB": 1087.1,
+        "navCgiMedianCount": 28,
+        "spa30ClickHeapGrowthMiB": 2.42,
+        "spa30ClickNodeGrowth": 13816,
+        "bgIdleUbusReqs": 0,
+        "bgIdleRouterDaemonCpuMs": 10
+      }
+    },
+    "aurora": {
+      "activeNavRounds": [
+        {
+          "round": 1,
+          "clicks": 14,
+          "wallMs": 1912.1,
+          "router": {
+            "daemonTotalMs": 140,
+            "daemonSelfMs": 90,
+            "daemonChildMs": 50,
+            "sysActiveMs": 260,
+            "sysCpuPct": 5.8,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 3268,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 30,
+                "childMs": 20,
+                "totalMs": 50,
+                "rssBeforeKiB": 2136,
+                "rssAfterKiB": 2140,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 50,
+                "childMs": 30,
+                "totalMs": 80,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2968
+              },
+              "ubusd": {
+                "selfMs": 10,
+                "childMs": 0,
+                "totalMs": 10,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 515.4,
+            "scriptDeltaMs": 25.3,
+            "recalcStyleDeltaMs": 143.4,
+            "layoutDeltaMs": 109.1,
+            "jsHeapUsedMiB": 3.23,
+            "nodes": 1250,
+            "listeners": 109,
+            "rendererRssMiB": 237.64
+          },
+          "network": {
+            "wireKiB": 653.2,
+            "reqCount": 80,
+            "cgiCount": 0,
+            "ubusCount": 39
+          }
+        },
+        {
+          "round": 2,
+          "clicks": 14,
+          "wallMs": 1863.6,
+          "router": {
+            "daemonTotalMs": 120,
+            "daemonSelfMs": 70,
+            "daemonChildMs": 50,
+            "sysActiveMs": 250,
+            "sysCpuPct": 5.73,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 3272,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 20,
+                "childMs": 20,
+                "totalMs": 40,
+                "rssBeforeKiB": 2100,
+                "rssAfterKiB": 2140,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 40,
+                "childMs": 30,
+                "totalMs": 70,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2968
+              },
+              "ubusd": {
+                "selfMs": 10,
+                "childMs": 0,
+                "totalMs": 10,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 471.4,
+            "scriptDeltaMs": 23.3,
+            "recalcStyleDeltaMs": 133.6,
+            "layoutDeltaMs": 93.4,
+            "jsHeapUsedMiB": 3.21,
+            "nodes": 1250,
+            "listeners": 109,
+            "rendererRssMiB": 244.52
+          },
+          "network": {
+            "wireKiB": 653.5,
+            "reqCount": 82,
+            "cgiCount": 0,
+            "ubusCount": 41
+          }
+        },
+        {
+          "round": 3,
+          "clicks": 14,
+          "wallMs": 1830.4,
+          "router": {
+            "daemonTotalMs": 170,
+            "daemonSelfMs": 100,
+            "daemonChildMs": 70,
+            "sysActiveMs": 230,
+            "sysCpuPct": 5.37,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 3064,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 40,
+                "childMs": 30,
+                "totalMs": 70,
+                "rssBeforeKiB": 2144,
+                "rssAfterKiB": 2144,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 50,
+                "childMs": 40,
+                "totalMs": 90,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2640,
+                "hwmAfterKiB": 2996
+              },
+              "ubusd": {
+                "selfMs": 10,
+                "childMs": 0,
+                "totalMs": 10,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 479.3,
+            "scriptDeltaMs": 23.1,
+            "recalcStyleDeltaMs": 133.5,
+            "layoutDeltaMs": 93.9,
+            "jsHeapUsedMiB": 3.23,
+            "nodes": 1250,
+            "listeners": 109,
+            "rendererRssMiB": 247.2
+          },
+          "network": {
+            "wireKiB": 653.1,
+            "reqCount": 81,
+            "cgiCount": 0,
+            "ubusCount": 40
+          }
+        }
+      ],
+      "coldPageCacheRounds": [
+        {
+          "round": 1,
+          "routerCachedDeltaKiB": 4268,
+          "routerDaemonCpuMs": 350,
+          "loginBrowser": {
+            "taskMs": 37.1,
+            "scriptMs": 6.2,
+            "recalcStyleMs": 2.5,
+            "layoutMs": 5.5,
+            "jsHeapUsedMiB": 1.15,
+            "rendererRssMiB": 160.66
+          },
+          "totalWireKiB": 1034.4
+        },
+        {
+          "round": 2,
+          "routerCachedDeltaKiB": 4276,
+          "routerDaemonCpuMs": 370,
+          "loginBrowser": {
+            "taskMs": 32.4,
+            "scriptMs": 6,
+            "recalcStyleMs": 1.4,
+            "layoutMs": 4.5,
+            "jsHeapUsedMiB": 1.15,
+            "rendererRssMiB": 160.92
+          },
+          "totalWireKiB": 1029.1
+        }
+      ],
+      "spaLeakCheck": {
+        "clicks": 30,
+        "checkpoints": [
+          {
+            "click": 1,
+            "view": "admin/status/routesj",
+            "jsHeapUsedMiB": 2.46,
+            "nodes": 1897,
+            "listeners": 97,
+            "documents": 22,
+            "rendererRssMiB": 198.44
+          },
+          {
+            "click": 10,
+            "view": "admin/status/logs/syslog",
+            "jsHeapUsedMiB": 2.7,
+            "nodes": 16016,
+            "listeners": 102,
+            "documents": 24,
+            "rendererRssMiB": 219.61
+          },
+          {
+            "click": 20,
+            "view": "admin/system/system",
+            "jsHeapUsedMiB": 2.83,
+            "nodes": 4319,
+            "listeners": 367,
+            "documents": 25,
+            "rendererRssMiB": 224.55
+          },
+          {
+            "click": 30,
+            "view": "admin/status/nftables",
+            "jsHeapUsedMiB": 3,
+            "nodes": 6736,
+            "listeners": 79,
+            "documents": 23,
+            "rendererRssMiB": 232.34
+          }
+        ],
+        "heapGrowthMiB": 0.54,
+        "nodeGrowth": 4839,
+        "listenerGrowth": -18
+      },
+      "backgroundIdle": {
+        "durationSec": 20,
+        "visibilityState": "hidden",
+        "ubusRequests": 0,
+        "totalRequests": 0,
+        "wireKiB": 0,
+        "routerDaemonCpuMs": 10,
+        "routerUhttpdMs": 0,
+        "routerRpcdMs": 10,
+        "routerUbusdMs": 0,
+        "browserTaskDeltaMs": 5.1
+      },
+      "summary": {
+        "navWallMedianMs": 1863.6,
+        "routerDaemonCpuMedianMs": 140,
+        "routerUhttpdCpuMedianMs": 50,
+        "routerUhttpdChildCpuMedianMs": 20,
+        "routerSysCpuMedianMs": 250,
+        "routerUhttpdRssKiB": 2140,
+        "routerUhttpdHwmKiB": 2740,
+        "routerColdCachedDeltaKiB": 4272,
+        "browserNavTaskMedianMs": 479.3,
+        "browserNavScriptMedianMs": 23.3,
+        "browserNavStyleMedianMs": 133.6,
+        "browserNavLayoutMedianMs": 93.9,
+        "browserJsHeapMedianMiB": 3.23,
+        "browserRendererRssMedianMiB": 244.52,
+        "navWireMedianKiB": 653.2,
+        "navCgiMedianCount": 0,
+        "spa30ClickHeapGrowthMiB": 0.54,
+        "spa30ClickNodeGrowth": 4839,
+        "bgIdleUbusReqs": 0,
+        "bgIdleRouterDaemonCpuMs": 10
+      }
+    },
+    "shadcn": {
+      "activeNavRounds": [
+        {
+          "round": 1,
+          "clicks": 14,
+          "wallMs": 1872.4,
+          "router": {
+            "daemonTotalMs": 170,
+            "daemonSelfMs": 100,
+            "daemonChildMs": 70,
+            "sysActiveMs": 270,
+            "sysCpuPct": 6.08,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 6856,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 30,
+                "childMs": 30,
+                "totalMs": 60,
+                "rssBeforeKiB": 2144,
+                "rssAfterKiB": 2144,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 60,
+                "childMs": 40,
+                "totalMs": 100,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2968
+              },
+              "ubusd": {
+                "selfMs": 10,
+                "childMs": 0,
+                "totalMs": 10,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 483.2,
+            "scriptDeltaMs": 26,
+            "recalcStyleDeltaMs": 94.1,
+            "layoutDeltaMs": 129.2,
+            "jsHeapUsedMiB": 3.18,
+            "nodes": 894,
+            "listeners": 131,
+            "rendererRssMiB": 239.56
+          },
+          "network": {
+            "wireKiB": 652.9,
+            "reqCount": 94,
+            "cgiCount": 0,
+            "ubusCount": 41
+          }
+        },
+        {
+          "round": 2,
+          "clicks": 14,
+          "wallMs": 1892.1,
+          "router": {
+            "daemonTotalMs": 150,
+            "daemonSelfMs": 80,
+            "daemonChildMs": 70,
+            "sysActiveMs": 380,
+            "sysCpuPct": 8.6,
+            "cachedDeltaKiB": 12,
+            "memAvailDeltaKiB": 224,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 20,
+                "childMs": 30,
+                "totalMs": 50,
+                "rssBeforeKiB": 2144,
+                "rssAfterKiB": 2096,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 50,
+                "childMs": 40,
+                "totalMs": 90,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2968
+              },
+              "ubusd": {
+                "selfMs": 10,
+                "childMs": 0,
+                "totalMs": 10,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 446.3,
+            "scriptDeltaMs": 23.4,
+            "recalcStyleDeltaMs": 84.5,
+            "layoutDeltaMs": 106.6,
+            "jsHeapUsedMiB": 3.2,
+            "nodes": 894,
+            "listeners": 131,
+            "rendererRssMiB": 241.39
+          },
+          "network": {
+            "wireKiB": 652.9,
+            "reqCount": 91,
+            "cgiCount": 0,
+            "ubusCount": 40
+          }
+        },
+        {
+          "round": 3,
+          "clicks": 14,
+          "wallMs": 1873.9,
+          "router": {
+            "daemonTotalMs": 150,
+            "daemonSelfMs": 80,
+            "daemonChildMs": 70,
+            "sysActiveMs": 210,
+            "sysCpuPct": 4.78,
+            "cachedDeltaKiB": 0,
+            "memAvailDeltaKiB": 5952,
+            "procs": {
+              "uhttpd": {
+                "selfMs": 30,
+                "childMs": 30,
+                "totalMs": 60,
+                "rssBeforeKiB": 2144,
+                "rssAfterKiB": 2148,
+                "hwmAfterKiB": 2740
+              },
+              "rpcd": {
+                "selfMs": 50,
+                "childMs": 40,
+                "totalMs": 90,
+                "rssBeforeKiB": 2620,
+                "rssAfterKiB": 2644,
+                "hwmAfterKiB": 2996
+              },
+              "ubusd": {
+                "selfMs": 0,
+                "childMs": 0,
+                "totalMs": 0,
+                "rssBeforeKiB": 972,
+                "rssAfterKiB": 972,
+                "hwmAfterKiB": 1144
+              }
+            }
+          },
+          "browser": {
+            "taskDeltaMs": 479.7,
+            "scriptDeltaMs": 25.6,
+            "recalcStyleDeltaMs": 93.6,
+            "layoutDeltaMs": 126.4,
+            "jsHeapUsedMiB": 3.2,
+            "nodes": 894,
+            "listeners": 131,
+            "rendererRssMiB": 241.3
+          },
+          "network": {
+            "wireKiB": 653.1,
+            "reqCount": 94,
+            "cgiCount": 0,
+            "ubusCount": 41
+          }
+        }
+      ],
+      "coldPageCacheRounds": [
+        {
+          "round": 1,
+          "routerCachedDeltaKiB": 4336,
+          "routerDaemonCpuMs": 330,
+          "loginBrowser": {
+            "taskMs": 63.5,
+            "scriptMs": 15.6,
+            "recalcStyleMs": 3.5,
+            "layoutMs": 9.3,
+            "jsHeapUsedMiB": 1.2,
+            "rendererRssMiB": 138.61
+          },
+          "totalWireKiB": 1010.2
+        },
+        {
+          "round": 2,
+          "routerCachedDeltaKiB": 4248,
+          "routerDaemonCpuMs": 340,
+          "loginBrowser": {
+            "taskMs": 49.1,
+            "scriptMs": 9.1,
+            "recalcStyleMs": 3.1,
+            "layoutMs": 8,
+            "jsHeapUsedMiB": 1.2,
+            "rendererRssMiB": 135.72
+          },
+          "totalWireKiB": 1010
+        }
+      ],
+      "spaLeakCheck": {
+        "clicks": 30,
+        "checkpoints": [
+          {
+            "click": 1,
+            "view": "admin/status/routesj",
+            "jsHeapUsedMiB": 2.39,
+            "nodes": 1539,
+            "listeners": 119,
+            "documents": 21,
+            "rendererRssMiB": 192.23
+          },
+          {
+            "click": 10,
+            "view": "admin/status/logs/syslog",
+            "jsHeapUsedMiB": 2.69,
+            "nodes": 14671,
+            "listeners": 110,
+            "documents": 19,
+            "rendererRssMiB": 247.14
+          },
+          {
+            "click": 20,
+            "view": "admin/system/system",
+            "jsHeapUsedMiB": 2.8,
+            "nodes": 3857,
+            "listeners": 392,
+            "documents": 22,
+            "rendererRssMiB": 248.28
+          },
+          {
+            "click": 30,
+            "view": "admin/status/nftables",
+            "jsHeapUsedMiB": 2.97,
+            "nodes": 6370,
+            "listeners": 101,
+            "documents": 22,
+            "rendererRssMiB": 249.58
+          }
+        ],
+        "heapGrowthMiB": 0.58,
+        "nodeGrowth": 4831,
+        "listenerGrowth": -18
+      },
+      "backgroundIdle": {
+        "durationSec": 20,
+        "visibilityState": "hidden",
+        "ubusRequests": 0,
+        "totalRequests": 0,
+        "wireKiB": 0,
+        "routerDaemonCpuMs": 10,
+        "routerUhttpdMs": 0,
+        "routerRpcdMs": 10,
+        "routerUbusdMs": 0,
+        "browserTaskDeltaMs": 4.2
+      },
+      "summary": {
+        "navWallMedianMs": 1873.9,
+        "routerDaemonCpuMedianMs": 150,
+        "routerUhttpdCpuMedianMs": 60,
+        "routerUhttpdChildCpuMedianMs": 30,
+        "routerSysCpuMedianMs": 270,
+        "routerUhttpdRssKiB": 2144,
+        "routerUhttpdHwmKiB": 2740,
+        "routerColdCachedDeltaKiB": 4292,
+        "browserNavTaskMedianMs": 479.7,
+        "browserNavScriptMedianMs": 25.6,
+        "browserNavStyleMedianMs": 93.6,
+        "browserNavLayoutMedianMs": 126.4,
+        "browserJsHeapMedianMiB": 3.2,
+        "browserRendererRssMedianMiB": 241.3,
+        "navWireMedianKiB": 652.9,
+        "navCgiMedianCount": 0,
+        "spa30ClickHeapGrowthMiB": 0.58,
+        "spa30ClickNodeGrowth": 4831,
+        "bgIdleUbusReqs": 0,
+        "bgIdleRouterDaemonCpuMs": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,1934 @@
+{
+  "date": "2027-01-02T09:07:07.411Z",
+  "commit": "1c231ee",
+  "scope": "Direct stock uhttpd over LAN (no proxy); Accept-Language: zh-CN; 10 cold-login runs, 32 menu switches across 8 standard LuCI views (150ms hover + 0ms direct), and 3x10-click wire-transfer trials",
+  "locale": "zh-CN",
+  "versions": {
+    "aurora": "1.5.0",
+    "shadcn": "0.7.0",
+    "bootstrap": "26.363.61380~1d5ca2b"
+  },
+  "device": {
+    "model": "QEMU Standard PC (Q35 + ICH9, 2009)",
+    "compatible": "x86_64",
+    "target": "x86/64",
+    "release": "OpenWrt 25.12.5 r33051-f5dae5ece4"
+  },
+  "themes": {
+    "bootstrap": {
+      "summary": {
+        "loginVisibleMs": 88.3,
+        "loginOpaqueMs": 222.3,
+        "loginTtfbMs": 19.8,
+        "switchMedianMs": 92.1,
+        "switchDirectMedianMs": null,
+        "realtimeLoadMs": 65.7,
+        "firstUbusMs": 52.9,
+        "wire10ClicksKiB": 794.2,
+        "wire10ClicksReqs": 200,
+        "wire10ClicksCgis": 20
+      },
+      "perView": {
+        "admin/status/routesj": 88.8,
+        "admin/status/nftables": 80.1,
+        "admin/status/logs/syslog": 121.3,
+        "admin/status/processes": 189.1,
+        "admin/status/realtime/load": 65.7,
+        "admin/system/system": 130.4,
+        "admin/system/admin/password": 55.2
+      },
+      "login": [
+        {
+          "run": 1,
+          "domReady": 87.40000003576279,
+          "visibleReady": 185.30000001192093,
+          "opaqueReady": 328,
+          "wallMs": 481.541833,
+          "ttfb": 46.5,
+          "dcl": 115.10000002384186,
+          "wireBytes": 318718,
+          "reqCount": 18,
+          "cgiCount": 2
+        },
+        {
+          "run": 2,
+          "domReady": 55.10000002384186,
+          "visibleReady": 87.5,
+          "opaqueReady": 220.69999998807907,
+          "wallMs": 374.80091600000014,
+          "ttfb": 21.899999976158142,
+          "dcl": 53.39999997615814,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 3,
+          "domReady": 55.10000002384186,
+          "visibleReady": 88.40000003576279,
+          "opaqueReady": 221.60000002384186,
+          "wallMs": 375.18100000000004,
+          "ttfb": 19.80000001192093,
+          "dcl": 47.5,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 4,
+          "domReady": 73,
+          "visibleReady": 106,
+          "opaqueReady": 239.70000004768372,
+          "wallMs": 393.8870829999996,
+          "ttfb": 29.100000023841858,
+          "dcl": 64.30000001192093,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 5,
+          "domReady": 58.30000001192093,
+          "visibleReady": 91.60000002384186,
+          "opaqueReady": 225,
+          "wallMs": 378.89070900000024,
+          "ttfb": 19.80000001192093,
+          "dcl": 48.60000002384186,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 6,
+          "domReady": 54.799999952316284,
+          "visibleReady": 88.29999995231628,
+          "opaqueReady": 232.5,
+          "wallMs": 620.8914169999998,
+          "ttfb": 18.299999952316284,
+          "dcl": 48,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 7,
+          "domReady": 56.09999996423721,
+          "visibleReady": 88.89999997615814,
+          "opaqueReady": 223,
+          "wallMs": 378.9350830000003,
+          "ttfb": 19.599999964237213,
+          "dcl": 48.69999998807907,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 8,
+          "domReady": 54.80000001192093,
+          "visibleReady": 88.20000004768372,
+          "opaqueReady": 221.4000000357628,
+          "wallMs": 376.11516699999993,
+          "ttfb": 19.700000047683716,
+          "dcl": 48.10000002384186,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 9,
+          "domReady": 54.80000001192093,
+          "visibleReady": 87.10000002384186,
+          "opaqueReady": 221.5,
+          "wallMs": 376.811334,
+          "ttfb": 19.30000001192093,
+          "dcl": 43.5,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "run": 10,
+          "domReady": 52.69999998807907,
+          "visibleReady": 86,
+          "opaqueReady": 219.60000002384186,
+          "wallMs": 372.07800000000043,
+          "ttfb": 18.5,
+          "dcl": 44.40000003576279,
+          "wireBytes": 317233,
+          "reqCount": 17,
+          "cgiCount": 2
+        }
+      ],
+      "wireTrials": [
+        {
+          "trial": 1,
+          "wireBytes": 813123,
+          "wireKiB": 794.1,
+          "reqCount": 200,
+          "cgiCount": 20
+        },
+        {
+          "trial": 2,
+          "wireBytes": 813889,
+          "wireKiB": 794.8,
+          "reqCount": 203,
+          "cgiCount": 20
+        },
+        {
+          "trial": 3,
+          "wireBytes": 813266,
+          "wireKiB": 794.2,
+          "reqCount": 200,
+          "cgiCount": 20
+        }
+      ],
+      "clickResultsHover": [
+        {
+          "cycle": 1,
+          "path": "admin/status/routesj",
+          "elapsed": 94.63108399999965,
+          "firstUbusMs": 49.953042000000096,
+          "sameDoc": false,
+          "wireBytes": 39186,
+          "reqCount": 22,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/nftables",
+          "elapsed": 89.56629100000009,
+          "firstUbusMs": 62.73441699999967,
+          "sameDoc": false,
+          "wireBytes": 99918,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 123.34649999999965,
+          "firstUbusMs": 48.624792000000525,
+          "sameDoc": false,
+          "wireBytes": 184082,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/processes",
+          "elapsed": 189.05862499999967,
+          "firstUbusMs": 62.035125000000335,
+          "sameDoc": false,
+          "wireBytes": 49288,
+          "reqCount": 16,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/realtime/load",
+          "elapsed": 66.54120800000055,
+          "firstUbusMs": 50.02799999999843,
+          "sameDoc": false,
+          "wireBytes": 43120,
+          "reqCount": 18,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/system",
+          "elapsed": 128.22120799999902,
+          "firstUbusMs": 54.7896669999991,
+          "sameDoc": false,
+          "wireBytes": 66570,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/admin/password",
+          "elapsed": 68.47975000000042,
+          "firstUbusMs": 50.02270900000076,
+          "sameDoc": false,
+          "wireBytes": 36127,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/routesj",
+          "elapsed": 82.97099999999955,
+          "firstUbusMs": 56.089749999999185,
+          "sameDoc": false,
+          "wireBytes": 39043,
+          "reqCount": 21,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/nftables",
+          "elapsed": 78.96229099999982,
+          "firstUbusMs": 45.987874999998894,
+          "sameDoc": false,
+          "wireBytes": 99819,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 118.52879199999916,
+          "firstUbusMs": 62.720125000001644,
+          "sameDoc": false,
+          "wireBytes": 176296,
+          "reqCount": 18,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/processes",
+          "elapsed": 189.08699999999953,
+          "firstUbusMs": 50.388208000000304,
+          "sameDoc": false,
+          "wireBytes": 47251,
+          "reqCount": 16,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/realtime/load",
+          "elapsed": 68.09825000000092,
+          "firstUbusMs": 53.37474999999904,
+          "sameDoc": false,
+          "wireBytes": 35719,
+          "reqCount": 18,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/system",
+          "elapsed": 128.79349999999977,
+          "firstUbusMs": 59.13875000000007,
+          "sameDoc": false,
+          "wireBytes": 66570,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/admin/password",
+          "elapsed": 57.70600000000013,
+          "firstUbusMs": 57.55016699999942,
+          "sameDoc": false,
+          "wireBytes": 33227,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/routesj",
+          "elapsed": 94.55133399999977,
+          "firstUbusMs": 55.12237499999901,
+          "sameDoc": false,
+          "wireBytes": 39043,
+          "reqCount": 21,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/nftables",
+          "elapsed": 80.12462500000038,
+          "firstUbusMs": 50.490999999999985,
+          "sameDoc": false,
+          "wireBytes": 99814,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 119.5034169999999,
+          "firstUbusMs": 47.27283299999908,
+          "sameDoc": false,
+          "wireBytes": 176439,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/processes",
+          "elapsed": 175.75054199999977,
+          "firstUbusMs": 51.763042000000496,
+          "sameDoc": false,
+          "wireBytes": 47251,
+          "reqCount": 16,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/realtime/load",
+          "elapsed": 64.89616699999897,
+          "firstUbusMs": 49.83387499999844,
+          "sameDoc": false,
+          "wireBytes": 35719,
+          "reqCount": 18,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/system",
+          "elapsed": 131.9671670000007,
+          "firstUbusMs": 61.34283300000061,
+          "sameDoc": false,
+          "wireBytes": 66713,
+          "reqCount": 34,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/admin/password",
+          "elapsed": 52.63408300000083,
+          "firstUbusMs": 52.49524999999994,
+          "sameDoc": false,
+          "wireBytes": 33227,
+          "reqCount": 17,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/routesj",
+          "elapsed": 75.76100000000042,
+          "firstUbusMs": 58.46820800000023,
+          "sameDoc": false,
+          "wireBytes": 38925,
+          "reqCount": 21,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/nftables",
+          "elapsed": 80.1279169999998,
+          "firstUbusMs": 56.921166000000085,
+          "sameDoc": false,
+          "wireBytes": 100134,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 123.13704200000029,
+          "firstUbusMs": 51.14912499999991,
+          "sameDoc": false,
+          "wireBytes": 176439,
+          "reqCount": 19,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/processes",
+          "elapsed": 190.91354200000023,
+          "firstUbusMs": 52.37149999999929,
+          "sameDoc": false,
+          "wireBytes": 47251,
+          "reqCount": 16,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/realtime/load",
+          "elapsed": 64.14179200000035,
+          "firstUbusMs": 51.56129099999998,
+          "sameDoc": false,
+          "wireBytes": 35719,
+          "reqCount": 18,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/system",
+          "elapsed": 143.25104099999953,
+          "firstUbusMs": 61.782250000000204,
+          "sameDoc": false,
+          "wireBytes": 66570,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/admin/password",
+          "elapsed": 50.981917000000976,
+          "firstUbusMs": 60.677834000000075,
+          "sameDoc": false,
+          "wireBytes": 33227,
+          "reqCount": 17,
+          "cgiCount": 2
+        }
+      ],
+      "clickResultsDirect": []
+    },
+    "aurora": {
+      "summary": {
+        "loginVisibleMs": 46.3,
+        "loginOpaqueMs": 46.3,
+        "loginTtfbMs": 23.2,
+        "switchMedianMs": 64.6,
+        "switchDirectMedianMs": 58.4,
+        "realtimeLoadMs": 37.9,
+        "firstUbusMs": 12.7,
+        "wire10ClicksKiB": 529.7,
+        "wire10ClicksReqs": 89,
+        "wire10ClicksCgis": 2
+      },
+      "perView": {
+        "admin/status/routesj": 53.7,
+        "admin/status/nftables": 50.9,
+        "admin/status/logs/syslog": 80.9,
+        "admin/status/processes": 160.5,
+        "admin/status/realtime/load": 37.9,
+        "admin/system/system": 97.4,
+        "admin/system/admin/password": 62.4
+      },
+      "login": [
+        {
+          "run": 1,
+          "domReady": 91.5,
+          "visibleReady": 91.5,
+          "opaqueReady": 91.5,
+          "wallMs": 250.69479200000023,
+          "ttfb": 22.799999952316284,
+          "dcl": 0,
+          "wireBytes": 253586,
+          "reqCount": 16,
+          "cgiCount": 1
+        },
+        {
+          "run": 2,
+          "domReady": 45.80000001192093,
+          "visibleReady": 45.80000001192093,
+          "opaqueReady": 45.80000001192093,
+          "wallMs": 199.11329199999818,
+          "ttfb": 22,
+          "dcl": 39.89999997615814,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 3,
+          "domReady": 39.60000002384186,
+          "visibleReady": 39.60000002384186,
+          "opaqueReady": 39.60000002384186,
+          "wallMs": 191.8279169999987,
+          "ttfb": 23.69999998807907,
+          "dcl": 0,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 4,
+          "domReady": 52.90000003576279,
+          "visibleReady": 52.90000003576279,
+          "opaqueReady": 52.90000003576279,
+          "wallMs": 207.1487500000003,
+          "ttfb": 25.200000047683716,
+          "dcl": 40.80000001192093,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 5,
+          "domReady": 54.89999997615814,
+          "visibleReady": 54.89999997615814,
+          "opaqueReady": 54.89999997615814,
+          "wallMs": 209.21945799999958,
+          "ttfb": 25.099999964237213,
+          "dcl": 40.09999996423721,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 6,
+          "domReady": 40.80000001192093,
+          "visibleReady": 40.80000001192093,
+          "opaqueReady": 40.80000001192093,
+          "wallMs": 197.02808399999776,
+          "ttfb": 25.30000001192093,
+          "dcl": 40.60000002384186,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 7,
+          "domReady": 52.40000003576279,
+          "visibleReady": 52.40000003576279,
+          "opaqueReady": 52.40000003576279,
+          "wallMs": 206.01008300000103,
+          "ttfb": 22.400000035762787,
+          "dcl": 44.10000002384186,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 8,
+          "domReady": 46.89999997615814,
+          "visibleReady": 46.89999997615814,
+          "opaqueReady": 46.89999997615814,
+          "wallMs": 300.9861669999991,
+          "ttfb": 24.399999976158142,
+          "dcl": 46.69999998807907,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 9,
+          "domReady": 42.09999996423721,
+          "visibleReady": 42.09999996423721,
+          "opaqueReady": 42.09999996423721,
+          "wallMs": 196.1046669999996,
+          "ttfb": 21.899999976158142,
+          "dcl": 40.5,
+          "wireBytes": 252367,
+          "reqCount": 15,
+          "cgiCount": 1
+        },
+        {
+          "run": 10,
+          "domReady": 41.09999996423721,
+          "visibleReady": 41.09999996423721,
+          "opaqueReady": 41.09999996423721,
+          "wallMs": 200.1927910000013,
+          "ttfb": 22.399999976158142,
+          "dcl": 38.39999997615814,
+          "wireBytes": 252163,
+          "reqCount": 14,
+          "cgiCount": 1
+        }
+      ],
+      "wireTrials": [
+        {
+          "trial": 1,
+          "wireBytes": 539995,
+          "wireKiB": 527.3,
+          "reqCount": 100,
+          "cgiCount": 2
+        },
+        {
+          "trial": 2,
+          "wireBytes": 542378,
+          "wireKiB": 529.7,
+          "reqCount": 88,
+          "cgiCount": 2
+        },
+        {
+          "trial": 3,
+          "wireBytes": 542392,
+          "wireKiB": 529.7,
+          "reqCount": 89,
+          "cgiCount": 2
+        }
+      ],
+      "clickResultsHover": [
+        {
+          "cycle": 1,
+          "path": "admin/status/routesj",
+          "elapsed": 64.377542000002,
+          "firstUbusMs": 5.596457999999984,
+          "sameDoc": true,
+          "wireBytes": 8298,
+          "reqCount": 2,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/nftables",
+          "elapsed": 43.06004199999734,
+          "firstUbusMs": 2.8357920000016748,
+          "sameDoc": true,
+          "wireBytes": 69327,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 114.34966700000223,
+          "firstUbusMs": 6.662499999998545,
+          "sameDoc": true,
+          "wireBytes": 158051,
+          "reqCount": 11,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/processes",
+          "elapsed": 159.70974999999817,
+          "firstUbusMs": 12.208458999997674,
+          "sameDoc": true,
+          "wireBytes": 18879,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/realtime/load",
+          "elapsed": 57.88483399999677,
+          "firstUbusMs": 21.191875000000437,
+          "sameDoc": true,
+          "wireBytes": 12513,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/system",
+          "elapsed": 105.65512500000114,
+          "firstUbusMs": 3.275499999999738,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/admin/password",
+          "elapsed": 69.63529100000233,
+          "firstUbusMs": 66.77687499999956,
+          "sameDoc": false,
+          "wireBytes": 44628,
+          "reqCount": 34,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/routesj",
+          "elapsed": 44.65129199999865,
+          "firstUbusMs": 18.86933399999907,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/nftables",
+          "elapsed": 55.157374999998865,
+          "firstUbusMs": 14.239290999998047,
+          "sameDoc": true,
+          "wireBytes": 69187,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 88.6237919999985,
+          "firstUbusMs": 7.488750000000437,
+          "sameDoc": true,
+          "wireBytes": 145851,
+          "reqCount": 10,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/processes",
+          "elapsed": 161.2084160000013,
+          "firstUbusMs": 13.277500000000146,
+          "sameDoc": true,
+          "wireBytes": 16586,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/realtime/load",
+          "elapsed": 34.62024999999994,
+          "firstUbusMs": 7.270333000000392,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/system",
+          "elapsed": 89.2202090000028,
+          "firstUbusMs": 4.837500000001455,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/admin/password",
+          "elapsed": 64.73287499999788,
+          "firstUbusMs": 64.68029200000092,
+          "sameDoc": false,
+          "wireBytes": 41728,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/routesj",
+          "elapsed": 56.162749999999505,
+          "firstUbusMs": 22.790291999997862,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/nftables",
+          "elapsed": 46.70129199999792,
+          "firstUbusMs": 5.924917000000278,
+          "sameDoc": true,
+          "wireBytes": 69306,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 59.9284579999985,
+          "firstUbusMs": 7.635874999999942,
+          "sameDoc": true,
+          "wireBytes": 145708,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/processes",
+          "elapsed": 162.5362909999967,
+          "firstUbusMs": 14.011500000000524,
+          "sameDoc": true,
+          "wireBytes": 16468,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/realtime/load",
+          "elapsed": 22.127916000001278,
+          "firstUbusMs": 8.84295800000109,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/system",
+          "elapsed": 106.8782080000019,
+          "firstUbusMs": 14.078333999997994,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/admin/password",
+          "elapsed": 57.90979099999822,
+          "firstUbusMs": 64.8559580000001,
+          "sameDoc": false,
+          "wireBytes": 41728,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/routesj",
+          "elapsed": 51.27829200000269,
+          "firstUbusMs": 28.406041999998706,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/nftables",
+          "elapsed": 69.79483299999993,
+          "firstUbusMs": 13.298125000001164,
+          "sameDoc": true,
+          "wireBytes": 69013,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 73.10166599999866,
+          "firstUbusMs": 8.689375000001746,
+          "sameDoc": true,
+          "wireBytes": 145708,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/processes",
+          "elapsed": 145.8087919999998,
+          "firstUbusMs": 11.866667000002053,
+          "sameDoc": true,
+          "wireBytes": 16468,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/realtime/load",
+          "elapsed": 41.192957999999635,
+          "firstUbusMs": 23.806166000002122,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/system",
+          "elapsed": 88.08137499999793,
+          "firstUbusMs": 5.561709000001429,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/admin/password",
+          "elapsed": 60.106667000000016,
+          "firstUbusMs": 68.19195799999943,
+          "sameDoc": false,
+          "wireBytes": 41728,
+          "reqCount": 33,
+          "cgiCount": 2
+        }
+      ],
+      "clickResultsDirect": [
+        {
+          "cycle": 1,
+          "path": "admin/status/routesj",
+          "elapsed": 31.31220900000335,
+          "firstUbusMs": 13.892334000000119,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/nftables",
+          "elapsed": 48.66937500000131,
+          "firstUbusMs": 6.760290999998688,
+          "sameDoc": true,
+          "wireBytes": 69059,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 74.85666700000002,
+          "firstUbusMs": 17.233124999998836,
+          "sameDoc": true,
+          "wireBytes": 145708,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/processes",
+          "elapsed": 147.50250000000233,
+          "firstUbusMs": 15.15258299999914,
+          "sameDoc": true,
+          "wireBytes": 16468,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/realtime/load",
+          "elapsed": 25.187417000001005,
+          "firstUbusMs": 6.910249999997177,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/system",
+          "elapsed": 104.81212500000038,
+          "firstUbusMs": 18.137833000000683,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/admin/password",
+          "elapsed": 61.676542000001064,
+          "firstUbusMs": 72.49224999999933,
+          "sameDoc": false,
+          "wireBytes": 41728,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/routesj",
+          "elapsed": 41.966082999999344,
+          "firstUbusMs": 15.855416999998852,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/nftables",
+          "elapsed": 54.525291999998444,
+          "firstUbusMs": 13.587999999999738,
+          "sameDoc": true,
+          "wireBytes": 69112,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 79.81874999999854,
+          "firstUbusMs": 20.935083000000304,
+          "sameDoc": true,
+          "wireBytes": 145708,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/processes",
+          "elapsed": 147.991917000003,
+          "firstUbusMs": 15.386082999997598,
+          "sameDoc": true,
+          "wireBytes": 16468,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/realtime/load",
+          "elapsed": 52.903833000000304,
+          "firstUbusMs": 21.210167000001093,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/system",
+          "elapsed": 93.68558299999859,
+          "firstUbusMs": 5.3240829999995185,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/admin/password",
+          "elapsed": 56.7379170000022,
+          "firstUbusMs": 71.80199999999968,
+          "sameDoc": false,
+          "wireBytes": 41526,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/routesj",
+          "elapsed": 29.622667000003275,
+          "firstUbusMs": 5.226624999999331,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/nftables",
+          "elapsed": 58.57274999999936,
+          "firstUbusMs": 16.090291000000434,
+          "sameDoc": true,
+          "wireBytes": 69112,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 76.61191600000166,
+          "firstUbusMs": 20.06945800000176,
+          "sameDoc": true,
+          "wireBytes": 145708,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/processes",
+          "elapsed": 151.4447500000024,
+          "firstUbusMs": 16.896082999999635,
+          "sameDoc": true,
+          "wireBytes": 16468,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/realtime/load",
+          "elapsed": 41.79599999999846,
+          "firstUbusMs": 21.041791999999987,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/system",
+          "elapsed": 105.68312499999956,
+          "firstUbusMs": 15.95941700000185,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/admin/password",
+          "elapsed": 53.53174999999828,
+          "firstUbusMs": 68.64366699999664,
+          "sameDoc": false,
+          "wireBytes": 41728,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/routesj",
+          "elapsed": 45.64716699999917,
+          "firstUbusMs": 21.110375000000204,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/nftables",
+          "elapsed": 57.129000000000815,
+          "firstUbusMs": 15.451415999999881,
+          "sameDoc": true,
+          "wireBytes": 69052,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 79.40345900000102,
+          "firstUbusMs": 19.9474999999984,
+          "sameDoc": true,
+          "wireBytes": 145708,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/processes",
+          "elapsed": 159.62070799999856,
+          "firstUbusMs": 15.939750000001368,
+          "sameDoc": true,
+          "wireBytes": 16468,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/realtime/load",
+          "elapsed": 30.693250000000262,
+          "firstUbusMs": 11.454084000000876,
+          "sameDoc": true,
+          "wireBytes": 5112,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/system",
+          "elapsed": 107.76762500000041,
+          "firstUbusMs": 17.27929199999926,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/admin/password",
+          "elapsed": 58.17241699999795,
+          "firstUbusMs": 67.34479199999987,
+          "sameDoc": false,
+          "wireBytes": 41728,
+          "reqCount": 33,
+          "cgiCount": 2
+        }
+      ]
+    },
+    "shadcn": {
+      "summary": {
+        "loginVisibleMs": 47.7,
+        "loginOpaqueMs": 679,
+        "loginTtfbMs": 22.9,
+        "switchMedianMs": 58.8,
+        "switchDirectMedianMs": 72.9,
+        "realtimeLoadMs": 38.2,
+        "firstUbusMs": 12.3,
+        "wire10ClicksKiB": 529.4,
+        "wire10ClicksReqs": 89,
+        "wire10ClicksCgis": 2
+      },
+      "perView": {
+        "admin/status/routesj": 45.3,
+        "admin/status/nftables": 50.2,
+        "admin/status/logs/syslog": 78.5,
+        "admin/status/processes": 155.7,
+        "admin/status/realtime/load": 38.2,
+        "admin/system/system": 103.6,
+        "admin/system/admin/password": 66.3
+      },
+      "login": [
+        {
+          "run": 1,
+          "domReady": 58.60000002384186,
+          "visibleReady": 58.60000002384186,
+          "opaqueReady": 702.5,
+          "wallMs": 855.971000000005,
+          "ttfb": 23.19999998807907,
+          "dcl": 72.19999998807907,
+          "wireBytes": 270405,
+          "reqCount": 22,
+          "cgiCount": 1
+        },
+        {
+          "run": 2,
+          "domReady": 48.69999998807907,
+          "visibleReady": 48.69999998807907,
+          "opaqueReady": 680.6999999880791,
+          "wallMs": 833.6219160000037,
+          "ttfb": 23.69999998807907,
+          "dcl": 67,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 3,
+          "domReady": 42.19999998807907,
+          "visibleReady": 42.19999998807907,
+          "opaqueReady": 677.3999999761581,
+          "wallMs": 830.2727920000034,
+          "ttfb": 25.100000023841858,
+          "dcl": 77.39999997615814,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 4,
+          "domReady": 56.90000003576279,
+          "visibleReady": 56.90000003576279,
+          "opaqueReady": 688.6000000238419,
+          "wallMs": 841.2843330000032,
+          "ttfb": 23.100000023841858,
+          "dcl": 74.40000003576279,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 5,
+          "domReady": 43.10000002384186,
+          "visibleReady": 43.10000002384186,
+          "opaqueReady": 674,
+          "wallMs": 826.8101670000033,
+          "ttfb": 21.100000023841858,
+          "dcl": 61.89999997615814,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 6,
+          "domReady": 52.39999997615814,
+          "visibleReady": 52.39999997615814,
+          "opaqueReady": 689,
+          "wallMs": 893.1346249999988,
+          "ttfb": 23.599999964237213,
+          "dcl": 64.5,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 7,
+          "domReady": 41,
+          "visibleReady": 41,
+          "opaqueReady": 671.0999999642372,
+          "wallMs": 824.5118749999965,
+          "ttfb": 20.599999964237213,
+          "dcl": 64.89999997615814,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 8,
+          "domReady": 45.10000002384186,
+          "visibleReady": 45.10000002384186,
+          "opaqueReady": 674.3000000119209,
+          "wallMs": 827.0027090000003,
+          "ttfb": 21.30000001192093,
+          "dcl": 67.90000003576279,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 9,
+          "domReady": 46.60000002384186,
+          "visibleReady": 46.60000002384186,
+          "opaqueReady": 675.3999999761581,
+          "wallMs": 827.9230000000025,
+          "ttfb": 22.69999998807907,
+          "dcl": 70.69999998807907,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        },
+        {
+          "run": 10,
+          "domReady": 55.69999998807907,
+          "visibleReady": 55.69999998807907,
+          "opaqueReady": 688.6000000238419,
+          "wallMs": 1066.0959999999977,
+          "ttfb": 21.399999976158142,
+          "dcl": 67.60000002384186,
+          "wireBytes": 268921,
+          "reqCount": 21,
+          "cgiCount": 1
+        }
+      ],
+      "wireTrials": [
+        {
+          "trial": 1,
+          "wireBytes": 540245,
+          "wireKiB": 527.6,
+          "reqCount": 101,
+          "cgiCount": 2
+        },
+        {
+          "trial": 2,
+          "wireBytes": 542513,
+          "wireKiB": 529.8,
+          "reqCount": 89,
+          "cgiCount": 2
+        },
+        {
+          "trial": 3,
+          "wireBytes": 542092,
+          "wireKiB": 529.4,
+          "reqCount": 87,
+          "cgiCount": 2
+        }
+      ],
+      "clickResultsHover": [
+        {
+          "cycle": 1,
+          "path": "admin/status/routesj",
+          "elapsed": 48.63620799999626,
+          "firstUbusMs": 3.61083299999882,
+          "sameDoc": true,
+          "wireBytes": 8298,
+          "reqCount": 2,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/nftables",
+          "elapsed": 44.772750000003725,
+          "firstUbusMs": 3.015417000002344,
+          "sameDoc": true,
+          "wireBytes": 69201,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 87.05087500000081,
+          "firstUbusMs": 6.416833000002953,
+          "sameDoc": true,
+          "wireBytes": 153520,
+          "reqCount": 11,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/processes",
+          "elapsed": 162.60687500000495,
+          "firstUbusMs": 17.251416999999492,
+          "sameDoc": true,
+          "wireBytes": 18649,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/realtime/load",
+          "elapsed": 50.54899999999907,
+          "firstUbusMs": 14.600917000003392,
+          "sameDoc": true,
+          "wireBytes": 12513,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/system",
+          "elapsed": 97.23337500000343,
+          "firstUbusMs": 4.841999999996915,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/admin/password",
+          "elapsed": 74.34975000000122,
+          "firstUbusMs": 61.52345900000364,
+          "sameDoc": false,
+          "wireBytes": 38895,
+          "reqCount": 34,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/routesj",
+          "elapsed": 55.63066699999763,
+          "firstUbusMs": 28.504875000005995,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/nftables",
+          "elapsed": 59.263874999996915,
+          "firstUbusMs": 4.34295800000109,
+          "sameDoc": true,
+          "wireBytes": 69314,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 72.63983299999381,
+          "firstUbusMs": 6.338750000002619,
+          "sameDoc": true,
+          "wireBytes": 145734,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/processes",
+          "elapsed": 151.85133399999904,
+          "firstUbusMs": 18.598666999998386,
+          "sameDoc": true,
+          "wireBytes": 16743,
+          "reqCount": 4,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/realtime/load",
+          "elapsed": 46.894124999998894,
+          "firstUbusMs": 12.890416999995068,
+          "sameDoc": true,
+          "wireBytes": 5114,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/system",
+          "elapsed": 92.89508300000307,
+          "firstUbusMs": 4.363582999998471,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/admin/password",
+          "elapsed": 58.31720800000039,
+          "firstUbusMs": 65.11366700000508,
+          "sameDoc": false,
+          "wireBytes": 35995,
+          "reqCount": 32,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/routesj",
+          "elapsed": 41.91595799999777,
+          "firstUbusMs": 15.131792000000132,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/nftables",
+          "elapsed": 52.84929199999897,
+          "firstUbusMs": 4.868207999999868,
+          "sameDoc": true,
+          "wireBytes": 69068,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 58.36250000000291,
+          "firstUbusMs": 6.846666999997979,
+          "sameDoc": true,
+          "wireBytes": 145734,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/processes",
+          "elapsed": 159.60179199999402,
+          "firstUbusMs": 21.869666999999026,
+          "sameDoc": true,
+          "wireBytes": 16613,
+          "reqCount": 4,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/realtime/load",
+          "elapsed": 29.417374999997264,
+          "firstUbusMs": 9.992915999995603,
+          "sameDoc": true,
+          "wireBytes": 5116,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/system",
+          "elapsed": 163.5734169999996,
+          "firstUbusMs": 18.322999999996682,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/admin/password",
+          "elapsed": 55.46145799999795,
+          "firstUbusMs": 61.45637500000157,
+          "sameDoc": false,
+          "wireBytes": 35995,
+          "reqCount": 32,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/routesj",
+          "elapsed": 34.62949999999546,
+          "firstUbusMs": 11.778041999998095,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/nftables",
+          "elapsed": 47.49641700000211,
+          "firstUbusMs": 2.8192500000004657,
+          "sameDoc": true,
+          "wireBytes": 69020,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 84.26599999999598,
+          "firstUbusMs": 6.693665999999212,
+          "sameDoc": true,
+          "wireBytes": 145734,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/processes",
+          "elapsed": 150.7807080000057,
+          "firstUbusMs": 17.255624999997963,
+          "sameDoc": true,
+          "wireBytes": 16613,
+          "reqCount": 4,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/realtime/load",
+          "elapsed": 26.75629199999821,
+          "firstUbusMs": 5.424542000000656,
+          "sameDoc": true,
+          "wireBytes": 5118,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/system",
+          "elapsed": 109.92899999999645,
+          "firstUbusMs": 18.9072079999969,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/admin/password",
+          "elapsed": 100.8670409999977,
+          "firstUbusMs": 95.92979200000264,
+          "sameDoc": false,
+          "wireBytes": 191489,
+          "reqCount": 34,
+          "cgiCount": 2
+        }
+      ],
+      "clickResultsDirect": [
+        {
+          "cycle": 1,
+          "path": "admin/status/routesj",
+          "elapsed": 38.99120799999946,
+          "firstUbusMs": 8.827833999996074,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/nftables",
+          "elapsed": 73.44933299999684,
+          "firstUbusMs": 4.281624999995984,
+          "sameDoc": true,
+          "wireBytes": 69282,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 68.90708299999824,
+          "firstUbusMs": 9.6909169999999,
+          "sameDoc": true,
+          "wireBytes": 150291,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/processes",
+          "elapsed": 148.97079200000007,
+          "firstUbusMs": 13.57100000000355,
+          "sameDoc": true,
+          "wireBytes": 16470,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/status/realtime/load",
+          "elapsed": 36.338167000001704,
+          "firstUbusMs": 18.71708299999591,
+          "sameDoc": true,
+          "wireBytes": 5120,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/system",
+          "elapsed": 98.92479199999798,
+          "firstUbusMs": 5.616666999994777,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 1,
+          "path": "admin/system/admin/password",
+          "elapsed": 78.7960000000021,
+          "firstUbusMs": 78.67937499999971,
+          "sameDoc": false,
+          "wireBytes": 41906,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/routesj",
+          "elapsed": 35.85687499999767,
+          "firstUbusMs": 20.890458000001672,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/nftables",
+          "elapsed": 58.858124999998836,
+          "firstUbusMs": 11.455416999997396,
+          "sameDoc": true,
+          "wireBytes": 69148,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 74.16412499999569,
+          "firstUbusMs": 17.268000000003667,
+          "sameDoc": true,
+          "wireBytes": 145734,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/processes",
+          "elapsed": 146.11658300000272,
+          "firstUbusMs": 12.075457999999344,
+          "sameDoc": true,
+          "wireBytes": 16470,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/status/realtime/load",
+          "elapsed": 32.112665999993624,
+          "firstUbusMs": 12.792374999997264,
+          "sameDoc": true,
+          "wireBytes": 5120,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/system",
+          "elapsed": 110.84183399999893,
+          "firstUbusMs": 17.84020800000144,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 2,
+          "path": "admin/system/admin/password",
+          "elapsed": 73.42420799999672,
+          "firstUbusMs": 73.122749999995,
+          "sameDoc": false,
+          "wireBytes": 41906,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/routesj",
+          "elapsed": 35.601166000000376,
+          "firstUbusMs": 21.05408400000306,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/nftables",
+          "elapsed": 54.42791700000089,
+          "firstUbusMs": 5.835166999997455,
+          "sameDoc": true,
+          "wireBytes": 69015,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 96.02725000000646,
+          "firstUbusMs": 21.052499999997963,
+          "sameDoc": true,
+          "wireBytes": 145734,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/processes",
+          "elapsed": 143.3068340000027,
+          "firstUbusMs": 15.103083000001789,
+          "sameDoc": true,
+          "wireBytes": 16470,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/status/realtime/load",
+          "elapsed": 26.625708000006853,
+          "firstUbusMs": 7.520250000001397,
+          "sameDoc": true,
+          "wireBytes": 5121,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/system",
+          "elapsed": 113.86041600000317,
+          "firstUbusMs": 17.762125000001106,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 3,
+          "path": "admin/system/admin/password",
+          "elapsed": 59.20870800000557,
+          "firstUbusMs": 62.39354199999798,
+          "sameDoc": false,
+          "wireBytes": 41906,
+          "reqCount": 33,
+          "cgiCount": 2
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/routesj",
+          "elapsed": 39.66729199999827,
+          "firstUbusMs": 18.78895900000498,
+          "sameDoc": true,
+          "wireBytes": 6079,
+          "reqCount": 7,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/nftables",
+          "elapsed": 59.48775000000023,
+          "firstUbusMs": 11.494124999997439,
+          "sameDoc": true,
+          "wireBytes": 69321,
+          "reqCount": 6,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/logs/syslog",
+          "elapsed": 92.41954200000328,
+          "firstUbusMs": 16.563791000000492,
+          "sameDoc": true,
+          "wireBytes": 145734,
+          "reqCount": 9,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/processes",
+          "elapsed": 159.88858299999993,
+          "firstUbusMs": 17.343333999997412,
+          "sameDoc": true,
+          "wireBytes": 16470,
+          "reqCount": 3,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/status/realtime/load",
+          "elapsed": 39.15470799999457,
+          "firstUbusMs": 17.52337499999703,
+          "sameDoc": true,
+          "wireBytes": 5122,
+          "reqCount": 5,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/system",
+          "elapsed": 99.2421669999967,
+          "firstUbusMs": 11.887542000004032,
+          "sameDoc": true,
+          "wireBytes": 34992,
+          "reqCount": 15,
+          "cgiCount": 0
+        },
+        {
+          "cycle": 4,
+          "path": "admin/system/admin/password",
+          "elapsed": 72.27854200000002,
+          "firstUbusMs": 71.7258340000044,
+          "sameDoc": false,
+          "wireBytes": 41906,
+          "reqCount": 33,
+          "cgiCount": 2
+        }
+      ]
+    }
+  }
+}

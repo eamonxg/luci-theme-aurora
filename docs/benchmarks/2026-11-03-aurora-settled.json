@@ -1,0 +1,5671 @@
+{
+  "date": "2026-11-03T15:51:30.835Z",
+  "browser": "156.0.8078.74",
+  "baseRef": "HEAD",
+  "theme": "aurora",
+  "emptyCatalog": true,
+  "hoverMs": 0,
+  "warmRevisit": true,
+  "settleMs": 600,
+  "scope": "Real device via loopback proxy; router/footer/empty-catalog overlay; no deployment",
+  "summary": [
+    {
+      "scenario": "boot",
+      "mode": "before",
+      "n": 10,
+      "ttfb": 119.1,
+      "dcl": 256.6,
+      "menu": 711.3,
+      "router": 712.1,
+      "view": 764.3
+    },
+    {
+      "scenario": "boot",
+      "mode": "after",
+      "n": 10,
+      "ttfb": 126.4,
+      "dcl": 200,
+      "menu": 654.7,
+      "router": 654.8,
+      "view": 691.4
+    },
+    {
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "mode": "before",
+      "n": 10,
+      "elapsed": 436,
+      "warmElapsed": 192.5
+    },
+    {
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "mode": "after",
+      "n": 10,
+      "elapsed": 435.5,
+      "warmElapsed": 217.4
+    },
+    {
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "mode": "before",
+      "n": 10,
+      "elapsed": 346,
+      "warmElapsed": 102
+    },
+    {
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "mode": "after",
+      "n": 10,
+      "elapsed": 376.8,
+      "warmElapsed": 118
+    }
+  ],
+  "errors": [],
+  "samples": [
+    {
+      "mode": "before",
+      "run": 0,
+      "scenario": "boot",
+      "menu": 706.1999999955297,
+      "router": 706.7999999970198,
+      "view": 749.8999999985099,
+      "ttfb": 136.39999999850988,
+      "dcl": 269.19999999552965,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 261.09999999403954,
+          "duration": 20.200000002980232
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 301.79999999701977,
+          "duration": 10.5
+        }
+      ],
+      "translation": [
+        {
+          "duration": 111.70000000298023,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 0,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 481,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 98.80000000447035,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 95.30000000447035,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 94.19999999552965,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 43.70000000298023,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 44.399999998509884,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 42.19999999552965,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 46.29999999701977,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 44,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 45.399999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 31.700000002980232,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 124.90000000596046,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 24.399999998509884,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 25.799999997019768,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 24,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 24.299999997019768,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 24.799999997019768,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 25.30000000447035,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 67.69999999552965,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.399999998509884,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 13.5,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 33.69999999552965,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 203.19999999552965,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 47.399999998509884,
+          "transferred": 5606
+        },
+        {
+          "name": "/ubus/",
+          "duration": 51.69999999552965,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 12.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 37.20000000298023,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 0,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 452.69999999552965,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 20.19999999552965,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 15.899999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 60.80000000447035,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 60.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 60.100000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 34.100000001490116,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 19.299999997019768,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 126.60000000149012,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 44.29999999701977,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 44.30000000447035,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 42.600000001490116,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 42.899999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 42.899999998509884,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 43.400000005960464,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 113.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 64.10000000149012,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 50.399999998509884,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 135.39999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 54.600000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 30.899999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 47.19999999552965,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "after",
+      "run": 0,
+      "scenario": "boot",
+      "menu": 975.6000000014901,
+      "router": 975.6000000014901,
+      "view": 1031.8000000044703,
+      "ttfb": 140.40000000596046,
+      "dcl": 212.90000000596046,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 212.5,
+          "duration": 74.10000000149012
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 212.60000000149012,
+          "duration": 14.899999998509884
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 0,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 508.3999999985099,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 38.400000005960464,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 29.600000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 45.30000000447035,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 46.29999999701977,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 45.600000001490116,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 62.5,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 27.799999997019768,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 138.5,
+          "transferred": 35334
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 76.5,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 77.09999999403954,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 34.400000005960464,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 34.20000000298023,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 74.10000000149012,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 75,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 96.70000000298023,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.299999997019768,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 42.79999999701977,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 35.600000001490116,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 260.80000000447035,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 17.5,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 56.20000000298023,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 91,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 0,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 648.5,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 107.80000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 81.60000000149012,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 82.19999999552965,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 73,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 28,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 140.10000000149012,
+          "transferred": 23022
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 61.30000000447035,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 61.29999999701977,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 58,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 58.80000000447035,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 59.5,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 60.399999998509884,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 149.69999999552965,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 83.60000000149012,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.200000002980232,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 135.89999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 28.30000000447035,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 73.80000000447035,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 81.29999999701977,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 1,
+      "scenario": "boot",
+      "menu": 920,
+      "router": 920,
+      "view": 1051.7999999970198,
+      "ttfb": 139.09999999403954,
+      "dcl": 233.5,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 233.19999999552965,
+          "duration": 5
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 233.19999999552965,
+          "duration": 32.70000000298023
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 1,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 558.2999999970198,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 57.900000005960464,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 57.100000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 67.5,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 76.79999999701977,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 67.79999999701977,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 115,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 42.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 137.70000000298023,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 53.5,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 52,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 53.5,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 52.30000000447035,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 52.29999999701977,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 52.600000001490116,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 85.80000000447035,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 38.19999999552965,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 45.899999998509884,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.600000001490116,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 219.5,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 43.899999998509884,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 75,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 15.900000005960464,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 33.599999994039536,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 1,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 377.1000000014901,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 40.30000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 31.700000002980232,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 31.299999997019768,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 45.29999999701977,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 40.099999994039536,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 110.29999999701977,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 11,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 10.900000005960464,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 25.900000005960464,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 10.300000004470348,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 24.899999998509884,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 25.299999997019768,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 54.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 21.099999994039536,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 45,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 117.40000000596046,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 29,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 14,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 51.30000000447035,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "before",
+      "run": 1,
+      "scenario": "boot",
+      "menu": 785.6999999955297,
+      "router": 786.3999999985099,
+      "view": 825.8999999985099,
+      "ttfb": 140.89999999850988,
+      "dcl": 264.19999999552965,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 256.19999999552965,
+          "duration": 43.600000001490116
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 348.6000000014901,
+          "duration": 0.8999999985098839
+        }
+      ],
+      "translation": [
+        {
+          "duration": 102.70000000298023,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 1,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 592.1999999955297,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 151.09999999403954,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 109.90000000596046,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 146.39999999850988,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 29.19999999552965,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 29.299999997019768,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 27.80000000447035,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 33.400000005960464,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 27.900000005960464,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 32,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 16.400000005960464,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 147.5,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 49.20000000298023,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 49.20000000298023,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 48.69999999552965,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 49.099999994039536,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 61,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 61.20000000298023,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 132.79999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 35.599999994039536,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 34.19999999552965,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 18.299999997019768,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 18.399999998509884,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 18.100000001490116,
+          "transferred": 14741
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 18,
+          "transferred": 4749
+        }
+      ],
+      "warmElapsed": 283.8999999985099,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 64.69999999552965,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 67.39999999850988,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 21.700000002980232,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 61.600000001490116,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 1,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 308.3999999985099,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 27.69999999552965,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 23.19999999552965,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 20.700000002980232,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 20.5,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 20.299999997019768,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 42.69999999552965,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 25.400000005960464,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 100.80000000447035,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 28,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 27,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 28,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 26.700000002980232,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 27.100000001490116,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 27.399999998509884,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 61.600000001490116,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 15.5,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 32.69999999552965,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 117.5,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 21,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 49.100000001490116,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 51.5,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 2,
+      "scenario": "boot",
+      "menu": 790.1000000014901,
+      "router": 791.1000000014901,
+      "view": 864.7999999970198,
+      "ttfb": 111.79999999701977,
+      "dcl": 255.5,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 249.5,
+          "duration": 29.100000001490116
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 305.79999999701977,
+          "duration": 0.30000000447034836
+        }
+      ],
+      "translation": [
+        {
+          "duration": 128.5,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 2,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 429.1000000014901,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 36.70000000298023,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 18.200000002980232,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 50.399999998509884,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 50.29999999701977,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 50.5,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 63.70000000298023,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 50,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 63.20000000298023,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 23.899999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 114.60000000149012,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 39.80000000447035,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 39.899999998509884,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 37.899999998509884,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 38.69999999552965,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 39,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 38.79999999701977,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 84.79999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 36.099999994039536,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 33.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 22.599999994039536,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 21.600000001490116,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 21.299999997019768,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 21.19999999552965,
+          "transferred": 4749
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 21.299999997019768,
+          "transferred": 14741
+        }
+      ],
+      "warmElapsed": 137.29999999701977,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 15.399999998509884,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 39.600000001490116,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 14.5,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 20,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 2,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 268.8999999985099,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 12.699999995529652,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 23.600000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 23.5,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 23.19999999552965,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 15.299999997019768,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 31.899999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 94.79999999701977,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 33.69999999552965,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 35.30000000447035,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 33.70000000298023,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 34.20000000298023,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 34.29999999701977,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 34.69999999552965,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 75.60000000149012,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 20,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.30000000447035,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 184.39999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 107.79999999701977,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 18.299999997019768,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 36.400000005960464,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "after",
+      "run": 2,
+      "scenario": "boot",
+      "menu": 654.2000000029802,
+      "router": 654.2000000029802,
+      "view": 698.7000000029802,
+      "ttfb": 145.39999999850988,
+      "dcl": 202.70000000298023,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 202.5,
+          "duration": 33.80000000447035
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 202.5,
+          "duration": 50.20000000298023
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 2,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 421.8999999985099,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 27,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 23.899999998509884,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 22.900000005960464,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 37.29999999701977,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 38.099999994039536,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 37.20000000298023,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 43,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 15.799999997019768,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 121.60000000149012,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 24.299999997019768,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 23.399999998509884,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 24.19999999552965,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 23.200000002980232,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 23.400000005960464,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 23.80000000447035,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 71.09999999403954,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 35.599999994039536,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.399999998509884,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 54.400000005960464,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 228,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 41.599999994039536,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 37.600000001490116,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 63.80000000447035,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 25.5,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 2,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 292.3999999985099,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 26.399999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 24.600000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 24.399999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 16.399999998509884,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 33.100000001490116,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 91.90000000596046,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 16.5,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 15.700000002980232,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 15.800000004470348,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 16.600000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 15.800000004470348,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 16.100000001490116,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 75.30000000447035,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 38,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.399999998509884,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 118.79999999701977,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 11.899999998509884,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 28,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 66.79999999701977,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 3,
+      "scenario": "boot",
+      "menu": 608.5,
+      "router": 608.5,
+      "view": 665.8000000044703,
+      "ttfb": 123.70000000298023,
+      "dcl": 171.30000000447035,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 169.89999999850988,
+          "duration": 44.600000001490116
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 170,
+          "duration": 0.8999999985098839
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 3,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 449.19999999552965,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 34.599999994039536,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 31.100000001490116,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 30.100000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 22.799999997019768,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 22.5,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 22.80000000447035,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 28.399999998509884,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 13.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 147.80000000447035,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 29.700000002980232,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 29.700000002980232,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 28.600000001490116,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 28.899999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 28.899999998509884,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 29,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 79.29999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 30.900000005960464,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 53.79999999701977,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 48.20000000298023,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 17.700000002980232,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 17.600000001490116,
+          "transferred": 14741
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 19.100000001490116,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 18.899999998509884,
+          "transferred": 4749
+        }
+      ],
+      "warmElapsed": 259,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 76.5,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 50.100000001490116,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.5,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 44,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 3,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 393.29999999701977,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 25.799999997019768,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 23.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 29.600000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 47.80000000447035,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 26.600000001490116,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 22.5,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 151.5,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 21,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 21,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 20.299999997019768,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 20.299999997019768,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 20.200000002980232,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 20.5,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 75.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 58.900000005960464,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 23.69999999552965,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 335.5,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 59.399999998509884,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 216.10000000149012,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 242.40000000596046,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "before",
+      "run": 3,
+      "scenario": "boot",
+      "menu": 856.2999999970198,
+      "router": 857.1999999955297,
+      "view": 957.6000000014901,
+      "ttfb": 121.10000000149012,
+      "dcl": 284.3999999985099,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 276.8999999985099,
+          "duration": 96.5
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 449.69999999552965,
+          "duration": 0.7000000029802322
+        }
+      ],
+      "translation": [
+        {
+          "duration": 144.20000000298023,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 3,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 442.8999999985099,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 50.600000001490116,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 21.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 41.100000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 38.899999998509884,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 38.69999999552965,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 71.19999999552965,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 69.10000000149012,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 69.09999999403954,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 36.399999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 132.79999999701977,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 61.600000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 61.69999999552965,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 60.600000001490116,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 60.399999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 60.79999999701977,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 60.899999998509884,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 111.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 16.100000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 28.399999998509884,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 45.79999999701977,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 20.30000000447035,
+          "transferred": 6597
+        }
+      ],
+      "warmElapsed": 159.70000000298023,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 16.600000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 45.100000001490116,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 10.899999998509884,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 3,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 353.29999999701977,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 36,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 32.099999994039536,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 26.700000002980232,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 26.700000002980232,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 26.200000002980232,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 42.899999998509884,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 89,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 118.89999999850988,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 20.600000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 26.600000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 20.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 19.899999998509884,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 20.299999997019768,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 26.200000002980232,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 50.70000000298023,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 25,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 39.80000000447035,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 67.10000000149012,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 13,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 10.399999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 30.5,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 4,
+      "scenario": "boot",
+      "menu": 711.2000000029802,
+      "router": 712.1000000014901,
+      "view": 754.1000000014901,
+      "ttfb": 114.5,
+      "dcl": 246.70000000298023,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 246.5,
+          "duration": 34.5
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 341,
+          "duration": 0.3999999985098839
+        }
+      ],
+      "translation": [
+        {
+          "duration": 114.69999999552965,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 4,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 400.5,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 27.899999998509884,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 26.900000005960464,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 22.100000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 22.299999997019768,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 22,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 38.69999999552965,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 21.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 37.69999999552965,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 22.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 125.89999999850988,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 17.600000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 17.700000002980232,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 16.799999997019768,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 16.5,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 16.80000000447035,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 17.100000001490116,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 58.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.5,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 34.899999998509884,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.700000002980232,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 21.899999998509884,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 21.600000001490116,
+          "transferred": 14741
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 21.900000005960464,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 21.5,
+          "transferred": 4749
+        }
+      ],
+      "warmElapsed": 240,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 19.700000002980232,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 56.29999999701977,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 38.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 54.399999998509884,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 4,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 334.40000000596046,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 21.80000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 22.799999997019768,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 22.5,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 22.100000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 36.900000005960464,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 19.5,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 109.60000000149012,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 17.400000005960464,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 18.899999998509884,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 17.19999999552965,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 17.099999994039536,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 18.19999999552965,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 18.5,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 60.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 28.600000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 49.899999998509884,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 99.39999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 13,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 49.30000000447035,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 51.19999999552965,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "after",
+      "run": 4,
+      "scenario": "boot",
+      "menu": 655.1999999955297,
+      "router": 655.2999999970198,
+      "view": 714.3999999985099,
+      "ttfb": 129.19999999552965,
+      "dcl": 200.69999999552965,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 198.10000000149012,
+          "duration": 11.399999998509884
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 198.10000000149012,
+          "duration": 40.29999999701977
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 4,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 382.29999999701977,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 22,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 21.099999994039536,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 19.30000000447035,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 19.5,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 19,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 46.80000000447035,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 30.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 128.20000000298023,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 20.600000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 20.100000001490116,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 33.100000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 24.19999999552965,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 24.299999997019768,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 32.79999999701977,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 73.60000000149012,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 32,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 17.900000005960464,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 33.80000000447035,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 226.10000000149012,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 58.399999998509884,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 43.70000000298023,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 47.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 25,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 4,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 302.90000000596046,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 14.600000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 28.600000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 28.399999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 18.100000001490116,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 10.100000001490116,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 102.60000000149012,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 22.5,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 23,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 21.899999998509884,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 22.30000000447035,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 21.600000001490116,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 22.600000001490116,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 64.70000000298023,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 48.70000000298023,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 22.600000001490116,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 85.39999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 15.300000004470348,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 40.600000001490116,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 48.600000001490116,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 5,
+      "scenario": "boot",
+      "menu": 598.1999999955297,
+      "router": 598.2999999970198,
+      "view": 654,
+      "ttfb": 113,
+      "dcl": 186.5,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 186,
+          "duration": 1.1999999955296516
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 186,
+          "duration": 41.19999999552965
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 5,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 403.8999999985099,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 32,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 28.399999998509884,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 27.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 18.80000000447035,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 18.899999998509884,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 20.5,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 24.19999999552965,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 31.399999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 139.39999999850988,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 20.900000005960464,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 21,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 19,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 18.899999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 20,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 20.19999999552965,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 50.899999998509884,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 28.599999994039536,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 43.600000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 20.19999999552965,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 15.299999997019768,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 15.100000001490116,
+          "transferred": 14741
+        }
+      ],
+      "warmElapsed": 184.5,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 15.600000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 36.399999998509884,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 49.5,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 5,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 380,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 48.099999994039536,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 49.79999999701977,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 50,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 21.80000000447035,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 29.899999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 104.79999999701977,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 9.799999997019768,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 15.600000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 9.799999997019768,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 15.299999997019768,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 15.399999998509884,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 15.5,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 76.89999999850988,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 59.600000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24.200000002980232,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 84.70000000298023,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 31.69999999552965,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 12.300000004470348,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27.299999997019768,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "before",
+      "run": 5,
+      "scenario": "boot",
+      "menu": 711.3999999985099,
+      "router": 712,
+      "view": 720.6000000014901,
+      "ttfb": 126.30000000447035,
+      "dcl": 247.30000000447035,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 238.70000000298023,
+          "duration": 35.100000001490116
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 299.1000000014901,
+          "duration": 0.5
+        }
+      ],
+      "translation": [
+        {
+          "duration": 99.89999999850988,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 5,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 419.20000000298023,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 26.5,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 19.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 74.10000000149012,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 74.29999999701977,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 74.19999999552965,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 78.90000000596046,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 73.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 78,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 17.899999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 117.30000000447035,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 28.19999999552965,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 27.399999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 27.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 28.299999997019768,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 27.900000005960464,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 27.80000000447035,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 52.30000000447035,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 35.600000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27.30000000447035,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24.600000001490116,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 181.80000000447035,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 27,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 40,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.700000002980232,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 33.900000005960464,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 5,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 338.79999999701977,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 36.29999999701977,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 15.099999994039536,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 19.200000002980232,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 18.799999997019768,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 10.199999995529652,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 27.599999994039536,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 129.19999999552965,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 22.399999998509884,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 22.600000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 21.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 21.30000000447035,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 21.5,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 22,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 56.70000000298023,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 23.299999997019768,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 41.5,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 84.29999999701977,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 16.399999998509884,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 31,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 42.80000000447035,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 6,
+      "scenario": "boot",
+      "menu": 710.7999999970198,
+      "router": 711.5999999940395,
+      "view": 741,
+      "ttfb": 109.79999999701977,
+      "dcl": 244.5,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 236.59999999403954,
+          "duration": 51.80000000447035
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 310.5,
+          "duration": 0.5999999940395355
+        }
+      ],
+      "translation": [
+        {
+          "duration": 114.79999999701977,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 6,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 418.8999999985099,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 18.299999997019768,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 17.399999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 44.5,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 32.900000005960464,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 44.5,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 49.70000000298023,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 43.600000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 48.600000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 23.299999997019768,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 131.09999999403954,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 28.600000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 28.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 42.20000000298023,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 43,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 42.19999999552965,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 42.400000005960464,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 69,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 21.600000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 23.69999999552965,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.19999999552965,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 22.899999998509884,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 23.19999999552965,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 22.899999998509884,
+          "transferred": 4749
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 23,
+          "transferred": 14741
+        }
+      ],
+      "warmElapsed": 206.89999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 16.299999997019768,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 95.59999999403954,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 20,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 21.399999998509884,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 6,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 377.1000000014901,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 46.20000000298023,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 23.899999998509884,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 23.69999999552965,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 23.5,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 27.899999998509884,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 12.099999994039536,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 104.70000000298023,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 28.100000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 28.200000002980232,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 27.299999997019768,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 32.399999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 32.29999999701977,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 32.600000001490116,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 57.29999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 53.5,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 103.70000000298023,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 14.5,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 15.5,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 66.10000000149012,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "after",
+      "run": 6,
+      "scenario": "boot",
+      "menu": 612.3999999985099,
+      "router": 612.3999999985099,
+      "view": 680.8000000044703,
+      "ttfb": 112.89999999850988,
+      "dcl": 181.10000000149012,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 180.80000000447035,
+          "duration": 1.1999999955296516
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 180.80000000447035,
+          "duration": 24.5
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 6,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 493.90000000596046,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 31.700000002980232,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 28.19999999552965,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 27.200000002980232,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 59.399999998509884,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 59.70000000298023,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 59.399999998509884,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 75.79999999701977,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 42.29999999701977,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 144.5,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 37.399999998509884,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 37.399999998509884,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 35.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 35.29999999701977,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 36.400000005960464,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 36.30000000447035,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 78.20000000298023,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 17.399999998509884,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.599999994039536,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 44.100000001490116,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 215.39999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 48.100000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 53.600000001490116,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.30000000447035,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 30.899999998509884,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 6,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 407.8999999985099,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 9.800000004470348,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 29.5,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 34.29999999701977,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 13.099999994039536,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 16.600000001490116,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 123.89999999850988,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 46.399999998509884,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 61.20000000298023,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 61.600000001490116,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 61.099999994039536,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 66.89999999850988,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 67.20000000298023,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 116.5,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 50.79999999701977,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 51.5,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 83.89999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 24.600000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 23,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.600000001490116,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 7,
+      "scenario": "boot",
+      "menu": 717.6000000014901,
+      "router": 717.6000000014901,
+      "view": 756.7000000029802,
+      "ttfb": 161.20000000298023,
+      "dcl": 259.70000000298023,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 259.3999999985099,
+          "duration": 5.300000004470348
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 259.3999999985099,
+          "duration": 41.5
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 7,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 379.29999999701977,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 22.69999999552965,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 23.80000000447035,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 18.600000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 24.899999998509884,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 33.5,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 33.69999999552965,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 45.899999998509884,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 16.5,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 124.70000000298023,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 16.80000000447035,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 16.700000002980232,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 17.200000002980232,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 16.700000002980232,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 17.100000001490116,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 17.299999997019768,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 55.29999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24.700000002980232,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 19.799999997019768,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 40.29999999701977,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 21.5,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 21.200000002980232,
+          "transferred": 14741
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 21.5,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 21.19999999552965,
+          "transferred": 4749
+        }
+      ],
+      "warmElapsed": 212.30000000447035,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 36.100000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 66.10000000149012,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 14,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 43.5,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 7,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 376.3999999985099,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 17.100000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 17.900000005960464,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 17.700000002980232,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 40.5,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 22.399999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 114,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 26,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 26,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 24.899999998509884,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 24.69999999552965,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 25.19999999552965,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 25.200000002980232,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 82.20000000298023,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 39,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 51.70000000298023,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 117.60000000149012,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 41.5,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 14.800000004470348,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 38.80000000447035,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "before",
+      "run": 7,
+      "scenario": "boot",
+      "menu": 710.2999999970198,
+      "router": 710.7999999970198,
+      "view": 748.5,
+      "ttfb": 117.10000000149012,
+      "dcl": 257.6000000014901,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 249.70000000298023,
+          "duration": 33.5
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 338.6000000014901,
+          "duration": 0.5
+        }
+      ],
+      "translation": [
+        {
+          "duration": 119.5,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 7,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 421.90000000596046,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 56.30000000447035,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 52.79999999701977,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 51.70000000298023,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 27.600000001490116,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 27.69999999552965,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 27.19999999552965,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 39.19999999552965,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 26.80000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 38.100000001490116,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 18.5,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 127.5,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 29.399999998509884,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 28.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 29.5,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 28.299999997019768,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 28.799999997019768,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 28.80000000447035,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 72.69999999552965,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24.80000000447035,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.69999999552965,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 20.600000001490116,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 21,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 20.5,
+          "transferred": 14741
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 20.600000001490116,
+          "transferred": 4749
+        }
+      ],
+      "warmElapsed": 158.5,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 12.800000004470348,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 42.5,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 20.399999998509884,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 25.19999999552965,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 7,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 375.29999999701977,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 24.200000002980232,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 30.299999997019768,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 30,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 28.30000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 15.399999998509884,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 30.30000000447035,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 95,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 76.09999999403954,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 76.20000000298023,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 75.30000000447035,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 75.20000000298023,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 75.39999999850988,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 75.5,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 133.10000000149012,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 43.600000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 35.899999998509884,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 67.89999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 15.600000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 22.399999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.19999999552965,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 8,
+      "scenario": "boot",
+      "menu": 763.8999999985099,
+      "router": 764.6000000014901,
+      "view": 813.2000000029802,
+      "ttfb": 158,
+      "dcl": 290.6000000014901,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 287.8999999985099,
+          "duration": 86.70000000298023
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 384.80000000447035,
+          "duration": 0.5
+        }
+      ],
+      "translation": [
+        {
+          "duration": 109,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 8,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 515,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 104.60000000149012,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 109.79999999701977,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 98.10000000149012,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 36.70000000298023,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 36.80000000447035,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 37,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 47.100000001490116,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 36.20000000298023,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 46.30000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 15,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 126.29999999701977,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 31.100000001490116,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 29.799999997019768,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 30,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 30.5,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 30.399999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 30.600000001490116,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 69.80000000447035,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 23.700000002980232,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 70,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27.899999998509884,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 216.29999999701977,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 38.5,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 53,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.099999994039536,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 30.100000001490116,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 8,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 274,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 35.600000001490116,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 33.899999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 17.30000000447035,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 17.399999998509884,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 17,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 12.700000002980232,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 20.19999999552965,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 96.29999999701977,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 17.5,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 17.200000002980232,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 17.600000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 16.899999998509884,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 17.100000001490116,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 17.399999998509884,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 57.600000001490116,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 13.600000001490116,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 36.30000000447035,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 117.60000000149012,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 22.799999997019768,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 19.69999999552965,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 52.100000001490116,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "after",
+      "run": 8,
+      "scenario": "boot",
+      "menu": 656.8999999985099,
+      "router": 656.8999999985099,
+      "view": 684.0999999940395,
+      "ttfb": 116.29999999701977,
+      "dcl": 199.29999999701977,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 198.79999999701977,
+          "duration": 45
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 198.89999999850988,
+          "duration": 1.6000000014901161
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 8,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 377.5,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 33,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 19.700000002980232,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 25.399999998509884,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 22.30000000447035,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 23.900000005960464,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 33.100000001490116,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 19.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 135.10000000149012,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 23.400000005960464,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 22.899999998509884,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 29.799999997019768,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 22.69999999552965,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 22.899999998509884,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 29.299999997019768,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 57.399999998509884,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 24.19999999552965,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 12,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 26.69999999552965,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 16.299999997019768,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 15.799999997019768,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 15.900000005960464,
+          "transferred": 4749
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 16,
+          "transferred": 14741
+        }
+      ],
+      "warmElapsed": 162.89999999850988,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 16,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 58.600000001490116,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 12.599999994039536,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 29.200000002980232,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 8,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 338.5,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 36.70000000298023,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 31,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 30.80000000447035,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 14.600000001490116,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 18.69999999552965,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 101.89999999850988,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 55.20000000298023,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 54.5,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 54.70000000298023,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 54.79999999701977,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 54,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 61.79999999701977,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 104.39999999850988,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 12.700000002980232,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 37.900000005960464,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 119,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 32.19999999552965,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 19.600000001490116,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 65.39999999850988,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 9,
+      "scenario": "boot",
+      "menu": 599.3000000044703,
+      "router": 599.3000000044703,
+      "view": 633.6000000014901,
+      "ttfb": 115.80000000447035,
+      "dcl": 171.10000000149012,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 170.80000000447035,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 170.80000000447035,
+          "duration": 27.19999999552965
+        }
+      ],
+      "translation": []
+    },
+    {
+      "mode": "after",
+      "run": 9,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 476.3999999985099,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 25.19999999552965,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 24.400000005960464,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 21.399999998509884,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 38.899999998509884,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 39.600000001490116,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 63.399999998509884,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 33.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 139.5,
+          "transferred": 35336
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 34,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 37.5,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 33.899999998509884,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 33.600000001490116,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 36.79999999701977,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 37.099999994039536,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 70.79999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 17.5,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 19.799999997019768,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 72.5,
+          "transferred": 3958
+        }
+      ],
+      "warmElapsed": 209.80000000447035,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 24.700000002980232,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 74.39999999850988,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 31.100000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27.099999994039536,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "after",
+      "run": 9,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 342.29999999701977,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 35.79999999701977,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 30.899999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 32.70000000298023,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 32.600000001490116,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 20.30000000447035,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 20.899999998509884,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 101.20000000298023,
+          "transferred": 23024
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 27.299999997019768,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 27.299999997019768,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 26.30000000447035,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 26.100000001490116,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 26.299999997019768,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 26.599999994039536,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 72.79999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 35.29999999701977,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 50.100000001490116,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 118.30000000447035,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 34.20000000298023,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 16.5,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 39.600000001490116,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": 0,
+      "queuedPrewarm": 0
+    },
+    {
+      "mode": "before",
+      "run": 9,
+      "scenario": "boot",
+      "menu": 710,
+      "router": 710.5999999940395,
+      "view": 774.5,
+      "ttfb": 111.59999999403954,
+      "dcl": 223.79999999701977,
+      "menuRequests": 1,
+      "modules": [
+        {
+          "name": "/luci-static/resources/menu-aurora.js",
+          "start": 216.79999999701977,
+          "duration": 53.29999999701977
+        },
+        {
+          "name": "/luci-static/resources/router-aurora.js",
+          "start": 323,
+          "duration": 1
+        }
+      ],
+      "translation": [
+        {
+          "duration": 94.60000000149012,
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "mode": "before",
+      "run": 9,
+      "scenario": "/cgi-bin/luci/admin/network/network",
+      "elapsed": 460.80000000447035,
+      "sameDocument": true,
+      "page": "admin-network-network",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 22.600000001490116,
+          "transferred": 63108
+        },
+        {
+          "name": "/luci-static/aurora/patches/admin-network-network.css",
+          "duration": 19.5,
+          "transferred": 386
+        },
+        {
+          "name": "/luci-static/resources/view/network/interfaces.js",
+          "duration": 18.700000002980232,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 33.5,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 35,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 32.399999998509884,
+          "transferred": 17116
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 53.20000000298023,
+          "transferred": 43379
+        },
+        {
+          "name": "/luci-static/resources/tools/widgets.js",
+          "duration": 34.30000000447035,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/network.js",
+          "duration": 52.399999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 38.599999994039536,
+          "transferred": 1575
+        },
+        {
+          "name": "/ubus/",
+          "duration": 122.19999999552965,
+          "transferred": 35335
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 12.299999997019768,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 43,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 43.100000001490116,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 43.600000001490116,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 43.100000001490116,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 43.29999999701977,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 60.79999999701977,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 67.29999999701977,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 13.200000002980232,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 23.100000001490116,
+          "transferred": 3958
+        },
+        {
+          "name": "/luci-static/resources/icons/ethernet_disabled.svg",
+          "duration": 21.69999999552965,
+          "transferred": 6597
+        },
+        {
+          "name": "/luci-static/resources/icons/bridge.svg",
+          "duration": 21.799999997019768,
+          "transferred": 12968
+        },
+        {
+          "name": "/luci-static/resources/icons/switch.svg",
+          "duration": 21.299999997019768,
+          "transferred": 14741
+        },
+        {
+          "name": "/luci-static/resources/icons/wifi.svg",
+          "duration": 21.30000000447035,
+          "transferred": 4749
+        }
+      ],
+      "warmElapsed": 177.69999999552965,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 27.600000001490116,
+          "transferred": 3469
+        },
+        {
+          "name": "/ubus/",
+          "duration": 41.5,
+          "transferred": 12667
+        },
+        {
+          "name": "/ubus/",
+          "duration": 17.600000001490116,
+          "transferred": 1497
+        },
+        {
+          "name": "/ubus/",
+          "duration": 27.100000001490116,
+          "transferred": 3958
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    },
+    {
+      "mode": "before",
+      "run": 9,
+      "scenario": "/cgi-bin/luci/admin/status/channel_analysis",
+      "elapsed": 367.8999999985099,
+      "sameDocument": true,
+      "page": "admin-status-channel_analysis",
+      "prewarm": [],
+      "foreground": [
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 41.79999999701977,
+          "transferred": 12772
+        },
+        {
+          "name": "/luci-static/resources/view/status/channel_analysis.js",
+          "duration": 37.899999998509884,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/network.js",
+          "duration": 68.10000000149012,
+          "transferred": 48134
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 67,
+          "transferred": 1575
+        },
+        {
+          "name": "/luci-static/resources/tools/prng.js",
+          "duration": 67,
+          "transferred": 0
+        },
+        {
+          "name": "/luci-static/resources/firewall.js",
+          "duration": 14.600000001490116,
+          "transferred": 10294
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 14.5,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 98.79999999701977,
+          "transferred": 23023
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcp.js",
+          "duration": 48,
+          "transferred": 2182
+        },
+        {
+          "name": "/luci-static/resources/protocol/ppp.js",
+          "duration": 51.80000000447035,
+          "transferred": 4241
+        },
+        {
+          "name": "/luci-static/resources/protocol/dhcpv6.js",
+          "duration": 52.30000000447035,
+          "transferred": 2350
+        },
+        {
+          "name": "/luci-static/resources/protocol/pppoe.js",
+          "duration": 51.5,
+          "transferred": 3926
+        },
+        {
+          "name": "/luci-static/resources/protocol/static.js",
+          "duration": 51.70000000298023,
+          "transferred": 5456
+        },
+        {
+          "name": "/luci-static/resources/protocol/none.js",
+          "duration": 51.899999998509884,
+          "transferred": 416
+        },
+        {
+          "name": "/ubus/",
+          "duration": 81.19999999552965,
+          "transferred": 463
+        },
+        {
+          "name": "/ubus/",
+          "duration": 15.400000005960464,
+          "transferred": 2438
+        },
+        {
+          "name": "/ubus/",
+          "duration": 32.399999998509884,
+          "transferred": 2974
+        }
+      ],
+      "warmElapsed": 100.29999999701977,
+      "warmForeground": [
+        {
+          "name": "/ubus/",
+          "duration": 39,
+          "transferred": 3469
+        },
+        {
+          "name": "/luci-static/resources/svg/channel_analysis.svg",
+          "duration": 35.5,
+          "transferred": 1977
+        },
+        {
+          "name": "/ubus/",
+          "duration": 30.799999997019768,
+          "transferred": 3327
+        }
+      ],
+      "activePrewarm": null,
+      "queuedPrewarm": null
+    }
+  ],
+  "baseCommit": "2ad17df",
+  "device": {
+    "target": "qualcommax/ipq60xx",
+    "arch": "aarch64_cortex-a53",
+    "revision": "r0-18a969c",
+    "luciResourceVersion": "26.266.57128~f4f91ae-1793714234"
+  }
+}

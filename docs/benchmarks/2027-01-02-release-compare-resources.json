@@ -1,0 +1,981 @@
+{
+  "mode": "release-compare",
+  "date": "2027-01-02T09:38:26.328Z",
+  "rounds": 3,
+  "themes": {
+    "shadcn": {
+      "oldVer": "v0.6.0",
+      "newVer": "v0.7.0",
+      "dashboard1x": {
+        "old": [
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.3,
+            "initTaskMs": 99.37,
+            "initStyleMs": 17,
+            "initLayoutMs": 58.02,
+            "toggle20StyleMs": 146.69,
+            "toggle20LayoutMs": 0.05,
+            "totalStyleAndLayoutMs": 221.76,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 181
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 49.44,
+            "initStyleMs": 19.08,
+            "initLayoutMs": 15.98,
+            "toggle20StyleMs": 150.25,
+            "toggle20LayoutMs": 0.05,
+            "totalStyleAndLayoutMs": 185.37,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 180.31
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 53.44,
+            "initStyleMs": 10.07,
+            "initLayoutMs": 26.54,
+            "toggle20StyleMs": 153.08,
+            "toggle20LayoutMs": 0.06,
+            "totalStyleAndLayoutMs": 189.74,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 179.42
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 47.91,
+            "initStyleMs": 9.76,
+            "initLayoutMs": 19.65,
+            "toggle20StyleMs": 147.51,
+            "toggle20LayoutMs": 0.06,
+            "totalStyleAndLayoutMs": 176.98,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 181.55
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 54.5,
+            "initStyleMs": 9.99,
+            "initLayoutMs": 25.07,
+            "toggle20StyleMs": 150.42,
+            "toggle20LayoutMs": 0.06,
+            "totalStyleAndLayoutMs": 185.54,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 180.08
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 69.28,
+            "initStyleMs": 12.22,
+            "initLayoutMs": 27.86,
+            "toggle20StyleMs": 228.24,
+            "toggle20LayoutMs": 0.19,
+            "totalStyleAndLayoutMs": 268.5,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 167.44
+          }
+        ],
+        "new": [
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 40.38,
+            "initStyleMs": 8.37,
+            "initLayoutMs": 18.68,
+            "toggle20StyleMs": 113.56,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 140.61,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 162.34
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 35.92,
+            "initStyleMs": 9.13,
+            "initLayoutMs": 12.49,
+            "toggle20StyleMs": 110.42,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 132.05,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 162.17
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 35.88,
+            "initStyleMs": 9.19,
+            "initLayoutMs": 11.45,
+            "toggle20StyleMs": 119.65,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 140.3,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 163.97
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 45.13,
+            "initStyleMs": 8.14,
+            "initLayoutMs": 18.69,
+            "toggle20StyleMs": 116.75,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 143.58,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 162.55
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 42.1,
+            "initStyleMs": 15.65,
+            "initLayoutMs": 10.3,
+            "toggle20StyleMs": 115.42,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 141.38,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 161.81
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 31.88,
+            "initStyleMs": 8.75,
+            "initLayoutMs": 10.81,
+            "toggle20StyleMs": 115.44,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 135,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 162.17
+          }
+        ]
+      },
+      "dashboard4x": {
+        "old": [
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 190.65,
+            "initStyleMs": 27.39,
+            "initLayoutMs": 66.09,
+            "toggle20StyleMs": 682.83,
+            "toggle20LayoutMs": 0.06,
+            "totalStyleAndLayoutMs": 776.37,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 160.33
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 153.5,
+            "initStyleMs": 21.35,
+            "initLayoutMs": 52.61,
+            "toggle20StyleMs": 628.38,
+            "toggle20LayoutMs": 0.05,
+            "totalStyleAndLayoutMs": 702.4,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 155.36
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 160.37,
+            "initStyleMs": 25.21,
+            "initLayoutMs": 52.69,
+            "toggle20StyleMs": 668.86,
+            "toggle20LayoutMs": 0.53,
+            "totalStyleAndLayoutMs": 747.28,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 158
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 178.78,
+            "initStyleMs": 23.57,
+            "initLayoutMs": 52.16,
+            "toggle20StyleMs": 686.17,
+            "toggle20LayoutMs": 0.66,
+            "totalStyleAndLayoutMs": 762.56,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 162.94
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 150.77,
+            "initStyleMs": 22.61,
+            "initLayoutMs": 51.98,
+            "toggle20StyleMs": 671.65,
+            "toggle20LayoutMs": 0.08,
+            "totalStyleAndLayoutMs": 746.32,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 154.86
+          },
+          {
+            "ruleCount": 733,
+            "domNodes": 850,
+            "wireKiB": 166.2,
+            "initTaskMs": 189.07,
+            "initStyleMs": 33.67,
+            "initLayoutMs": 64.94,
+            "toggle20StyleMs": 771.85,
+            "toggle20LayoutMs": 0.06,
+            "totalStyleAndLayoutMs": 870.52,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 162.41
+          }
+        ],
+        "new": [
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 112.26,
+            "initStyleMs": 16.75,
+            "initLayoutMs": 31.37,
+            "toggle20StyleMs": 458.4,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 506.51,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 134.86
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 102.12,
+            "initStyleMs": 17.42,
+            "initLayoutMs": 28.92,
+            "toggle20StyleMs": 430.02,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 476.36,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 153.3
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 99.01,
+            "initStyleMs": 14.79,
+            "initLayoutMs": 29.37,
+            "toggle20StyleMs": 505.55,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 549.72,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 138.28
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 104.94,
+            "initStyleMs": 15.72,
+            "initLayoutMs": 29,
+            "toggle20StyleMs": 482.79,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 527.5,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 142.58
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 132.05,
+            "initStyleMs": 20.62,
+            "initLayoutMs": 47.19,
+            "toggle20StyleMs": 510.56,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 578.37,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 140.95
+          },
+          {
+            "ruleCount": 619,
+            "domNodes": 850,
+            "wireKiB": 97,
+            "initTaskMs": 115.43,
+            "initStyleMs": 17.43,
+            "initLayoutMs": 32.95,
+            "toggle20StyleMs": 547.27,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 597.65,
+            "jsHeapUsedMiB": 0.53,
+            "rendererRssMiB": 136.5
+          }
+        ]
+      },
+      "login1x": {
+        "old": [
+          {
+            "wireKiB": 318.8,
+            "taskMs": 26.11,
+            "styleAndLayoutMs": 16.09,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 126.63
+          },
+          {
+            "wireKiB": 318.8,
+            "taskMs": 25.8,
+            "styleAndLayoutMs": 16.29,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 122.88
+          },
+          {
+            "wireKiB": 318.8,
+            "taskMs": 31.67,
+            "styleAndLayoutMs": 22.32,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 122.95
+          },
+          {
+            "wireKiB": 318.8,
+            "taskMs": 30.33,
+            "styleAndLayoutMs": 16.26,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 126.78
+          },
+          {
+            "wireKiB": 318.8,
+            "taskMs": 38.86,
+            "styleAndLayoutMs": 27.08,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 120.28
+          },
+          {
+            "wireKiB": 318.8,
+            "taskMs": 34.25,
+            "styleAndLayoutMs": 22.95,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 122.8
+          }
+        ],
+        "new": [
+          {
+            "wireKiB": 8.8,
+            "taskMs": 17.83,
+            "styleAndLayoutMs": 11.31,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 105.98
+          },
+          {
+            "wireKiB": 8.8,
+            "taskMs": 18.33,
+            "styleAndLayoutMs": 11.06,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 105.97
+          },
+          {
+            "wireKiB": 8.8,
+            "taskMs": 17.81,
+            "styleAndLayoutMs": 11.09,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 105.95
+          },
+          {
+            "wireKiB": 8.8,
+            "taskMs": 39.73,
+            "styleAndLayoutMs": 29.96,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 105.95
+          },
+          {
+            "wireKiB": 8.8,
+            "taskMs": 17.87,
+            "styleAndLayoutMs": 9.98,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 105.81
+          },
+          {
+            "wireKiB": 8.8,
+            "taskMs": 26.47,
+            "styleAndLayoutMs": 12.27,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 106
+          }
+        ]
+      },
+      "summary": {
+        "dashboard1x": {
+          "old": {
+            "ruleCount": 733,
+            "wireKiB": 166.2,
+            "initStyleMs": 11.15,
+            "initLayoutMs": 25.81,
+            "toggle20StyleMs": 150.33,
+            "toggle20LayoutMs": 0.06,
+            "totalStyleAndLayoutMs": 187.64,
+            "rendererRssMiB": 180.2
+          },
+          "new": {
+            "ruleCount": 619,
+            "wireKiB": 97,
+            "initStyleMs": 8.94,
+            "initLayoutMs": 11.97,
+            "toggle20StyleMs": 115.43,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 140.46,
+            "rendererRssMiB": 162.26
+          }
+        },
+        "dashboard4x": {
+          "old": {
+            "ruleCount": 733,
+            "wireKiB": 166.2,
+            "initStyleMs": 24.39,
+            "initLayoutMs": 52.65,
+            "toggle20StyleMs": 677.24,
+            "toggle20LayoutMs": 0.07,
+            "totalStyleAndLayoutMs": 754.92,
+            "rendererRssMiB": 159.17
+          },
+          "new": {
+            "ruleCount": 619,
+            "wireKiB": 97,
+            "initStyleMs": 17.09,
+            "initLayoutMs": 30.37,
+            "toggle20StyleMs": 494.17,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 538.61,
+            "rendererRssMiB": 139.62
+          }
+        },
+        "login1x": {
+          "old": {
+            "wireKiB": 318.8,
+            "taskMs": 31,
+            "styleAndLayoutMs": 19.31,
+            "rendererRssMiB": 122.92
+          },
+          "new": {
+            "wireKiB": 8.8,
+            "taskMs": 18.1,
+            "styleAndLayoutMs": 11.2,
+            "rendererRssMiB": 105.96
+          }
+        }
+      }
+    },
+    "aurora": {
+      "oldVer": "v1.4.0",
+      "newVer": "v1.5.0",
+      "dashboard1x": {
+        "old": [
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 54.55,
+            "initStyleMs": 12.18,
+            "initLayoutMs": 22.69,
+            "toggle20StyleMs": 197.85,
+            "toggle20LayoutMs": 0.1,
+            "totalStyleAndLayoutMs": 232.81,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 182.8
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 55.46,
+            "initStyleMs": 10.42,
+            "initLayoutMs": 26.32,
+            "toggle20StyleMs": 191.71,
+            "toggle20LayoutMs": 0.09,
+            "totalStyleAndLayoutMs": 228.53,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 196.02
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 75.11,
+            "initStyleMs": 13.96,
+            "initLayoutMs": 27.74,
+            "toggle20StyleMs": 198.17,
+            "toggle20LayoutMs": 0.07,
+            "totalStyleAndLayoutMs": 239.94,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 181.2
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 54.56,
+            "initStyleMs": 17.19,
+            "initLayoutMs": 18.57,
+            "toggle20StyleMs": 176.06,
+            "toggle20LayoutMs": 0.08,
+            "totalStyleAndLayoutMs": 211.89,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 195.45
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 59.98,
+            "initStyleMs": 12.18,
+            "initLayoutMs": 27.14,
+            "toggle20StyleMs": 180.28,
+            "toggle20LayoutMs": 0.07,
+            "totalStyleAndLayoutMs": 219.66,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 197.55
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 53.78,
+            "initStyleMs": 15.94,
+            "initLayoutMs": 18.73,
+            "toggle20StyleMs": 184.45,
+            "toggle20LayoutMs": 0.08,
+            "totalStyleAndLayoutMs": 219.19,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 195.55
+          }
+        ],
+        "new": [
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 37.59,
+            "initStyleMs": 10.45,
+            "initLayoutMs": 11.43,
+            "toggle20StyleMs": 121.68,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 143.56,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 169.31
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 45.57,
+            "initStyleMs": 10.26,
+            "initLayoutMs": 19.47,
+            "toggle20StyleMs": 126.76,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 156.49,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 169
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 38.35,
+            "initStyleMs": 10.74,
+            "initLayoutMs": 11.96,
+            "toggle20StyleMs": 133.22,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 155.92,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 168.64
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 42.43,
+            "initStyleMs": 11.73,
+            "initLayoutMs": 13.39,
+            "toggle20StyleMs": 124.12,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 149.25,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 168.97
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 47.23,
+            "initStyleMs": 10.41,
+            "initLayoutMs": 20.75,
+            "toggle20StyleMs": 117.31,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 148.47,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 168.7
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 36.37,
+            "initStyleMs": 9.6,
+            "initLayoutMs": 11.63,
+            "toggle20StyleMs": 119.28,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 140.51,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 168.09
+          }
+        ]
+      },
+      "dashboard4x": {
+        "old": [
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 177.35,
+            "initStyleMs": 30.78,
+            "initLayoutMs": 62.86,
+            "toggle20StyleMs": 868.67,
+            "toggle20LayoutMs": 0.07,
+            "totalStyleAndLayoutMs": 962.39,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 177.64
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 170.16,
+            "initStyleMs": 28.28,
+            "initLayoutMs": 59.29,
+            "toggle20StyleMs": 806.24,
+            "toggle20LayoutMs": 0.09,
+            "totalStyleAndLayoutMs": 893.9,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 169.83
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 175.03,
+            "initStyleMs": 27.96,
+            "initLayoutMs": 60.41,
+            "toggle20StyleMs": 790.07,
+            "toggle20LayoutMs": 0.67,
+            "totalStyleAndLayoutMs": 879.12,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 186.67
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 154.98,
+            "initStyleMs": 25.26,
+            "initLayoutMs": 56.32,
+            "toggle20StyleMs": 776.09,
+            "toggle20LayoutMs": 0.08,
+            "totalStyleAndLayoutMs": 857.76,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 169.28
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 152.81,
+            "initStyleMs": 25.55,
+            "initLayoutMs": 56.27,
+            "toggle20StyleMs": 750.12,
+            "toggle20LayoutMs": 0.82,
+            "totalStyleAndLayoutMs": 832.75,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 179.33
+          },
+          {
+            "ruleCount": 1106,
+            "domNodes": 851,
+            "wireKiB": 220.6,
+            "initTaskMs": 153.68,
+            "initStyleMs": 25.47,
+            "initLayoutMs": 54.84,
+            "toggle20StyleMs": 748.82,
+            "toggle20LayoutMs": 0.63,
+            "totalStyleAndLayoutMs": 829.76,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 185.28
+          }
+        ],
+        "new": [
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 143.2,
+            "initStyleMs": 26.04,
+            "initLayoutMs": 44.99,
+            "toggle20StyleMs": 530.29,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 601.32,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 142.56
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 113.27,
+            "initStyleMs": 21.36,
+            "initLayoutMs": 31.17,
+            "toggle20StyleMs": 513.84,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 566.37,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 162.91
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 127.11,
+            "initStyleMs": 26.24,
+            "initLayoutMs": 34.38,
+            "toggle20StyleMs": 528.72,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 589.35,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 162.5
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 120.73,
+            "initStyleMs": 21.73,
+            "initLayoutMs": 34.23,
+            "toggle20StyleMs": 555.56,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 611.52,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 159.77
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 120.35,
+            "initStyleMs": 21.42,
+            "initLayoutMs": 35.8,
+            "toggle20StyleMs": 515.45,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 572.67,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 163.28
+          },
+          {
+            "ruleCount": 1087,
+            "domNodes": 850,
+            "wireKiB": 127,
+            "initTaskMs": 112.95,
+            "initStyleMs": 21.71,
+            "initLayoutMs": 32.99,
+            "toggle20StyleMs": 520.36,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 575.05,
+            "jsHeapUsedMiB": 0.54,
+            "rendererRssMiB": 163.38
+          }
+        ]
+      },
+      "login1x": {
+        "old": [
+          {
+            "wireKiB": 13.3,
+            "taskMs": 29.6,
+            "styleAndLayoutMs": 20.52,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 114.41
+          },
+          {
+            "wireKiB": 13.3,
+            "taskMs": 25.61,
+            "styleAndLayoutMs": 18.02,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 113
+          },
+          {
+            "wireKiB": 13.3,
+            "taskMs": 27.16,
+            "styleAndLayoutMs": 20.11,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 111.05
+          },
+          {
+            "wireKiB": 13.3,
+            "taskMs": 23.4,
+            "styleAndLayoutMs": 14.16,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 116.14
+          },
+          {
+            "wireKiB": 13.3,
+            "taskMs": 25.95,
+            "styleAndLayoutMs": 18.82,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 114.27
+          },
+          {
+            "wireKiB": 13.3,
+            "taskMs": 31.02,
+            "styleAndLayoutMs": 23.77,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 114.38
+          }
+        ],
+        "new": [
+          {
+            "wireKiB": 9.4,
+            "taskMs": 16.2,
+            "styleAndLayoutMs": 9.17,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 110.84
+          },
+          {
+            "wireKiB": 9.4,
+            "taskMs": 17.4,
+            "styleAndLayoutMs": 10.17,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 110.98
+          },
+          {
+            "wireKiB": 9.4,
+            "taskMs": 16.22,
+            "styleAndLayoutMs": 8.99,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 110.81
+          },
+          {
+            "wireKiB": 9.4,
+            "taskMs": 16.28,
+            "styleAndLayoutMs": 9.19,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 110.77
+          },
+          {
+            "wireKiB": 9.4,
+            "taskMs": 23.44,
+            "styleAndLayoutMs": 16.08,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 110.89
+          },
+          {
+            "wireKiB": 9.4,
+            "taskMs": 24.33,
+            "styleAndLayoutMs": 17.23,
+            "jsHeapUsedMiB": 0.42,
+            "rendererRssMiB": 110.59
+          }
+        ]
+      },
+      "summary": {
+        "dashboard1x": {
+          "old": {
+            "ruleCount": 1106,
+            "wireKiB": 220.6,
+            "initStyleMs": 13.07,
+            "initLayoutMs": 24.51,
+            "toggle20StyleMs": 188.08,
+            "toggle20LayoutMs": 0.08,
+            "totalStyleAndLayoutMs": 224.1,
+            "rendererRssMiB": 195.5
+          },
+          "new": {
+            "ruleCount": 1087,
+            "wireKiB": 127,
+            "initStyleMs": 10.43,
+            "initLayoutMs": 12.68,
+            "toggle20StyleMs": 122.9,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 148.86,
+            "rendererRssMiB": 168.83
+          }
+        },
+        "dashboard4x": {
+          "old": {
+            "ruleCount": 1106,
+            "wireKiB": 220.6,
+            "initStyleMs": 26.76,
+            "initLayoutMs": 57.81,
+            "toggle20StyleMs": 783.08,
+            "toggle20LayoutMs": 0.36,
+            "totalStyleAndLayoutMs": 868.44,
+            "rendererRssMiB": 178.49
+          },
+          "new": {
+            "ruleCount": 1087,
+            "wireKiB": 127,
+            "initStyleMs": 21.72,
+            "initLayoutMs": 34.31,
+            "toggle20StyleMs": 524.54,
+            "toggle20LayoutMs": 0,
+            "totalStyleAndLayoutMs": 582.2,
+            "rendererRssMiB": 162.7
+          }
+        },
+        "login1x": {
+          "old": {
+            "wireKiB": 13.3,
+            "taskMs": 26.56,
+            "styleAndLayoutMs": 19.47,
+            "rendererRssMiB": 114.32
+          },
+          "new": {
+            "wireKiB": 9.4,
+            "taskMs": 16.84,
+            "styleAndLayoutMs": 9.68,
+            "rendererRssMiB": 110.83
+          }
+        }
+      }
+    }
+  },
+  "configEngine": {
+    "oldVer": "v1.2.5 (colorjs.io)",
+    "newVer": "v1.3.0 (zero-dep OKLCH)",
+    "old": {
+      "wireKiB": 70.8,
+      "scriptMs": 2.08,
+      "taskMs": 11.62,
+      "jsHeapUsedMiB": 0.598,
+      "rendererRssMiB": 105.93
+    },
+    "new": {
+      "wireKiB": 16.5,
+      "scriptMs": 0.13,
+      "taskMs": 10.04,
+      "jsHeapUsedMiB": 0.436,
+      "rendererRssMiB": 105.95
+    }
+  }
+}
