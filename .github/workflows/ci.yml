@@ -120,6 +120,8 @@ jobs:
                 [ -d "$d" ] || continue
                 raw="$(basename "$d")"
                 [ "$raw" = "templates" ] && continue
+                # OpenWrt 24.10/25.12 SDK luci.mk has no LUCI_LANG.id (no luci-i18n-base-id)
+                [ "$raw" = "id" ] && continue
                 case "$raw" in
                   zh_Hans) code="zh-cn" ;;
                   zh_Hant) code="zh-tw" ;;
