@@ -88,14 +88,62 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # OpenWrt scripts/feeds and include/scan.mk run `find -L <dir> -maxdepth 5 -name Makefile`.
+          # Guard against broken symlinks and any stray Makefile within depth 5 outside themes/* and applications/*.
+          while IFS= read -r mk; do
+            case "$mk" in
+              ./themes/*/Makefile|./applications/*/Makefile) ;;
+              *) echo "::error::Unexpected Makefile within OpenWrt SCAN_DEPTH=5: $mk"; exit 1 ;;
+            esac
+          done < <(find -L . -maxdepth 5 -name Makefile -not -path './node_modules/*' -not -path './.git/*')
+
           for mk in themes/*/Makefile applications/*/Makefile; do
             [ -f "$mk" ] || continue
+            pkg_dir="$(dirname "$mk")"
+            pkg_name="$(basename "$pkg_dir")"
             grep -q '^PKG_VERSION:=' "$mk" || { echo "::error::$mk missing PKG_VERSION"; exit 1; }
             grep -q '^PKG_RELEASE:=' "$mk" || { echo "::error::$mk missing PKG_RELEASE"; exit 1; }
             grep -q '^LUCI_TITLE:=' "$mk" || { echo "::error::$mk missing LUCI_TITLE"; exit 1; }
             grep -q 'include \$(TOPDIR)/feeds/luci/luci\.mk' "$mk" || { echo "::error::$mk must include \$(TOPDIR)/feeds/luci/luci.mk"; exit 1; }
             grep -q '# call BuildPackage' "$mk" || { echo "::error::$mk missing BuildPackage signature"; exit 1; }
+
+            if [ -d "$pkg_dir/htdocs" ] && [ -n "$(find "$pkg_dir/htdocs" -name '*.js' -print -quit)" ]; then
+              grep -q '^LUCI_MINIFY_JS:=0$' "$mk" || { echo "::error::$mk must set LUCI_MINIFY_JS:=0 to prevent legacy jsmin corruption"; exit 1; }
+            fi
+            if [ -d "$pkg_dir/htdocs" ] && [ -n "$(find "$pkg_dir/htdocs" -name '*.css' -print -quit)" ]; then
+              grep -q '^LUCI_MINIFY_CSS:=0$' "$mk" || { echo "::error::$mk must set LUCI_MINIFY_CSS:=0 to prevent legacy csstidy corruption"; exit 1; }
+            fi
+
+            actual_langs=()
+            if [ -d "$pkg_dir/po" ]; then
+              for d in "$pkg_dir"/po/*/; do
+                [ -d "$d" ] || continue
+                raw="$(basename "$d")"
+                [ "$raw" = "templates" ] && continue
+                case "$raw" in
+                  zh_Hans) code="zh-cn" ;;
+                  zh_Hant) code="zh-tw" ;;
+                  pt_BR)   code="pt-br" ;;
+                  nb_NO)   code="no" ;;
+                  bn_BD)   code="bn" ;;
+                  *)       code="$(printf '%s' "$raw" | tr '_' '-' | tr '[:upper:]' '[:lower:]')" ;;
+                esac
+                actual_langs+=("$code")
+              done
+            fi
+            actual_json="$(printf '%s\n' "${actual_langs[@]+"${actual_langs[@]}"}" | awk 'NF' | sort -u | jq -R . | jq -sc .)"
+            declared_json="$(jq -c --arg p "$pkg_name" '([.packages[] | select(.pkg == $p) | (.langs // [])][0] // []) | sort | unique' cloud/feed/packages.json)"
+            if [ "$actual_json" != "$declared_json" ]; then
+              echo "::error::$pkg_dir/po locales ($actual_json) out of sync with cloud/feed/packages.json langs ($declared_json)"
+              exit 1
+            fi
           done
+
+          if grep -rnE '\./scripts/feeds[[:space:]]+update[[:space:]]+aurora([[:space:]]|$)' README*.md themes/*/README*.md applications/*/README*.md; then
+            echo "::error::READMEs must use './scripts/feeds update -a' so feeds/luci/luci.mk exists before scanning aurora"
+            exit 1
+          fi
+
           for sh_file in applications/*/root/usr/libexec/rpcd/* applications/*/root/etc/uci-defaults/* themes/*/root/etc/uci-defaults/*; do
             [ -f "$sh_file" ] || continue
             sh -n "$sh_file"

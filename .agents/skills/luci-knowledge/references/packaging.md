@@ -15,21 +15,33 @@ Applied to every `*.ut` / `*.htm` under the installed template dir:
 Never judge versioning from the source `.ut`; inspect the installed file or
 the live HTML.
 
-## Theme Makefile
+## Package Makefiles & Feed Integration
 
-- `PKG_VERSION` / `PKG_RELEASE` (date) in `Makefile`. `LUCI_MINIFY_CSS:=`
-  blanks luci.mk's default `LUCI_MINIFY_CSS?=1` (`luci.mk:18`), so the
-  csstidy pass (`luci.mk:274-280`) is skipped for the already-minified
-  `htdocs/`. `LUCI_MINIFY_JS` is **not** blanked: with `CONFIG_LUCI_JSMIN`
-  the package build runs jsmin over `htdocs/**/*.js` (`luci.mk:261-268`),
-  so on-device JS sizes can differ from the repo's — measure on the device
-  when a JS budget is the question.
-- `root/etc/uci-defaults/30_luci-theme-aurora` sets `luci.themes.Aurora` and
-  `luci.main.mediaurlbase` on fresh installs only (`PKG_UPGRADE != 1`).
-- The OpenWrt buildbot has no Node: `htdocs/luci-static/` is the committed
-  output of `pnpm build`; the package copies it verbatim.
-- Floors: OpenWrt 23.05 (ucode templates); Chrome 111 / Safari 16.4 /
-  Firefox 128; the Navigation API is an optional enhancement.
-- CI: `.github/workflows/build-theme-package.yml` builds ipk + apk on tags,
-  manual dispatch, and branch pushes whose head commit message contains
-  `[build]`.
+- `PKG_VERSION` / `PKG_RELEASE` (YYYYMMDD) are pinned in each `Makefile`, and
+  every `Makefile` includes `$(TOPDIR)/feeds/luci/luci.mk`. Because `luci.mk`
+  lives in the `luci` feed, OpenWrt source/SDK users adding `src-git aurora`
+  to `feeds.conf.default` (or `feeds.conf` when present) **must** run
+  `./scripts/feeds update -a` (not `./scripts/feeds update aurora` alone on a
+  fresh checkout) so `feeds/luci/luci.mk` and cross-feed dependency indexes
+  (`+luci-base`, `+rpcd-mod-ucode`) exist before `include/scan.mk` indexes
+  `feeds/aurora`.
+- Both `LUCI_MINIFY_CSS:=0` (on packages shipping `.css`) and
+  `LUCI_MINIFY_JS:=0` (on packages shipping `.js`) override `luci.mk`'s
+  defaults (`LUCI_MINIFY_CSS?=1`, `LUCI_MINIFY_JS?=1`) so legacy `csstidy`
+  (`luci.mk:274-280`) and 2001 `jsmin` (`luci.mk:261-268`) never corrupt
+  pre-minified modern CSS (`@layer`, CSS Nesting, `oklch()`/`lab()`,
+  `color-mix()`) or ES6+ JavaScript bundles.
+- `root/etc/uci-defaults/30_luci-theme-aurora` (and `30_luci-theme-shadcn`)
+  register `luci.themes.*` and set `luci.main.mediaurlbase` on fresh installs
+  only (`PKG_UPGRADE != 1`).
+- OpenWrt build hosts require zero Node.js: `htdocs/` and `ucode/` are the
+  committed production outputs of `corepack pnpm build`.
+- Floors: OpenWrt `>= 23.05` (`ucode` templates); Chrome/Edge `120+` /
+  Safari `17.2+` / Firefox `128+`; the Navigation API is an optional
+  progressive enhancement with automatic MPA fallback.
+- CI: `.github/workflows/ci.yml` guards feed `SCAN_DEPTH=5` `Makefile`
+  boundaries, minifier flags, and `po/` ↔ `cloud/feed/packages.json` locale
+  parity; `.github/workflows/release-package.yml` publishes signed `.apk` +
+  `.ipk` GitHub Releases on `<package>-v<semver>` tags; and
+  `.github/workflows/deploy-feed.yml` builds and deploys the signed
+  `openwrt.eamonxg.fun` binary feed.
