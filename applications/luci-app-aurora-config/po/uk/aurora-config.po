@@ -1,1122 +1,2073 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2737
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3914
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "%d downloads"
+msgstr "Завантажень: %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3544
+msgid "%d included, %s"
+msgstr "%d включено, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3183
+msgid "%d need an update"
+msgstr "%d потрібно оновити"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3180
+msgid "%d need an update before %s"
+msgstr "%d потрібно оновити до %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3188
+msgid "%d not listed for updated routers"
+msgstr "%d не показуються оновленим роутерам"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3554
+msgid "%d not shared — only PNG and SVG under %s travel with a theme"
+msgstr "%d не буде опубліковано — разом із темою передаються лише PNG і SVG менші за %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2345
+msgid "%d of your shared themes are not listed for updated routers"
+msgstr "%d з ваших опублікованих тем не показуються оновленим роутерам"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2357
+msgid "%d of your shared themes need an update"
+msgstr "%d з ваших опублікованих тем потрібно оновити"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3528
+msgid "%d shortcuts"
+msgstr "%d ярликів"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2788
+msgid "%s available"
+msgstr "Доступна %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3938
 msgid "(No icons uploaded)"
 msgstr "(Іконки не завантажено)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2570
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3836
 msgid "(None)"
 msgstr "(Немає)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2594
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:753
+msgid "(disabled)"
+msgstr "(вимкнено)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3913
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "1 download"
+msgstr "1 завантаження"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3182
+msgid "1 needs an update"
+msgstr "1 потрібно оновити"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3179
+msgid "1 needs an update before %s"
+msgstr "1 потрібно оновити до %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3187
+msgid "1 not listed for updated routers"
+msgstr "1 не показується оновленим роутерам"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2344
+msgid "1 of your shared themes is not listed for updated routers"
+msgstr "1 з ваших опублікованих тем не показується оновленим роутерам"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2356
+msgid "1 of your shared themes needs an update"
+msgstr "1 з ваших опублікованих тем потрібно оновити"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3527
+msgid "1 shortcut"
+msgstr "1 ярлик"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3860
 msgid "192×192 icon for the installable web app manifest."
 msgstr "Іконка 192×192 для маніфесту встановлюваного вебдодатка."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2600
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3866
 msgid "512×512 icon for the installable web app manifest."
 msgstr "Іконка 512×512 для маніфесту встановлюваного вебдодатка."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:175
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:229
 msgid "Accent for errors, destructive controls, and critical states."
-msgstr ""
-"Акцент для помилок, деструктивних елементів керування та критичних станів."
+msgstr "Акцент для помилок, деструктивних елементів керування та критичних станів."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:156
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:214
 msgid "Accent for informational alerts, labels, and tooltips."
 msgstr "Акцент для інформаційних сповіщень, міток та підказок."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:197
 msgid "Accent for primary buttons, active navigation, and selected states."
 msgstr "Акцент для основних кнопок, активної навігації та вибраних станів."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:168
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:224
 msgid "Accent for successful operations and healthy status."
 msgstr "Акцент для успішних операцій та нормального стану системи."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:219
 msgid "Accent for warnings, notices, and validation messages."
 msgstr "Акцент для попереджень, зауважень та повідомлений валідації."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:361
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:382
 msgid "Accents for notifications, validation, and status feedback."
 msgstr "Акценти для сповіщень, валідації та зворотного зв'язку про статус."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2528
-msgid "Actions"
-msgstr "Дії"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2481
+msgid "Add"
+msgstr "Додати"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2708
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3909
 msgid "Add shortcuts, assign icons, and drag rows to reorder them."
-msgstr ""
-"Додавайте ярлики, призначайте іконки та перетягуйте рядки, щоб змінити їхній "
-"порядок."
+msgstr "Додавайте ярлики, призначайте іконки та перетягуйте рядки, щоб змінити їхній порядок."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1537
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2321
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2422
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2470
+msgid "Add the Aurora update source"
+msgstr "Додати джерело оновлень Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2331
+msgid "Add update source"
+msgstr "Додати джерело оновлень"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2423
+msgid "Adding the update source…"
+msgstr "Додавання джерела оновлень…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2474
+msgid "Afterwards you can upgrade Aurora in System → Software, like any other OpenWrt package."
+msgstr "Після цього ви зможете оновлювати Aurora в розділі Система → Програми, як і будь-який інший пакунок OpenWrt."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2606
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4058
+msgid "All"
+msgstr "Усі"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:169
 msgid "Amber Sand"
 msgstr "Бурштиновий пісок"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2592
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:946
+msgid "Anonymous"
+msgstr "Анонім"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4023
+msgid "Anyone who applies this gets all of it. You can update or remove it later."
+msgstr "Той, хто застосує це, отримає все перелічене. Пізніше ви зможете це оновити або видалити."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:383
+msgid "App Icon"
+msgstr "Значок застосунку"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3858
 msgid "App Icon 192×192"
 msgstr "Іконка додатка 192×192"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2598
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3864
 msgid "App Icon 512×512"
 msgstr "Іконка додатка 512×512"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2586
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3852
 msgid "Apple Touch Icon"
 msgstr "Іконка Apple Touch"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1665
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1671
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1742
+msgid "Applied."
+msgstr "Застосовано."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1195
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1210
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1720
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1855
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1942
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2001
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2216
 msgid "Apply"
 msgstr "Застосувати"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1614
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1618
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1788
+msgid "Apply Configuration"
+msgstr "Застосувати конфігурацію"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1696
+msgid "Apply My Configuration"
+msgstr "Застосувати мою конфігурацію"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1821
 msgid "Apply Preset"
 msgstr "Застосувати пресет"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1655
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1847
 msgid "Apply failed: %s"
 msgstr "Помилка застосування: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1623
-msgid ""
-"Apply the '%s' preset now? It is saved immediately and the page reloads. "
-"Presets set the light and dark colors only — layout, typography, branding, "
-"navigation, and toolbar are left unchanged."
-msgstr ""
-"Застосувати пресет '%s' зараз? Його буде негайно збережено, а сторінку "
-"перезавантажено. Пресети налаштовують лише світлі та темні кольори — макет, "
-"типографіка, брендинг, навігація та панель інструментів залишаються без змін."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1208
+msgid "Apply it anyway? Your current settings are backed up first."
+msgstr "Все одно застосувати? Поточні налаштування спочатку буде збережено в резервну копію."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1635
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1825
+msgid "Apply the '%s' preset now? It is saved immediately and the page reloads. A preset carries a whole look — colors, navigation, spacing, corner radius, content width, fonts and shortcuts. Whatever the theme you are wearing now brought with it is replaced; images you uploaded yourself stay as they are."
+msgstr "Застосувати пресет «%s» зараз? Він збережеться одразу, сторінку буде перезавантажено. Пресет несе цілий вигляд — кольори, навігацію, відступи, радіус заокруглення, ширину вмісту, шрифти та ярлики. Усе, що принесла нинішня тема, буде замінено; завантажені вами зображення лишаться як є."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1191
+msgid "Apply this configuration now? Your current settings are backed up first."
+msgstr "Застосувати цю конфігурацію зараз? Поточні налаштування спочатку буде збережено в резервну копію."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1705
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1766
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1798
+msgid "Applying"
+msgstr "Застосування"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1831
 msgid "Applying preset..."
 msgstr "Застосування пресету..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1634
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1785
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1933
+msgid "Applying replaces the shortcuts above and removes the logo, icons and backgrounds the current theme brought with it. Images you uploaded yourself stay as they are."
+msgstr "Застосування замінить ярлики вище та вилучить логотип, піктограми й фони, які принесла нинішня тема. Завантажені вами зображення лишаться як є."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1767
+msgid "Applying this configuration…"
+msgstr "Застосування конфігурації…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1076
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1732
+msgid "Applying timed out. Please try again."
+msgstr "Час застосування вичерпано. Спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1830
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2493
 msgid "Applying..."
 msgstr "Зазастосування..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:38
-msgid ""
-"Are you sure you want to update <strong>%h</strong> to version <strong>%h</"
-"strong>?"
-msgstr ""
-"Ви впевнені, що хочете оновити <strong>%h</strong> до версії <strong>%h</"
-"strong>?"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1706
+msgid "Applying…"
+msgstr "Застосування…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2527
-msgid "Asset Filename"
-msgstr "Ім'я файлу ресурсу"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2796
+msgid "Assets not approved"
+msgstr "Ресурси не схвалено"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2551
-msgid ""
-"Assign uploaded images to icons, favicons, PWA metadata, and the login "
-"background. Saved on Save or Save & Apply."
-msgstr ""
-"Призначайте завантажені зображення для іконок, фавіконів, метаданих PWA та "
-"фону сторінки входу. Зберігається при натисканні «Зберегти» або «Зберегти та "
-"застосувати»."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2371
+msgid "Assets not approved: %s"
+msgstr "Ресурси не схвалено: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3816
+msgid "Assign uploaded images to icons, favicons, and PWA metadata. Saved on Save or Save & Apply."
+msgstr "Призначте завантажені зображення значкам, favicon і метаданим PWA. Зберігається через «Зберегти» або «Зберегти й застосувати»."
 
 #: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:3
-msgid "Aurora Settings"
-msgstr "Наinstellungen Aurora"
+msgid "Aurora Theme Design"
+msgstr "Оформлення теми Aurora"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1520
-msgid "Aurora Theme Settings"
-msgstr "Налаштування теми Aurora"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:957
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1318
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:111
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3205
+msgid "Back up identity"
+msgstr "Зберегти особистість"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3067
+msgid "Back up your creator identity"
+msgstr "Збережіть свою особистість автора"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3788
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3802
+msgid "Backdrop Scrim"
+msgstr "Затемнення"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Backed up"
+msgstr "Є резервна копія"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:175
 msgid "Background"
 msgstr "Фон"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:309
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:339
 msgid "Background for error alerts and destructive-action messages."
 msgstr "Фон для сповіщень про помилки та повідомлень про деструктивні дії."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:286
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:322
 msgid "Background for informational alerts, labels, and tooltips."
 msgstr "Фон для інформаційних сповіщень, міток та підказок."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:301
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:334
 msgid "Background for success alerts and healthy-state labels."
 msgstr "Фон для сповіщень про успіх та міток нормального стану системи."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:294
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:329
 msgid "Background for warning alerts, notices, and labels."
 msgstr "Фон для сповіщень про попередження, зауважень та міток."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:121
-msgid "Base surface for panels, cards, forms, tables, and neutral controls."
-msgstr ""
-"Базова поверхня для панелей, карток, форм, таблиць та нейтральних елементів "
-"керування."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2871
+msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
+msgstr "Базовий радіус скруглення кутів для кнопок, полів введення, карток та поверхонь."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:135
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2858
+msgid "Base spacing unit that scales padding and gaps across the interface."
+msgstr "Базова одиниця відступів, що масштабує padding та gaps в інтерфейсі."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:183
+msgid "Base surface for panels, cards, forms, tables, and neutral controls."
+msgstr "Базова поверхня для панелей, карток, форм, таблиць та нейтральних елементів керування."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:196
 msgid "Brand"
 msgstr "Бренд"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2238
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3250
 msgid "Brand Asset Library"
 msgstr "Бібліотека ресурсів бренду"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:234
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:283
 msgid "Brand Hover"
 msgstr "Колір бренду при наведенні"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:391
 msgid "Brand Interaction Details"
 msgstr "Деталі взаємодії з брендом"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:245
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:291
 msgid "Brand-tinted surface for active navigation and selected states."
 msgstr "Поверхня з відтінком бренду для активної навігації та вибраних станів."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1975
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2804
 msgid "Branding & Shortcuts"
-msgstr "Брендинг та ярлики"
+msgstr "Оформлення та ярлики"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1573
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4059
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2371
 msgid "Built-in"
 msgstr "Вбудований"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1627
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1776
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1854
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2467
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:48
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:969
+msgid "Bundled content"
+msgstr "Вкладений вміст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:274
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1166
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2563
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:348
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:370
 msgid "Canvas and panel surfaces that frame the interface."
 msgstr "Поверхні полотна та панелей, що обрамляють інтерфейс."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:388
-msgid "Check for Updates"
-msgstr "Перевірити наявність оновлень"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3814
+msgid "Change your name"
+msgstr "Змініть своє ім'я"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:351
-msgid ""
-"Check for and install updates to the Aurora theme and configuration "
-"packages, pulled from their latest GitHub releases."
-msgstr ""
-"Перевірка та встановлення оновлень для теми Aurora та пакетів конфігурації, "
-"отриманих з їхніх останніх релізів на GitHub."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:451
+msgid "Changes preview here instantly; Save or Save & Apply persists them."
+msgstr "Зміни одразу видно тут; «Зберегти» або «Зберегти й застосувати» закріплює їх."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1750
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2458
 msgid "Checking file…"
 msgstr "Перевірка файлу…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:239
-msgid "Checking for updates..."
-msgstr "Перевірка наявності оновлень..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:227
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:264
-msgid "Checking..."
-msgstr "Перевірка..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1326
 msgid "Choose a literal color for this token"
 msgstr "Виберіть точний колір для цього токена"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2740
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3941
 msgid "Choose an uploaded icon for this shortcut"
 msgstr "Виберіть завантажену іконку для цього ярлика"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3272
+msgid "Choose backup file…"
+msgstr "Вибрати файл резервної копії…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3701
+msgid "Choose the name to publish under."
+msgstr "Виберіть ім'я для публікації."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1870
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1979
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3099
 msgid "Close"
 msgstr "Закрити"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1973
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1905
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1963
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2802
 msgid "Colors"
 msgstr "Кольори"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:373
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:456
+msgid "Colors only"
+msgstr "Лише кольори"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Community"
+msgstr "Спільнота"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1932
+msgid "Computed from the source colors; leave a field empty to keep its automatic value."
+msgstr "Обчислюються з початкових кольорів; порожнє поле зберігає автоматичне значення."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2716
 msgid "Config"
 msgstr "Конфігурація"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1953
-msgid "Config:"
-msgstr "Конфіг:"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1718
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2426
 msgid "Configuration exported successfully."
 msgstr "Конфігурацію успішно експортовано."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1797
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2505
 msgid "Configuration imported successfully."
 msgstr "Конфігурацію успішно імпортовано."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2043
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:308
+msgid "Confirm Upload"
+msgstr "Підтвердити завантаження"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3569
+msgid "Content"
+msgstr "Вміст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2885
 msgid "Content Max Width"
 msgstr "Максимальна ширина контенту"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3448
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:913
+msgid "Content Width"
+msgstr "Ширина вмісту"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:264
 msgid "Control Fill"
 msgstr "Заливка елементів керування"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2032
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3046
+msgid "Copied"
+msgstr "Скопійовано"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3041
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3048
+msgid "Copy"
+msgstr "Копіювати"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:909
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2869
 msgid "Corner Radius"
 msgstr "Радіус скруглення кутів"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:173
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2435
+msgid "Could not add the update source: %s"
+msgstr "Не вдалося додати джерело оновлень: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3059
+msgid "Couldn't copy. The identity is shown above — select it and copy it manually."
+msgstr "Не вдалося скопіювати. Особистість показано вище — виділіть її та скопіюйте вручну."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1074
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1097
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1123
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1131
+msgid "Couldn't reach the theme store. Please try again."
+msgstr "Не вдалося з'єднатися з магазином тем. Спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1108
+msgid "Couldn't read one of the assets from this router. Try reloading the page."
+msgstr "Не вдалося прочитати один із ресурсів з роутера. Перезавантажте сторінку та спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2996
+msgid "Couldn't read your identity. Please try again."
+msgstr "Не вдалося прочитати вашу особистість. Спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3286
+msgid "Couldn't restore that identity. Check it and try again."
+msgstr "Не вдалося відновити цю особистість. Перевірте її та спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1117
+msgid "Couldn't save that name. Try again."
+msgstr "Не вдалося зберегти це ім'я. Спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3235
+msgid "Created automatically the first time you publish — no sign-up, no password. It decides which configurations in the store are yours, and who can change or remove them. Backing it up saves an identity backup file; import that file after a reflash, or on a new router, and your work comes back to you."
+msgstr "Створюється автоматично під час першої публікації — без реєстрації та пароля. Вона визначає, які конфігурації в магазині ваші й хто може їх змінювати чи вилучати. Резервне копіювання зберігає файл резервної копії особистості; імпортуйте його після перепрошивки або на новому роутері, і ваші роботи повернуться до вас."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3137
+msgid "Created the first time you publish — or restore one you backed up."
+msgstr "Створюється під час першої публікації — або відновіть збережену."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2344
+msgid "Custom"
+msgstr "Користувацький"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2917
+msgid "Custom Fonts"
+msgstr "Користувацькі шрифти"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:560
+msgid "Custom admin interface background"
+msgstr "Власне тло інтерфейсу керування"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:578
+msgid "Custom app icons"
+msgstr "Власні значки застосунку"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:551
+msgid "Custom login page background"
+msgstr "Власний фон сторінки входу"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:542
+msgid "Custom logo"
+msgstr "Власний логотип"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:569
+msgid "Custom site icons"
+msgstr "Власні значки сайту"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:635
+msgid "Custom toolbar icons"
+msgstr "Власні значки панелі інструментів"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:228
 msgid "Danger"
 msgstr "Небезпека"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:307
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:338
 msgid "Danger Surface"
 msgstr "Поверхня небезпеки"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:316
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:345
 msgid "Danger Surface Hover"
 msgstr "Поверхня небезпеки при наведенні"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1987
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:357
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:890
+msgid "Dark"
+msgstr "Темна"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2816
 msgid "Dark Mode"
 msgstr "Темний режим"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1534
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:166
 msgid "Default"
 msgstr "За замовчуванням"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:129
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:190
 msgid "Default foreground for headings, body text, icons, and form values."
-msgstr ""
-"Основний колір переднього плану для заголовків, основного тексту, іконок та "
-"значень форм."
+msgstr "Основний колір переднього плану для заголовків, основного тексту, іконок та значень форм."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2503
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2509
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:395
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2833
 msgid "Delete"
 msgstr "Видалити"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2460
-msgid ""
-"Delete '%s' from /www/luci-static/aurora/images/? Theme settings that "
-"reference it may need updating."
-msgstr ""
-"Видалити '%s' з /www/luci-static/aurora/images/? Налаштування теми, які "
-"посилаються на нього, можливо, знадобиться оновити."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3309
+msgid "Delete '%s' from /www/luci-static/aurora/images/? Theme settings that reference it may need updating."
+msgstr "Видалити '%s' з /www/luci-static/aurora/images/? Налаштування теми, які посилаються на нього, можливо, знадобиться оновити."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2455
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2953
+msgid "Delete '%s'? The interface will fall back to the default typeface."
+msgstr "Видалити «%s»? Інтерфейс повернеться до типового шрифту."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3308
 msgid "Delete Brand Asset"
 msgstr "Видалити ресурс бренду"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2952
+msgid "Delete Custom Font"
+msgstr "Видалити користувацький шрифт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2756
+msgid "Delete Share"
+msgstr "Видалити публікацію"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+msgid "Delete failed: %s"
+msgstr "Не вдалося видалити: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2757
+msgid "Delete this shared configuration from the theme store?"
+msgstr "Видалити цю опубліковану конфігурацію з магазину тем?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2765
+msgid "Deleted."
+msgstr "Видалено."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3322
 msgid "Deleted: %s"
 msgstr "Видалено: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2475
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3314
 msgid "Deleting…"
 msgstr "Видалення…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1050
-msgid "Derived Color Tokens"
-msgstr "Похідні колірні токени"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1928
+msgid "Derived Colors"
+msgstr "Похідні кольори"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:371
-msgid ""
-"Derived from the brand color: hover states, subtle fills, focus rings, and "
-"progress meters."
-msgstr ""
-"Похідні від кольору бренду: стани наведення, тонкі заливки, кільця фокусу та "
-"індикатори прогресу."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:392
+msgid "Derived from the brand color: hover states, subtle fills, focus rings, and progress meters."
+msgstr "Похідні від кольору бренду: стани наведення, тонкі заливки, кільця фокусу та індикатори прогресу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:378
-msgid ""
-"Derived from the canvas, surface, and text colors: muted and subtle text, "
-"borders, overlays, and menu layers."
-msgstr ""
-"Похідні від кольорів полотна, поверхні та тексту: приглушений і тонкий "
-"текст, межі, оверлеї та шари меню."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:399
+msgid "Derived from the canvas, surface, and text colors: muted and subtle text, borders, overlays, and menu layers."
+msgstr "Похідні від кольорів полотна, поверхні та тексту: приглушений і тонкий текст, межі, оверлеї та шари меню."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:406
 msgid "Derived from the status accents: alert, label, and badge backgrounds."
 msgstr "Похідні від статусних акцентів: фони сповіщень, міток та значків."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:324
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4009
+msgid "Description"
+msgstr "Опис"
+
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
+msgid "Design Studio"
+msgstr "Студія дизайну"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2205
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2221
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3570
+msgid "Details"
+msgstr "Подробиці"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:351
 msgid "Dimming backdrop behind modal dialogs."
 msgstr "Затемнюючий фон за модальними вікнами."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:67
-msgid "Downloading update files..."
-msgstr "Завантаження файлів оновлення..."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2574
+msgid "Done"
+msgstr "Готово"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2336
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3093
+msgid "Download backup file"
+msgstr "Завантажити файл резервної копії"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3408
+msgid "Downloads"
+msgstr "Завантаження"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2999
+msgid "Drop a .woff2 font here, or click to browse"
+msgstr "Перетягніть шрифт .woff2 сюди або натисніть, щоб вибрати"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3351
 msgid "Drop image asset here, or click to browse"
 msgstr "Перетягніть зображення сюди або натисніть, щоб вибрати"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2013
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:158
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2843
 msgid "Dropdown"
 msgstr "Випадаючий список"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2717
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3918
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3957
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2732
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3933
 msgid "Enter a LuCI shortcut URL"
 msgstr "Введіть URL-адресу ярлика LuCI"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2726
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3556
+msgid "Enter a number between %d and %d"
+msgstr "Введіть число від %d до %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3927
 msgid "Enter a shortcut label"
 msgstr "Введіть назву ярлика"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1879
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2588
 msgid "Error: %s"
 msgstr "Помилка: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1188
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1858
 msgid "Expand or collapse this group"
 msgstr "Розгорнути або згорнути цю групу"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1731
-msgid "Export"
-msgstr "Експорт"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2439
+msgid "Export configuration"
+msgstr "Експортувати конфігурацію"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1678
-msgid "Export Aurora Settings"
-msgstr "Експорт налаштувань Aurora"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1683
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2391
 msgid "Export failed"
 msgstr "Помилка експорту"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1725
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2433
 msgid "Export failed: %s"
 msgstr "Помилка експорту: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:320
-msgid "Failed to check for updates: %s. Check your internet connection."
-msgstr ""
-"Не вдалося перевірити наявність оновлень: %s. Перевірте підключення до "
-"інтернету."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2492
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3330
 msgid "Failed to delete: %s"
 msgstr "Не вдалося видалити: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:225
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:276
 msgid "Faint Hover"
 msgstr "Легке наведення"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2576
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3842
 msgid "Favicon (ICO / Legacy)"
 msgstr "Favicon (ICO / застарілий)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2565
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3831
 msgid "Favicon (PNG)"
 msgstr "Favicon (PNG)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:392
-msgid ""
-"Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; "
-"other formats can be typed."
-msgstr ""
-"Поля приймають формати #hex, rgb(), hsl(), lab() та oklch(). Палітра "
-"заповнює hex; інші формати можна ввести вручну."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:441
+msgid "Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; other formats can be typed."
+msgstr "Поля приймають формати #hex, rgb(), hsl(), lab() та oklch(). Палітра заповнює hex; інші формати можна ввести вручну."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:206
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:42
+msgid "File is %s, exceeding the 8MB limit."
+msgstr "Файл займає %s, що перевищує ліміт 8 МБ."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3402
+msgid "Filename (with extension)"
+msgstr "Ім'я файлу (з розширенням)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:265
 msgid "Fill for form controls: inputs, selects, textareas, and checkboxes."
 msgstr "Заливка елементів форми: поля вводу, списки, текстові області та прапорці."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2688
-msgid "Floating shortcut launcher shown along the right edge of the interface."
-msgstr ""
-"Плавальна панель запуску ярликів, що відображається вздовж правого краю "
-"інтерфейсу."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3674
+msgid "Finishing…"
+msgstr "Завершення…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:261
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3888
+msgid "Floating shortcut launcher shown along the right edge of the interface."
+msgstr "Плавальна панель запуску ярликів, що відображається вздовж правого краю інтерфейсу."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:587
+msgid "Floating toolbar shortcuts"
+msgstr "Ярлики плаваючої панелі інструментів"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:304
 msgid "Focus Ring"
 msgstr "Кільце фокусу"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:263
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:305
 msgid "Focus outline for inputs, selects, and keyboard-operated controls."
-msgstr ""
-"Контур фокусу для полів введення, селектів та елементів керування з "
-"клавіатури."
+msgstr "Контур фокусу для полів введення, селектів та елементів керування з клавіатури."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2146
-msgid "Font CSS file is empty"
-msgstr "CSS-файл шрифту порожній"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3009
+msgid "Font family name, e.g. MiSans"
+msgstr "Назва шрифту, напр. MiSans"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2142
-msgid "Font CSS file is not available"
-msgstr "CSS-файл шрифту недоступний"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3087
 msgid "Font for code, command output, and the system log viewer."
 msgstr "Шрифт для коду, виводу команд та перегляду системного журналу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:354
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3454
+msgid "Fonts"
+msgstr "Шрифти"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:375
 msgid "Foregrounds, hyperlinks, the brand color, and its contrast text."
-msgstr ""
-"Елементи переднього плану, гіперпосилання, колір бренду та його контрастний "
-"текст."
+msgstr "Елементи переднього плану, гіперпосилання, колір бренду та його контрастний текст."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2619
-msgid "Full-screen login page background; use a wide image."
-msgstr ""
-"Повноекранний фон сторінки входу; використовуйте широкоформатне зображення."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2325
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2479
+msgid "From openwrt.eamonxg.fun; the signing key ships with this package."
+msgstr "З openwrt.eamonxg.fun; ключ підпису постачається разом із цим пакунком."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2034
-msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
-msgstr ""
-"Базовий радіус скруглення кутів для кнопок, полів введення, карток та "
-"поверхонь."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3787
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3801
+msgid "Frosted Blur"
+msgstr "Розмиття"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2023
-msgid "Base spacing unit that scales padding and gaps across the interface."
-msgstr "Базова одиниця відступів, що масштабує padding та gaps в інтерфейсі."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3614
+msgid "Give it a name"
+msgstr "Дайте назву"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2456
+msgid "Go to Software"
+msgstr "Перейти до «Програм»"
 
 #: applications/luci-app-aurora-config/root/usr/share/rpcd/acl.d/luci-app-aurora.json:3
 msgid "Grant access to Aurora theme configuration"
 msgstr "Надати доступ до конфігурації теми Aurora"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:218
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:271
 msgid "Hairline"
 msgstr "Тонка лінія"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2588
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Hidden"
+msgstr "Приховано"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3026
+msgid "Hide"
+msgstr "Сховати"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3854
 msgid "Home Screen icon for iOS and iPadOS."
 msgstr "Іконка домашнього екрана для iOS та iPadOS."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:227
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4060
+msgid "Hot"
+msgstr "Популярні"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:277
 msgid "Hover fill for menu items, table rows, and neutral controls."
-msgstr ""
-"Заливка при наведенні для пунктів меню, рядків таблиць та нейтральних "
-"елементів."
+msgstr "Заливка при наведенні для пунктів меню, рядків таблиць та нейтральних елементів."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:317
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:346
 msgid "Hover fill for quiet destructive and delete controls."
-msgstr ""
-"Заливка при наведенні для прихованих деструктивних елементів та кнопок "
-"видалення."
+msgstr "Заливка при наведенні для прихованих деструктивних елементів та кнопок видалення."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:254
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:298
 msgid "Hover fill for subtle primary buttons and selected surfaces."
-msgstr ""
-"Заливка при наведенні для неявних основних кнопок та вибраних поверхонь."
+msgstr "Заливка при наведенні для неявних основних кнопок та вибраних поверхонь."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:236
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:284
 msgid "Hover state for filled primary buttons and high-emphasis controls."
-msgstr ""
-"Стан наведення для залитих основних кнопок та елементів з високим акцентом."
+msgstr "Стан наведення для залитих основних кнопок та елементів з високим акцентом."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:150
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4004
+msgid "How it looks in the store"
+msgstr "Як це виглядатиме в магазині"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2234
+msgid "How this router looked before you applied a theme from the store."
+msgstr "Так цей роутер виглядав до застосування теми з магазину."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:209
 msgid "Hyperlinks in page content, help text, and status output."
 msgstr "Гіперпосилання у вмісті сторінки, тексті довідки та виводі статусу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2734
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3935
 msgid "Icon"
 msgstr "Іконка"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1816
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1836
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:983
+msgid "Images: %s in total."
+msgstr "Зображення: усього %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2524
 msgid "Import"
 msgstr "Імпорт"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1758
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2466
 msgid "Import Aurora Configuration?"
 msgstr "Імпортувати конфігурацію Aurora?"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1738
-msgid "Import Aurora Settings"
-msgstr "Імпорт налаштувань Aurora"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2544
+msgid "Import configuration"
+msgstr "Імпортувати конфігурацію"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1808
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1825
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2516
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2533
 msgid "Import failed: %s"
 msgstr "Помилка імпорту: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1763
-msgid ""
-"Importing replaces /etc/config/aurora, applies all settings, and reloads the "
-"page. Uploaded images stay on disk."
-msgstr ""
-"Імпортування замінює /etc/config/aurora, застосовує всі налаштування та "
-"перезавантажує сторінку. Завантажені зображення залишаються на диску."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2470
+msgid "Importing replaces /etc/config/aurora, applies all settings, and reloads the page. Uploaded images stay on disk."
+msgstr "Імпортування замінює /etc/config/aurora, застосовує всі налаштування та перезавантажує сторінку. Завантажені зображення залишаються на диску."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1784
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2492
 msgid "Importing..."
 msgstr "Імпортування..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:155
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2788
+msgid "In review — appears in the store once its assets are approved."
+msgstr "На перевірці — з'явиться в магазині, коли ресурси схвалять."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1875
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:829
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:832
+msgid "In use"
+msgstr "Використовується"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/preload/aurora-notices.js:91
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4053
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3511
+msgid "Included, %s"
+msgstr "Включено, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1001
+msgid "Includes %s of font files. They are stored in the router's writable partition, which is shared with installed packages — on devices with little flash, check the free space first. Fonts are not kept across a firmware upgrade and have to be applied again."
+msgstr "Містить %s файлів шрифтів. Вони зберігаються в записуваному розділі маршрутизатора, який ділить місце зі встановленими пакунками — на пристроях із малим обсягом flash спершу перевірте вільне місце. Шрифти не зберігаються після оновлення прошивки, їх доведеться застосувати знову."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2091
+msgid "Includes assets"
+msgstr "З ресурсами"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:471
+msgid "Includes custom content"
+msgstr "Містить власний вміст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:213
 msgid "Info"
 msgstr "Інфо"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:284
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:321
 msgid "Info Surface"
 msgstr "Інформаційна поверхня"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:253
 msgid "Inset layer for inputs, code blocks, table headers, and badges."
-msgstr ""
-"Внутрішній шар для полів введення, блоків коду, заголовків таблиць та "
-"значків."
+msgstr "Внутрішній шар для полів введення, блоків коду, заголовків таблиць та значків."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:111
-msgid "Installation Details"
-msgstr "Деталі встановлення"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2328
+msgid "Installed now: theme %s, configuration app %s."
+msgstr "Зараз встановлено: тема %s, застосунок налаштування %s."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:395
-msgid "Installed Version"
-msgstr "Встановлена версія"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:78
-msgid "Installing update packages..."
-msgstr "Встановлення пакетів оновлень..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:376
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:398
 msgid "Interface Hierarchy"
 msgstr "Ієрархія інтерфейсу"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2060
-msgid ""
-"Sans-serif and monospace typefaces used across the theme. Save or Save & "
-"Apply downloads and caches the selected fonts."
-msgstr ""
-"Шрифти без засічок та моноширинні, що використовуються в темі. Натискання "
-"«Зберегти» або «Зберегти та застосувати» завантажує та кешує вибрані шрифти."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:888
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:977
 msgid "Invalid color expression."
 msgstr "Некоректний вираз кольору."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:531
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:598
 msgid "Invalid, missing, or cyclic color expression."
 msgstr "Некоректний, відсутній або циклічний вираз кольору."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2344
-msgid "JPG · PNG · WebP · AVIF · SVG · GIF"
-msgstr "JPG · PNG · WebP · AVIF · SVG · GIF"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3077
+msgid "It exists only on this router. Reflashing without keeping settings erases it."
+msgstr "Він існує лише на цьому роутері. Перепрошивка без збереження налаштувань видалить його."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:396
-msgid "Latest Version"
-msgstr "Остання версія"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3352
+msgid "JPG · PNG · WebP · SVG · ICO · up to 8 MB each"
+msgstr "JPG · PNG · WebP · SVG · ICO · до 8 МБ кожен"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1999
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3054
+msgid "Keep custom font files as small as possible, as they are stored in the router's limited flash storage."
+msgstr "Файли користувацьких шрифтів мають бути якомога меншими, оскільки вони зберігаються в обмеженій флеш-пам'яті маршрутизатора."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:403
+msgid "Large corners"
+msgstr "Сильно скруглені кути"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2828
 msgid "Layout"
 msgstr "Макет"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1974
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1907
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:961
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2803
 msgid "Layout & Typography"
 msgstr "Макет і типографіка"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:271
-msgid "Leading color for progress meters."
-msgstr "Основний колір для індикаторів прогресу."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2578
-msgid "Legacy ICO favicon fallback."
-msgstr "Резервний варіант застарілого фавікона ICO."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1986
-msgid "Light Mode"
-msgstr "Світлий режим"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:338
-msgid "Light backdrop behind the expanded mega menu."
-msgstr "Світлий напівпрозорий фон за розгорнутим мега-меню."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:149
-msgid "Link"
-msgstr "Посилання"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2617
-msgid "Login Background"
-msgstr "Фон входу"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2556
-msgid "Logo (SVG)"
-msgstr "Логотип (SVG)"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:195
-msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
-msgstr ""
-"Текст із низьким акцентом для малих міток, плейсхолдерів та вимкнених "
-"підказок."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2045
-msgid "Maximum width of the centered content area."
-msgstr "Максимальна ширина центрованої області контенту."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:186
-msgid "Medium-emphasis text for helper copy, metadata, and summaries."
-msgstr ""
-"Текст із середнім акцентом для допоміжного тексту, метаданих та зведень."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2012
-msgid "Mega Menu"
-msgstr "Мега-меню"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:330
-msgid "Mega Menu Background"
-msgstr "Фон мега-меню"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:337
-msgid "Mega Menu Scrim"
-msgstr "Затеняючий шар мега-меню"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1535
-msgid "Monochrome"
-msgstr "Монохромний"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
-msgid "Monospace Typeface"
-msgstr "Моноширинний шрифт"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:184
-msgid "Muted Text"
-msgstr "Приглушений текст"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2009
-msgid "Navigation Style"
-msgstr "Стиль навігації"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2011
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2840
 msgid "Layout pattern for the primary navigation menu."
 msgstr "Шаблон макета для основного меню навігації."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2001
-msgid ""
-"Navigation, spacing, corner radius, and content width. Takes effect after "
-"Save & Apply."
-msgstr ""
-"Навігація, відступи, радіус кутів та ширина контенту. Набуває чинності після "
-"«Зберегти та застосувати»."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:312
+msgid "Leading color for progress meters."
+msgstr "Основний колір для індикаторів прогресу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2522
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2540
+msgid "Learn more"
+msgstr "Докладніше"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3844
+msgid "Legacy ICO favicon fallback."
+msgstr "Резервний варіант застарілого фавікона ICO."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:356
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:889
+msgid "Light"
+msgstr "Світла"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2815
+msgid "Light Mode"
+msgstr "Світлий режим"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+msgid "Light and dark, 62 values"
+msgstr "Світла і темна, 62 значення"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:361
+msgid "Light backdrop behind the expanded mega menu."
+msgstr "Світлий напівпрозорий фон за розгорнутим мега-меню."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:208
+msgid "Link"
+msgstr "Посилання"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:799
+msgid "Links marked ↗ open sites outside your router. You'll be asked to confirm before applying."
+msgstr "Посилання зі знаком ↗ ведуть на сайти поза межами роутера. Перед застосуванням буде запит на підтвердження."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2811
+msgid "Listed until %s. Publish it again from this router to keep it listed."
+msgstr "У списку до %s. Опублікуйте її знову з цього роутера, щоб вона залишилася в списку."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1799
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1987
+msgid "Loading theme details…"
+msgstr "Завантаження відомостей про тему…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4184
+msgid "Loading…"
+msgstr "Завантаження…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:384
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3783
+msgid "Login Background"
+msgstr "Фон входу"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:381
+msgid "Logo"
+msgstr "Логотип"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3822
+msgid "Logo (SVG)"
+msgstr "Логотип (SVG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:246
+msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
+msgstr "Текст із низьким акцентом для малих міток, плейсхолдерів та вимкнених підказок."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3796
+msgid "Main Background"
+msgstr "Основне тло"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2623
+msgid "Mark all read"
+msgstr "Позначити все прочитаним"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2573
+msgid "Mark unread"
+msgstr "Позначити непрочитаним"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2291
+msgid "Marketplace"
+msgstr "Маркетплейс"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2887
+msgid "Maximum width of the centered content area."
+msgstr "Максимальна ширина центрованої області контенту."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:239
+msgid "Medium-emphasis text for helper copy, metadata, and summaries."
+msgstr "Текст із середнім акцентом для допоміжного тексту, метаданих та зведень."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:157
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2842
+msgid "Mega Menu"
+msgstr "Мега-меню"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:355
+msgid "Mega Menu Background"
+msgstr "Фон мега-меню"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:360
+msgid "Mega Menu Scrim"
+msgstr "Затеняючий шар мега-меню"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4066
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "Mine"
+msgstr "Мої"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:917
+msgid "Mono Font"
+msgstr "Моноширинний шрифт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Mono Font File"
+msgstr "Файл моноширинного шрифту"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:167
+msgid "Monochrome"
+msgstr "Монохромний"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3017
+msgid "Monospace"
+msgstr "Моноширинний"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
+msgid "Monospace Typeface"
+msgstr "Моноширинний шрифт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2644
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2645
+msgid "More"
+msgstr "Ще"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:238
+msgid "Muted Text"
+msgstr "Приглушений текст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4276
+msgid "My Shares"
+msgstr "Мої публікації"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1952
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2177
+msgid "My configuration"
+msgstr "Моя конфігурація"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3407
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4008
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3022
+msgid "Name"
+msgstr "Назва"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3395
+msgid "Name it login-bg.* to use it as the login page background."
+msgstr "Назвіть файл login-bg.*, щоб використовувати його як тло сторінки входу."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3427
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:907
+msgid "Navigation"
+msgstr "Навігація"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2838
+msgid "Navigation Style"
+msgstr "Стиль навігації"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2829
+msgid "Navigation, spacing, corner radius, and content width. Takes effect after Save & Apply."
+msgstr "Навігація, відступи, радіус кутів та ширина контенту. Набуває чинності після «Зберегти та застосувати»."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2591
+msgid "Needs action"
+msgstr "Потребує дій"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2872
+msgid "Needs update"
+msgstr "Потрібне оновлення"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4061
+msgid "New"
+msgstr "Нові"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3461
+msgid "No background selected"
+msgstr "Тло не вибрано"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3342
 msgid "No brand assets uploaded yet."
 msgstr "Ресурси бренду ще не завантажені."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1748
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4205
+msgid "No configs here yet — go share the first one."
+msgstr "Тут поки порожньо — поділіться першою конфігурацією."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3134
+msgid "No creator identity yet"
+msgstr "Особистості автора ще немає"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2977
+msgid "No custom fonts uploaded."
+msgstr "Користувацькі шрифти не завантажено."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2456
 msgid "No file selected or upload failed"
 msgstr "Файл не вибрано або помилка завантаження"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:273
-msgid "No packages found. Please check your installation."
-msgstr "Пакетів не знайдено. Будь ласка, перевірте ваше встановлення."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4204
+msgid "No themes match your search."
+msgstr "За вашим запитом тем не знайдено."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2624
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3579
 msgid "None"
 msgstr "Немає"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:212
-msgid "Not installed"
-msgstr "Не встановлено"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Not backed up"
+msgstr "Немає резервної копії"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:143
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+msgid "Not in use"
+msgstr "Не використовується"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2871
+msgid "Not listed for updated routers"
+msgstr "Не показується оновленим роутерам"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3159
+msgid "Not named yet"
+msgstr "Ще без імені"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3399
+msgid "Nothing shared yet. Publish the configuration above and it shows up here."
+msgstr "Ви ще нічого не опублікували. Опублікуйте конфігурацію вище — вона з'явиться тут."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2138
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "On this router only"
+msgstr "Лише на цьому роутері"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:203
 msgid "On-Brand Text"
 msgstr "Текст на фоні бренду"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3959
+msgid "Once published, anyone can find it and apply it in one click. You can update or remove it later."
+msgstr "Після публікації її зможе знайти й застосувати одним кліком будь-хто. Пізніше ви зможете оновити або прибрати її."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3620
+msgid "One line about where this configuration fits."
+msgstr "Один рядок про те, для чого підходить ця конфігурація."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "One more piece in the store"
+msgstr "Ще одна робота в магазині"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1105
+msgid "One of your assets is too large to share. Replace it, then share again."
+msgstr "Один із ресурсів завеликий для публікації. Замініть його й поділіться знову."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3000
+msgid "Only .woff2 files up to 8MB are accepted."
+msgstr "Приймаються лише файли .woff2 розміром до 8 МБ."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:356
 msgid "Opaque surface for the expanded mega menu and its header."
 msgstr "Непрозора поверхня для розгорнутого мега-меню та його заголовка."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:359
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2376
+msgid "Open %s"
+msgstr "Відкрити %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:472
+msgid "Open this configuration to see everything it carries."
+msgstr "Відкрийте цю конфігурацію, щоб побачити все, що в ній є."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:764
+msgid "Opens an external site"
+msgstr "Відкриває зовнішній сайт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:381
 msgid "Operational Status Accents"
 msgstr "Акценти операційного статусу"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:211
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:259
 msgid "Overlay Surface"
 msgstr "Поверхня оверлея"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3833
 msgid "PNG fallback when SVG favicons are unsupported."
 msgstr "Резервний PNG-варіант, коли SVG-фавікони не підтримуються."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:394
-msgid "Package Name"
-msgstr "Назва пакета"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3619
+msgid "PNG · JPG · WebP · up to 8 MB"
+msgstr "PNG · JPG · WebP · до 8 МБ"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:113
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3772
+msgid "Page Backgrounds"
+msgstr "Тла сторінок"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:176
 msgid "Page canvas behind the header, navigation, content, and login screen."
 msgstr "Холст сторінки позаду заголовка, навігації, контенту та екрана входу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2476
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3319
+msgid "Paste the identity you backed up, or pick the backup file you downloaded. What you shared before comes back under this router."
+msgstr "Вставте збережену особистість або виберіть завантажений файл резервної копії. Те, чим ви ділилися раніше, повернеться на цей роутер."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3951
+msgid "Periodically check Aurora Hub for announcements and share review status updates."
+msgstr "Періодично перевіряти Aurora Hub на наявність оголошень та оновлень статусу перевірки тем."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1094
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3825
+msgid "Pick a name between 1 and 40 characters."
+msgstr "Виберіть ім'я довжиною від 1 до 40 символів."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3773
+msgid "Pick wallpapers for the login page and the admin interface. Drag the sliders and watch the live preview; Save & Apply makes it real."
+msgstr "Виберіть шпалери для сторінки входу та інтерфейсу керування. Пересувайте повзунки та стежте за живим переглядом; «Зберегти й застосувати» вводить їх у дію."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3694
+msgid "Please enter a name."
+msgstr "Введіть назву."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3315
 msgid "Please wait…"
 msgstr "Будь ласка, зачекайте…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2199
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3207
 msgid "Preparing Typography"
 msgstr "Підготовка типографіки"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2196
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3204
 msgid "Preparing selected typefaces..."
 msgstr "Підготовка вибраних шрифтів..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1906
-msgid "Preset"
-msgstr "Пресет"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3670
+msgid "Preparing…"
+msgstr "Підготовка…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1645
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1838
 msgid "Preset applied successfully."
 msgstr "Пресет успішно застосовано."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2526
-msgid "Preview"
-msgstr "Перегляд"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3084
+msgid "Primary font for all interface text — headings, body, menus, forms, and tables."
+msgstr "Основний шрифт для всього тексту інтерфейсу — заголовків, тіла, меню, форм та таблиць."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2089
-msgid ""
-"Primary font for all interface text — headings, body, menus, forms, and "
-"tables."
-msgstr ""
-"Основний шрифт для всього тексту інтерфейсу — заголовків, тіла, меню, форм "
-"та таблиць."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:277
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:316
 msgid "Progress End"
 msgstr "Кінець індикатора прогресу"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:270
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:311
 msgid "Progress Start"
 msgstr "Початок індикатора прогресу"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:212
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3688
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Publish"
+msgstr "Опублікувати"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3857
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3860
+msgid "Publish as"
+msgstr "Публікувати як"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "Publish as a new one"
+msgstr "Опублікувати як нову"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2812
+msgid "Publish it again from this router to keep it listed."
+msgstr "Опублікуйте її знову з цього роутера, щоб вона залишилася в списку."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2337
+msgid "Published with an older configuration format: %s."
+msgstr "Опубліковані в попередньому форматі конфігурації: %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3759
+msgid "Published."
+msgstr "Опубліковано."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3758
+msgid "Published. Its assets are queued for review — it appears in the store once they are approved."
+msgstr "Опубліковано. Ресурси чекають на перевірку — з'явиться в магазині після схвалення."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:260
 msgid "Raised layer for dropdowns, modals, and tooltips."
 msgstr "Припіднятий шар для випадаючих списків, модальних вікон та підказок."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:355
-msgid "Releases:"
-msgstr "Релізи:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+msgid "Re-apply"
+msgstr "Застосувати знову"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:140
-msgid "Reload"
-msgstr "Перезавантажити"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3950
+msgid "Remote Announcements"
+msgstr "Віддалені оголошення"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1888
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3211
+msgid "Rename"
+msgstr "Перейменувати"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3911
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Replace “%s”"
+msgstr "Замінити «%s»"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:457
+msgid "Replaces the light and dark colors; everything else stays as it is."
+msgstr "Замінює лише світлі та темні кольори — все інше залишається без змін."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2599
 msgid "Reset"
 msgstr "Скинути"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1850
-msgid ""
-"Reset /etc/config/aurora to the packaged Default preset — colors, layout, "
-"typography, branding, navigation, and toolbar. Uploaded images stay on disk; "
-"custom selections not in the Default preset are cleared."
-msgstr ""
-"Скинути /etc/config/aurora до поставляемого пресету за замовчуванням — "
-"кольори, макет, типографіка, брендинг, навігація та панель інструментів. "
-"Завантажені зображення залишаються на диску; кастомні налаштування, що не "
-"входять до стандартного пресету, будуть очищені."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2558
+msgid "Reset /etc/config/aurora to the packaged Default preset — colors, layout, typography, branding, navigation, and toolbar. Uploaded images stay on disk; custom selections not in the Default preset are cleared."
+msgstr "Скинути /etc/config/aurora до поставляемого пресету за замовчуванням — кольори, макет, типографіка, брендинг, навігація та панель інструментів. Завантажені зображення залишаються на диску; кастомні налаштування, що не входять до стандартного пресету, будуть очищені."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1843
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1845
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2554
 msgid "Reset All Aurora Settings"
 msgstr "Скинути всі налаштування Aurora"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1861
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2605
+msgid "Reset everything to defaults"
+msgstr "Скинути все до типових"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2570
 msgid "Resetting..."
 msgstr "Скидання..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:744
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:829
 msgid "Resolved color"
 msgstr "Обчислений колір"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:754
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:839
 msgid "Resolved color cannot be shown by the picker."
 msgstr "Обчислений колір не може бути відображений у палітрі."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1333
 msgid "Resolved preview color - click to pick"
 msgstr "Обчислений колір попереднього перегляду - натисніть для вибору"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1862
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3344
+msgid "Restore"
+msgstr "Відновити"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3345
+msgid "Restore your creator identity"
+msgstr "Відновіть свою особистість автора"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3306
+msgid "Restored."
+msgstr "Відновлено."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3305
+msgid "Restored. What you shared before is back under this identity."
+msgstr "Відновлено. Те, чим ви ділилися раніше, знову під цією особистістю."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3147
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3217
+msgid "Restore…"
+msgstr "Відновити…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2571
 msgid "Restoring..."
 msgstr "Відновлення..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2557
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3377
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4168
+msgid "Retry"
+msgstr "Повторити"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2334
+msgid "Review my shares"
+msgstr "Переглянути мої публікації"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2373
+msgid "Reviewer’s note: %s"
+msgstr "Коментар перевіряльника: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:402
+msgid "Rounded corners"
+msgstr "Скруглені кути"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3823
 msgid "SVG mark for the browser tab and login page."
 msgstr "SVG-значок для вкладки браузера та сторінки входу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1536
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:168
 msgid "Sage Green"
 msgstr "Шавлієвий зелений"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:916
+msgid "Sans Font"
+msgstr "Шрифт без засічок"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Sans Font File"
+msgstr "Файл шрифту без засічок"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3016
+msgid "Sans-Serif"
+msgstr "Без засічок"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
 msgid "Sans-Serif Typeface"
 msgstr "Шрифт без засічок"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2908
+msgid "Sans-serif and monospace typefaces used across the theme. Pick a curated webfont — downloaded once after saving, from pinned, checksum-verified sources, then served locally — or upload your own .woff2 files."
+msgstr "Шрифти без засічок і моноширинні, що використовуються в усій темі. Виберіть дібраний веб-шрифт — він завантажується один раз після збереження з джерел із зафіксованою версією та перевіркою контрольної суми, а потім роздається локально — або завантажте власні файли .woff2."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3841
+msgid "Save"
+msgstr "Зберегти"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1319
 msgid "Saved or preset value"
 msgstr "Збережене значення або пресет"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:323
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:350
 msgid "Scrim"
 msgstr "Затемнення"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:219
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4101
+msgid "Search themes or authors…"
+msgstr "Пошук тем або авторів…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2636
+msgid "Select a notification"
+msgstr "Виберіть сповіщення"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:272
 msgid "Separators, dividers, and input or card borders."
 msgstr "Роздільники, лінії та межі полів введення або карток."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1871
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2580
 msgid "Settings reset successfully."
 msgstr "Налаштування успішно скинуто."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2722
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3440
+msgid "Shape"
+msgstr "Форма"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2200
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3955
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2621
+msgid "Share to the store"
+msgstr "Поділитися в магазині"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Shared by other people"
+msgstr "Поділилися інші користувачі"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1903
+msgid "Ships with the theme and works offline."
+msgstr "Постачається разом із темою та працює офлайн."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+msgid "Ships with the theme, works offline"
+msgstr "Входить до складу теми, працює офлайн"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3543
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3553
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3662
+msgid "Shortcut Icons"
+msgstr "Піктограми ярликів"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3923
 msgid "Shortcut Label"
 msgstr "Назва ярлика"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2686
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3887
 msgid "Shortcut Toolbar"
 msgstr "Панель ярликів"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2728
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3929
 msgid "Shortcut URL"
 msgstr "URL ярлика"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2696
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:775
+msgid "Shortcuts %d"
+msgstr "Ярлики %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3032
+msgid "Show"
+msgstr "Показати"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3897
 msgid "Show Shortcut Toolbar"
 msgstr "Показати панель ярликів"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2698
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3899
 msgid "Show the floating launcher on all pages."
 msgstr "Показувати плавальну панель запуску на всіх сторінках."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2014
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4223
+msgid "Showing a saved copy — reconnecting…"
+msgstr "Показано збережену копію — повторне з'єднання…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Shown"
+msgstr "Показано"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:159
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2841
 msgid "Sidebar"
 msgstr "Бічна панель"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2549
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3173
+msgid "Signs everything you share. It lives only on this router."
+msgstr "Підписує все, чим ви ділитеся. Існує лише на цьому роутері."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3815
 msgid "Site Branding"
 msgstr "Брендинг сайту"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1538
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:382
+msgid "Site Icon"
+msgstr "Значок сайту"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:122
+msgid "Size"
+msgstr "Розмір"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:170
 msgid "Sky Blue"
 msgstr "Небесно-блакитний"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1036
-msgid "Source Color Tokens"
-msgstr "Вихідні колірні токени"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2976
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3023
+msgid "Slot"
+msgstr "Призначення"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:401
+msgid "Small corners"
+msgstr "Злегка скруглені кути"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:908
+msgid "Spacing"
+msgstr "Відступи"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2856
 msgid "Spacing Scale"
 msgstr "Шкала відступів"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:400
-msgid "Status"
-msgstr "Статус"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:400
+msgid "Square corners"
+msgstr "Прямі кути"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:405
 msgid "Status Message Surfaces"
 msgstr "Поверхні повідомлень про статус"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:243
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:290
 msgid "Subtle Brand"
 msgstr "Неявний колір бренду"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:252
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:297
 msgid "Subtle Brand Hover"
 msgstr "Неявний колір бренду при наведенні"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:193
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:245
 msgid "Subtle Text"
 msgstr "Тонкий текст"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:167
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:223
 msgid "Success"
 msgstr "Успіх"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:300
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:333
 msgid "Success Surface"
 msgstr "Поверхня успіху"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:202
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:252
 msgid "Sunken Surface"
 msgstr "Заглиблена поверхня"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:119
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:182
 msgid "Surface"
 msgstr "Поверхня"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1572
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3786
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3800
+msgid "Surface Opacity"
+msgstr "Непрозорість"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
 msgid "System Mono"
 msgstr "Системний моноширинний"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:347
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:369
 msgid "System Surfaces"
 msgstr "Системні поверхні"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:127
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
+msgid "System UI"
+msgstr "Системний інтерфейс"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2382
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2893
+msgid "Taken down — no longer in the store. Nothing you can do from here."
+msgstr "Знято з публікації — у крамниці його більше немає. Звідси нічого зробити не можна."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2380
+msgid "Taken down: %s"
+msgstr "Знято з публікації: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:189
 msgid "Text"
 msgstr "Текст"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:144
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:204
 msgid "Text and icons shown on filled brand backgrounds."
 msgstr "Текст та іконки, що відображаються на залитих фонах бренду."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:352
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:374
 msgid "Text, Links & Brand"
 msgstr "Текст, посилання та бренд"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1038
-msgid ""
-"The 10 source tokens that drive the theme. Changes preview here instantly; "
-"Save or Save & Apply persists them."
-msgstr ""
-"10 вихідних токенів, які керують темою. Зміни миттєво відображаються в "
-"перегляді; «Зберегти» або «Зберегти та застосувати» зафіксує їх."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1092
+msgid "That description is too long."
+msgstr "Опис задовгий."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:363
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3280
+msgid "That doesn't look like a creator identity."
+msgstr "Це не схоже на особистість автора."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1093
+msgid "That name is already taken. Try another."
+msgstr "Це ім'я вже зайняте. Спробуйте інше."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2374
+msgid "The colours and layout of this theme are live. Only the assets are held back."
+msgstr "Кольори й макет цієї теми опубліковано. Затримано лише ресурси."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1013
+msgid "The font file comes from whoever shared this theme; the store does not verify its licence."
+msgstr "Файл шрифту завантажив той, хто поділився цією темою; крамниця не перевіряє його ліцензію."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2233
+msgid "The look this router is wearing right now."
+msgstr "Як цей роутер виглядає просто зараз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3629
+msgid "The name your shares are signed with"
+msgstr "Ім'я, яким підписані ваші публікації"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3214
+msgid "The router did not respond. Please try again."
+msgstr "Маршрутизатор не відповів. Спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1101
+msgid "The theme store refused this configuration. Nothing was published."
+msgstr "Магазин відхилив цю конфігурацію. Нічого не опубліковано."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:790
+msgid "The toolbar itself is turned off in this configuration."
+msgstr "У цій конфігурації сама панель інструментів вимкнена."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2453
+msgid "The update source was written, but refreshing the index failed. Hit Refresh on the Software page later."
+msgstr "Джерело оновлень записано, але оновити індекс не вдалося. Пізніше натисніть «Оновити» на сторінці «Програми»."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2715
 msgid "Theme"
 msgstr "Тема"
 
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
-msgid "Theme Settings"
-msgstr "Налаштування теми"
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
+msgid "Theme Marketplace"
+msgstr "Маркетплейс тем"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:453
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:513
 msgid "Theme stylesheet resolver timed out."
 msgstr "Час очікування обробника таблиці стилів теми вичерпано."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1941
-msgid "Theme:"
-msgstr "Тема:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1083
+msgid "There's nothing to restore yet."
+msgstr "Поки нема чого відновлювати."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1052
-msgid ""
-"Tokens computed from the source colors. Leave a field empty to keep its "
-"automatic value; enter a color only to override it. Changes preview here "
-"instantly; Save or Save & Apply persists them."
-msgstr ""
-"Токени, що обчислюються на основі вихідних кольорів. Залиште поле порожнім, "
-"щоб зберегти автоматичне значення; введіть колір лише для його "
-"переопреділення. Зміни миттєво відображаються в перегляді; «Зберегти» або "
-"«Зберегти та застосувати» зафіксує їх."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2362
+msgid "They stay listed for routers that have not upgraded. From %s, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "Вони залишаються в списку для роутерів, які не оновилися. Від %s оновлені роутери перестануть їх бачити, доки ви не опублікуєте їх знову з цього роутера — посилання, кількість завантажень і назва збережуться."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2707
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2363
+msgid "They stay listed for routers that have not upgraded. Later, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "Вони залишаються в списку для роутерів, які не оновилися. Згодом оновлені роутери перестануть їх бачити, доки ви не опублікуєте їх знову з цього роутера — посилання, кількість завантажень і назва збережуться."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1075
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1080
+msgid "This configuration can't be applied."
+msgstr "Цю конфігурацію не можна застосувати."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1199
+msgid "This configuration links to these external sites:"
+msgstr "Ця конфігурація містить посилання на зовнішні сайти:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3818
+msgid "This name signs everything you have published, including what is already in the store."
+msgstr "Це ім'я підписує все опубліковане вами, зокрема те, що вже є в магазині."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1923
+msgid "This preset uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "Цей пресет використовує шрифт, який завантажується. Маршрутизатор завантажить його один раз після застосування; доти текст показується вбудованим шрифтом."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1700
+msgid "This puts back the look you had before applying a theme from the store."
+msgstr "Поверне вигляд, який був до застосування теми з магазину."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2290
+msgid "This router"
+msgstr "Цей роутер"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3339
+msgid "This router already has shared configurations of its own. Switching to another identity gives them up for good — back up the current identity first if you still want them."
+msgstr "Цей роутер уже має власні опубліковані конфігурації. Перехід на іншу особистість віддає їх назавжди — спершу збережіть поточну особистість, якщо вони вам ще потрібні."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1110
+msgid "This share belongs to another identity."
+msgstr "Ця публікація належить іншій особистості."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4035
+msgid "This share includes your uploaded font file. Please make sure you have the right to redistribute it — most commercial font licences do not allow it. Configurations reported for infringement are taken down."
+msgstr "У цю публікацію входить завантажений вами файл шрифту. Переконайтеся, що маєте право на його поширення — більшість комерційних ліцензій на шрифти цього не дозволяють. Конфігурації, на які надійшла скарга про порушення, знімаються з публікації."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1130
+msgid "This share is no longer available."
+msgstr "Ця публікація більше недоступна."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3071
+msgid "This text is your identity. Anyone who has it can publish under your name and delete what you have shared — don't post it anywhere public."
+msgstr "Цей текст — ваша особистість. Будь-хто, хто його має, може публікувати від вашого імені та видаляти те, чим ви поділилися. Не викладайте його в загальний доступ."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1073
+msgid "This theme is no longer available."
+msgstr "Ця тема більше недоступна."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1034
+msgid "This theme uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "Ця тема використовує шрифт, який завантажується. Маршрутизатор завантажить його один раз після застосування; доти текст показується вбудованим шрифтом."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3507
+msgid "Too large to share (%s; the store's limit is %s)"
+msgstr "Завеликий для публікації (%s; обмеження магазину — %s)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3524
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:918
+msgid "Toolbar"
+msgstr "Панель інструментів"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:586
+msgid "Toolbar %d"
+msgstr "Панель інструментів %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3908
 msgid "Toolbar Shortcuts"
 msgstr "Ярлыки панелі інструментів"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:278
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:634
+msgid "Toolbar icons ×%d"
+msgstr "Значки панелі інструментів ×%d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:317
 msgid "Trailing color for progress meters."
 msgstr "Кінцевий колір для індикаторів прогресу."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2058
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3341
+msgid "Type"
+msgstr "Тип"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3183
+msgid "Typeface download failed after retries — the system font stack is in effect. Save again to retry."
+msgstr "Не вдалося завантажити шрифт після кількох спроб — використовується системний шрифт. Збережіть ще раз, щоб повторити."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2907
 msgid "Typography"
 msgstr "Типографіка"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2220
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3232
 msgid "Typography preparation failed:"
 msgstr "Помилка підготовки типографіки:"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:989
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1350
 msgid "Unable to convert the selected color."
 msgstr "Не вдалося перетворити вибраний колір."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:473
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:540
 msgid "Unable to create the theme color resolver."
 msgstr "Не вдалося створити обробник кольорів теми."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:809
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1135
+msgid "Unable to delete this share right now."
+msgstr "Наразі не вдається видалити цю публікацію."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:895
 msgid "Unable to generate the automatic derived value."
 msgstr "Не вдалося згенерувати автоматичне похідне значення."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:21
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:62
 msgid "Unable to load %s."
 msgstr "Не вдалося завантажити %s."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:482
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:549
 msgid "Unable to load the Aurora stylesheet."
 msgstr "Не удалось загрузить таблицу стилей Aurora."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:824
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1976
+msgid "Unable to load this theme right now. Please try again."
+msgstr "Наразі не вдається завантажити цю тему. Спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4160
+msgid "Unable to reach the theme store right now."
+msgstr "Магазин тем наразі недоступний."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:911
 msgid "Unable to resolve color expressions."
 msgstr "Не вдалося розпізнати вирази кольорів."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:177
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:192
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:193
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:217
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:238
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:243
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:244
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1088
+msgid "Unable to restore the previous configuration."
+msgstr "Не вдалося відновити попередню конфігурацію."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1114
+msgid "Unable to share this configuration right now."
+msgstr "Наразі не вдається поділитися цією конфігурацією."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1127
+msgid "Unable to update this share right now."
+msgstr "Наразі не вдається оновити цю публікацію."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1848
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2589
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2710
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3045
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3647
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:195
-msgid "Up to date"
-msgstr "Оновлено"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2436
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2511
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3215
+msgid "Unknown error"
+msgstr "Невідома помилка"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:59
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:191
-msgid "Update"
-msgstr "Оновити"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2607
+msgid "Unread"
+msgstr "Непрочитані"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:33
-msgid "Update Package"
-msgstr "Оновити пакет"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:37
+msgid "Unsupported file type. Allowed: %s"
+msgstr "Непідтримуваний тип файлу. Дозволені: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:124
-msgid ""
-"Update complete. Reload to apply the changes. If the old version persists, "
-"clear your browser cache or use a private window."
-msgstr ""
-"Оновлення завершено. Перезавантажте сторінку, щоб застосувати зміни. Якщо "
-"залишається стара версія, очистіть кеш браузера або скористайтеся приватним "
-"вікном."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2083
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2285
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2863
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:942
+msgid "Untitled theme"
+msgstr "Тема без назви"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:151
-msgid "Update failed: %s"
-msgstr "Помилка оновлення: %s"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2452
+msgid "Update source added"
+msgstr "Джерело оновлень додано"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:66
-msgid "Updating Package"
-msgstr "Оновлення пакета"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2824
+msgid "Update with current configuration"
+msgstr "Оновити поточною конфігурацією"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2240
-msgid ""
-"Upload and manage images for icons, favicons, PWA assets, and the login "
-"background. Files are stored in <code>/www/luci-static/aurora/images/</code>."
-msgstr ""
-"Завантажуйте та керуйте зображеннями для іконок, фавіконів, ресурсів PWA та "
-"фону сторінки входу. Файли зберігаються в <code>/www/luci-static/aurora/"
-"images/</code>."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2349
+msgid "Updated routers no longer see them. Update each one from this router to relist it — the link, the downloads and the name are kept."
+msgstr "Оновлені роутери їх більше не бачать. Оновіть кожну з цього роутера, щоб повернути її до списку — посилання, кількість завантажень і назва збережуться."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2399
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2808
+msgid "Updated routers no longer see this theme. Update it to relist — link and downloads are kept."
+msgstr "Оновлені роутери більше не бачать цю тему. Оновіть її, щоб повернути до списку — посилання й кількість завантажень збережуться."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2592
+msgid "Updates"
+msgstr "Новини"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2324
+msgid "Upgrading Aurora needs its update source. Once added, upgrades happen in System → Software like any other OpenWrt package."
+msgstr "Для оновлення Aurora потрібне її джерело оновлень. Після додавання оновлення виконуються в розділі Система → Програми, як і для будь-якого пакунка OpenWrt."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3251
+msgid "Upload and manage images for icons, favicons, PWA assets, and page backgrounds. Files are stored in <code>/www/luci-static/aurora/images/</code>."
+msgstr "Завантажуйте зображення для значків, favicon, ресурсів PWA і тл сторінок та керуйте ними. Файли зберігаються в <code>/www/luci-static/aurora/images/</code>."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:67
 msgid "Upload failed"
 msgstr "Помилка завантаження"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2371
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:64
 msgid "Upload failed (HTTP %s)"
 msgstr "Помилка завантаження (HTTP %s)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2388
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:342
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3653
 msgid "Upload failed: %s"
 msgstr "Помилка завантаження: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:347
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
-msgid "Version Management"
-msgstr "Керування версіями"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3465
+msgid "Uploaded with the theme, %s"
+msgstr "Завантажується разом із темою, %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3682
+msgid "Uploading %s… %d%%"
+msgstr "Завантаження: %s… %d%%"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3681
+msgid "Uploading %s… %d%% (%d/%d)"
+msgstr "Завантаження: %s… %d%% (%d/%d)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1109
+msgid "Uploading the assets failed. Check this computer's internet connection and try again."
+msgstr "Не вдалося завантажити ресурси. Перевірте інтернет-з’єднання цього комп’ютера та спробуйте ще раз."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:218
 msgid "Warning"
 msgstr "Попередження"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:293
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:328
 msgid "Warning Surface"
 msgstr "Поверхня попередження"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2724
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4018
+msgid "What gets shared"
+msgstr "Що буде опубліковано"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3232
+msgid "What is this? Where did it come from?"
+msgstr "Що це? Звідки воно взялося?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3920
+msgid "Where this configuration goes"
+msgstr "Куди піде ця конфігурація"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3378
+msgid "Will replace the existing '%s'."
+msgstr "Замінить наявний файл «%s»."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2072
+msgid "Works offline"
+msgstr "Працює офлайн"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1100
+msgid "You've published as much as one router may publish today. Try again tomorrow."
+msgstr "Цей роутер уже опублікував сьогодні все, що можна. Спробуйте завтра."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3763
+msgid "Your creator identity lives only on this router — back it up so a reflash can't take it."
+msgstr "Ваша особистість автора існує лише на цьому роутері — збережіть її, щоб перепрошивка її не забрала."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1095
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1096
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1121
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1122
+msgid "Your current configuration can't be shared right now."
+msgstr "Вашу поточну конфігурацію наразі не можна опублікувати."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1044
+msgid "Your current settings are backed up before applying, and you can roll back with one click afterwards."
+msgstr "Перед застосуванням поточні налаштування зберігаються, після чого їх можна повернути одним натисканням."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2292
+msgid "Your shares"
+msgstr "Ваші публікації"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2628
+msgid "You’re all caught up."
+msgstr "Усе переглянуто."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3925
 msgid "e.g., Network Interfaces"
 msgstr "наприклад, Мережеві інтерфейси"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2204
-msgid "unknown error"
-msgstr "невідома помилка"

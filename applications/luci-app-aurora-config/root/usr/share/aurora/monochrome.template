@@ -61,3 +61,34 @@ config aurora 'theme'
 	option dark_scrim '#0009'
 	option dark_mega_menu_bg '#030303'
 	option dark_mega_menu_scrim '#00000080'
+	option struct_font_sans '"Geist Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif'
+	option struct_font_mono '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace'
+	option struct_spacing '0.2rem'
+	option struct_content_width_centered '88rem'
+	option struct_radius_base '0rem'
+	option nav_type 'dropdown'
+	option toolbar_enabled '0'
+
+config toolbar_item
+	option title 'Overview'
+	option url '/cgi-bin/luci/admin/status/overview'
+	option icon 'overview.svg'
+	option enabled '1'
+
+config toolbar_item
+	option title 'System'
+	option url '/cgi-bin/luci/admin/system/system'
+	option icon 'system.svg'
+	option enabled '1'
+
+config toolbar_item
+	option title 'Software'
+	option url '/cgi-bin/luci/admin/system/package-manager'
+	option icon 'software.svg'
+	option enabled '0'
+
+config toolbar_item
+	option title 'Network'
+	option url '/cgi-bin/luci/admin/network/network'
+	option icon 'network.svg'
+	option enabled '1'

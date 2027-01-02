@@ -1,150 +1,132 @@
-/*
-  Log viewer for the core System/Kernel Log pages (admin/status/logs/*).
+#content_syslog > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  align-items: center;
 
-  This is theme styling for a stock LuCI page, so it lives in the main.css
-  component pipeline — NOT in patches/ — written in the component convention
-  (@apply over the theme's utility map). patches/ stays reserved for
-  third-party compatibility, written in plain CSS.
-
-  The class names are deliberately global, not page-scoped: any package may
-  reuse the same markup contract for its own log UI — .syslog-view wrapping
-  .log-row rows built from .log-time / .log-sev / .log-tag / .log-msg spans,
-  with an lv-{info|notice|warn|err|crit|debug} severity class on the row —
-  and inherit this component wholesale.
-
-  The companion JS ships on-demand as patches/admin-status-logs.js. It
-  parses the read-only #syslog textarea into a .syslog-view sibling on the
-  theme's always-dark phosphor terminal and marks #content_syslog with
-  .log-enhanced. Without JS (or when its parse gate trips) none of the
-  viewer markup exists and the stock textarea styling above still applies.
-  Kernel-log lines carry no severity on any LuCI version, so only the
-  time/tag/typography rules apply on that page.
-*/
-
-#content_syslog {
-  > div {
-    @apply flex flex-wrap items-center gap-x-2;
-
-    /* Upstream drops an inline margin-bottom:10px on some of these; under
-       items-center that reads as half a margin of offset. */
-    > select,
-    > input {
-      @apply my-0!;
-    }
+  > select,
+  > input {
+    margin-block: 0 !important;
   }
 }
 
-/* The viewer is a child div too, and a bare `.syslog-view` (0,1,0) loses to
-   the rule above — the escape has to carry the id. */
 #content_syslog > .syslog-view {
-  @apply block;
+  display: block;
 }
 
-/* #log_textarea: same contract under a third-party id (luci-app-aria2,
-   -v2raya, -openlist). */
 #syslog,
 #log_textarea {
-  @apply w-full text-xs leading-snug;
+  width: 100%;
+  font-size: 0.75rem;
+  line-height: 1.375;
 }
 
 #syslog {
-  /* Explicit border color: bare `border` falls back to currentColor
-     (the phosphor foreground) in Tailwind v4. mb: upstream leaves the gap
-     above "Scroll to head" at zero, so the log window supplies it. */
-  @apply bg-terminal-bg text-terminal-fg border-border mb-5 rounded-lg border p-4;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  color: var(--terminal-fg);
+  background-color: var(--terminal-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 }
 
 #content_syslog.log-enhanced > #syslog {
-  @apply hidden;
+  display: none;
 }
 
 .syslog-view {
-  /* Same always-dark shell as the stock textarea (#syslog above); whole
-     lines scroll sideways (the textarea's wrap="off" model), and the same
-     bottom margin holds "Scroll to head" off it. */
-  @apply bg-terminal-bg text-terminal-fg border-border mb-5 w-full overflow-x-auto rounded-lg border px-2 py-4 font-mono text-xs leading-[1.7];
-  /* Focusable (tabIndex in the companion JS) so select-all stays inside the
-     log; only keyboard focus draws the ring — a click into the log must not. */
-  @apply focus-visible:ring-ring-a50 outline-none focus-visible:ring-[3px];
+  width: 100%;
+  padding: 1rem 0.5rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--terminal-fg);
+  outline: none;
+  background-color: var(--terminal-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 
-  & .log-row {
-    /* Inline flow + real spaces (not flex/grid) so selection copies clean
-       text; max-content width so hover/tint backgrounds span the scrolled
-       width. */
-    @apply w-max min-w-full rounded px-2 whitespace-pre;
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--ring-a50);
+  }
+
+  .log-row {
+    width: max-content;
+    min-width: 100%;
+    padding-inline: 0.5rem;
+    white-space: pre;
+    border-radius: 0.25rem;
 
     &:hover {
-      @apply bg-terminal-hover;
+      background-color: var(--terminal-hover);
     }
   }
 
-  /* The browser-default selection highlight reads poorly on the dark bed. */
-  & ::selection {
-    @apply bg-info-a40;
+  ::selection {
+    background-color: var(--info-a40);
   }
 
-  & .log-time {
-    @apply opacity-55;
+  .log-time {
+    opacity: 0.55;
   }
 
-  & .log-sev {
-    @apply font-semibold;
+  .log-sev {
+    font-weight: 600;
   }
 
-  & .log-tag {
-    @apply opacity-80;
+  .log-tag {
+    opacity: 0.8;
   }
 
-  /* min-width columns, not clamps: every token renders verbatim (year,
-     timezone, colons, ctime padding), nothing truncated — a copied row is
-     byte-identical to the source line. */
-  & .log-time,
-  & .log-sev,
-  & .log-tag {
-    @apply md:inline-block md:align-bottom;
-  }
-
-  & .log-time {
-    /* ctime stamps are a fixed 24ch; RPC datestrs run longer but uniform. */
-    @apply md:min-w-[24ch];
-  }
-
-  & .log-sev {
-    /* "authpriv.notice:" is 16ch — the longest real fac.sev token. */
-    @apply md:min-w-[16ch];
-  }
-
-  & .log-tag {
-    @apply md:min-w-[18ch];
-  }
-
-  & .lv-info .log-sev {
-    @apply text-info;
-  }
-
-  & .lv-notice .log-sev {
-    @apply text-success;
-  }
-
-  & .lv-warn .log-sev {
-    @apply text-warning;
-  }
-
-  & .lv-debug {
-    @apply opacity-50;
-  }
-
-  /* err and above are rare and load-bearing — full-row emphasis. */
-  & .lv-err,
-  & .lv-crit {
-    @apply bg-destructive-a20;
-
-    &:hover {
-      @apply bg-destructive-a30;
+  @media (--md) {
+    .log-time,
+    .log-sev,
+    .log-tag {
+      display: inline-block;
+      vertical-align: bottom;
     }
 
-    & .log-sev {
-      @apply text-destructive;
+    .log-time {
+      min-width: 24ch;
+    }
+
+    .log-sev {
+      min-width: 16ch;
+    }
+
+    .log-tag {
+      min-width: 18ch;
+    }
+  }
+
+  .lv-info .log-sev {
+    color: var(--info);
+  }
+
+  .lv-notice .log-sev {
+    color: var(--success);
+  }
+
+  .lv-warn .log-sev {
+    color: var(--warning);
+  }
+
+  .lv-debug {
+    opacity: 0.5;
+  }
+
+  .lv-err,
+  .lv-crit {
+    background-color: var(--destructive-a20);
+
+    &:hover {
+      background-color: var(--destructive-a30);
+    }
+
+    .log-sev {
+      color: var(--destructive);
     }
   }
 }

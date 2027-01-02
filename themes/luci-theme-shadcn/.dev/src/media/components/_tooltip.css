@@ -1,37 +1,74 @@
 .cbi-tooltip {
-  /* Hidden bubbles park off-screen (`left:-10000px`): a
-     visibility-hidden absolute box left at its anchor still counts into the
-     page's scrollable overflow, so the horizontal scrollbar would survive the
-     bubble's disappearance and the page could never snap back. `:hover`
-     returns it via `inset-s-auto`; the transition list must stay explicit —
-     `transition-all` would animate the inset and make the bubble fly in from
-     off-screen. `w-max` sizes the bubble by its content instead of the narrow
-     anchor's containing block (which squeezed it to one word per line). */
-  @apply border-border-a60 bg-panel-bg text-foreground absolute inset-s-[-10000px] z-50 w-max max-w-xs scale-95 rounded-lg border px-3 py-2 text-xs break-normal whitespace-normal opacity-0 shadow-lg [transition:visibility_.2s_var(--ease-out),opacity_.2s_var(--ease-out),scale_.2s_var(--ease-out)];
+  position: absolute;
+  inset-inline-start: -10000px;
+  z-index: 50;
+  width: max-content;
+  max-width: 20rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  color: var(--foreground);
+  word-break: normal;
+  white-space: normal;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-a60);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    visibility 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out),
+    scale 0.2s var(--ease-out);
 
   &.error {
-    @apply border-destructive-a40 bg-destructive text-destructive-fg;
+    color: var(--destructive-fg);
+    background-color: var(--destructive);
+    border-color: var(--destructive-a40);
   }
+
   &.success {
-    @apply border-success-a40 bg-success text-success-fg;
+    color: var(--success-fg);
+    background-color: var(--success);
+    border-color: var(--success-a40);
   }
+
   &.info {
-    @apply border-info-a40 bg-info text-info-fg;
+    color: var(--info-fg);
+    background-color: var(--info);
+    border-color: var(--info-a40);
   }
+
   &.notice {
-    @apply border-warning-a40 bg-warning text-warning-fg;
+    color: var(--warning-fg);
+    background-color: var(--warning);
+    border-color: var(--warning-a40);
   }
 }
 
 .cbi-tooltip-container,
 [data-tooltip] {
-  @apply relative inline-block cursor-help whitespace-nowrap underline decoration-current decoration-dotted underline-offset-2;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  text-decoration: underline dotted currentColor;
+  text-underline-offset: 2px;
+  cursor: help;
 
   .cbi-tooltip {
-    @apply invisible scale-95 opacity-0 [transition:visibility_.2s_var(--ease-out),opacity_.2s_var(--ease-out),scale_.2s_var(--ease-out)];
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      visibility 0.2s var(--ease-out),
+      opacity 0.2s var(--ease-out),
+      scale 0.2s var(--ease-out);
   }
 
   &:hover .cbi-tooltip {
-    @apply visible inset-s-auto scale-100 opacity-100;
+    inset-inline-start: auto;
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
   }
 }

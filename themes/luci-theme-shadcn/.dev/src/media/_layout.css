@@ -1,342 +1,602 @@
 /* ── Sidebar ──────────────────────────────────────────────────────── */
 
 #sidebar {
-  /* Mobile drawer: translate only; `transition-all` would also ease
-     background-color and lag the sidebar behind the content on theme flips. */
-  @apply bg-sidebar-bg flex h-full w-[220px] shrink-0 flex-col overflow-hidden;
-  @apply max-md:fixed max-md:top-0 max-md:left-0 max-md:z-40 max-md:w-[240px] max-md:-translate-x-full max-md:shadow-xl max-md:[transition:translate_.2s];
-  /* Drawer height tracks the dynamic viewport so its bottom edge meets the
-     Safari toolbar smoothly instead of jumping when the toolbar shows/hides. */
-  @apply max-md:h-dvh;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  width: 220px;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--sidebar-bg);
+
+  @media (--max-md) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 240px;
+    height: 100dvh;
+    box-shadow: var(--shadow-xl);
+    translate: -100% 0;
+    transition: translate 0.2s;
+  }
 
   &[data-drawer-open="true"] {
-    @apply max-md:translate-x-0;
+    @media (--max-md) {
+      translate: 0 0;
+    }
   }
 
   .icon-expand {
-    @apply hidden;
+    display: none;
   }
 }
 
 html[data-sidebar-collapsed="true"] #sidebar {
-  @apply md:w-12;
+  @media (--md) {
+    width: 3rem;
 
-  .sidebar-brand-text,
-  .sidebar-label,
-  .sidebar-chevron,
-  .icon-collapse {
-    @apply md:hidden;
-  }
+    .sidebar-brand-text,
+    .sidebar-label,
+    .sidebar-chevron,
+    .icon-collapse {
+      display: none;
+    }
 
-  .icon-expand {
-    @apply md:block;
-  }
+    .icon-expand {
+      display: block;
+    }
 
-  .sidebar-accordion-sub {
-    @apply md:!hidden;
+    .sidebar-accordion-sub {
+      display: none !important;
+    }
   }
 }
 
 .sidebar-header {
-  @apply flex h-14 shrink-0 items-center justify-between px-3;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  padding-inline: 0.75rem;
 }
 
 .sidebar-brand {
-  @apply text-sidebar-fg flex min-w-0 flex-1 items-center gap-2 truncate no-underline;
+  display: flex;
+  flex: 1 1 0%;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--sidebar-fg);
+  white-space: nowrap;
+  text-decoration: none;
 }
 
 .sidebar-logo {
-  @apply shrink-0;
+  flex-shrink: 0;
 }
 
 .sidebar-brand-text {
-  @apply truncate text-sm font-semibold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: calc(1.25 / 0.875);
+  white-space: nowrap;
 }
 
 .sidebar-toggle {
-  @apply text-sidebar-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 [transition:color_.15s,background-color_.15s,border-color_.15s];
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  color: var(--sidebar-muted);
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: var(--_sh-tr);
 
   &:hover {
-    @apply bg-sidebar-accent text-sidebar-accent-fg;
+    color: var(--sidebar-accent-fg);
+    background-color: var(--sidebar-accent);
   }
 
   svg,
   img {
-    @apply h-4 w-4;
+    width: 1rem;
+    height: 1rem;
   }
 }
 
 /* ── Sidebar nav ──────────────────────────────────────────────────── */
 
 .sidebar-nav {
-  @apply flex-1 overflow-x-hidden overflow-y-auto px-2 py-2;
+  flex: 1 1 0%;
+  padding: 0.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .sidebar-nav-item,
 .sidebar-accordion-item {
-  @apply mb-0.5;
+  margin-bottom: 0.125rem;
 
   &.active > .sidebar-nav-parent {
-    @apply text-sidebar-active-fg;
+    color: var(--sidebar-active-fg);
   }
 }
 
 .sidebar-nav-parent {
-  @apply text-sidebar-muted flex w-full cursor-pointer appearance-none items-center justify-start gap-2.5 rounded-md border-0 bg-transparent px-2 py-1.5 text-left text-sm font-medium [transition:color_.15s,background-color_.15s,border-color_.15s];
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  color: var(--sidebar-muted);
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: var(--_sh-tr);
 
   &:hover {
-    @apply bg-sidebar-accent text-sidebar-accent-fg;
+    color: var(--sidebar-accent-fg);
+    background-color: var(--sidebar-accent);
   }
 
   .sidebar-icon {
-    @apply flex shrink-0 items-center justify-center;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
     svg,
     img {
-      @apply h-4 w-4;
+      width: 1rem;
+      height: 1rem;
     }
   }
 
   .sidebar-label {
-    @apply flex-1 truncate;
+    flex: 1 1 0%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .sidebar-chevron {
-    @apply ml-auto shrink-0 [transition:rotate_.2s];
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: rotate 0.2s;
+
     svg,
     img {
-      @apply h-3.5 w-3.5;
+      width: 0.875rem;
+      height: 0.875rem;
     }
   }
 }
 
-.sidebar-accordion-item {
-  &[data-open="true"] {
-    > .sidebar-nav-parent {
-      @apply bg-sidebar-active-bg text-sidebar-active-fg;
-    }
-    .sidebar-chevron {
-      @apply rotate-180;
-    }
+.sidebar-accordion-item[data-open="true"] {
+  > .sidebar-nav-parent {
+    color: var(--sidebar-active-fg);
+    background-color: var(--sidebar-active-bg);
+  }
+
+  .sidebar-chevron {
+    rotate: 180deg;
   }
 }
 
-/* Grid 0fr↔1fr accordion with an opacity fade: animates to the content's
-   real height with no JS measurement, and the active section renders open
-   so no transition fires on first paint. The clip sits on the grid
-   container, not the list — an auto-height grid re-resolves a mid-transition
-   Nfr against its own already-shrunk height, so a list clipped at its own
-   box loses rows faster than the space closes. The list keeps its natural
-   height (self-start) so its border-l spans every visible row, and carries
-   no vertical padding: padding would give the 0fr track a floor, and a
-   closing section that stops short while its exclusive sibling is still
-   opening bounces every row below them. visibility transitions too, so the
-   collapsed links leave the tab order only once the close has finished. */
 .sidebar-accordion-sub {
-  @apply invisible grid grid-rows-[0fr] overflow-hidden opacity-0 [transition:grid-template-rows_.2s_var(--ease-out),opacity_.2s_var(--ease-out),visibility_.2s_var(--ease-out)];
+  display: grid;
+  visibility: hidden;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out),
+    visibility 0.2s var(--ease-out);
 
   > * {
-    @apply min-h-0 self-start;
+    align-self: start;
+    min-height: 0;
   }
 }
 
 .sidebar-accordion-item[data-open="true"] > .sidebar-accordion-sub {
-  @apply visible grid-rows-[1fr] opacity-100;
+  visibility: visible;
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .sidebar-sub-list {
-  @apply border-sidebar-border ml-4 list-none border-l pl-2;
+  padding-left: 0.5rem;
+  margin-left: 1rem;
+  list-style: none;
+  border-left: 1px solid var(--sidebar-border);
 }
 
 .sidebar-sub-item {
-  @apply mb-0.5;
+  margin-bottom: 0.125rem;
 
   &.active .sidebar-sub-link {
-    @apply text-sidebar-active-fg font-medium;
+    font-weight: 500;
+    color: var(--sidebar-active-fg);
   }
 }
 
 .sidebar-sub-link {
-  @apply text-sidebar-muted block rounded-md px-2 py-1.5 text-sm no-underline [transition:color_.15s,background-color_.15s,border-color_.15s];
+  display: block;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--sidebar-muted);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: var(--_sh-tr);
 
   &:hover {
-    @apply bg-sidebar-accent text-sidebar-accent-fg;
+    color: var(--sidebar-accent-fg);
+    background-color: var(--sidebar-accent);
   }
 }
 
 /* ── Collapsed hover popover ──────────────────────────────────────── */
 
 .sidebar-collapsed-popover {
-  @apply border-border bg-panel-bg fixed z-50 min-w-44 overflow-hidden rounded-lg border py-1 shadow-lg;
+  position: fixed;
+  z-index: 50;
+  min-width: 11rem;
+  padding-block: 0.25rem;
+  overflow: hidden;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .sidebar-collapsed-popover-title {
-  @apply text-foreground px-3 pt-1.5 pb-1 text-xs font-semibold;
+  padding: 0.375rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: calc(1 / 0.75);
+  color: var(--foreground);
 }
 
 .sidebar-collapsed-popover-list {
-  @apply m-0 list-none p-0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .sidebar-collapsed-popover-link {
-  @apply text-sidebar-muted mx-1 block rounded-sm px-2 py-1.5 text-sm no-underline [transition:color_.15s,background-color_.15s,border-color_.15s];
+  display: block;
+  padding: 0.375rem 0.5rem;
+  margin-inline: 0.25rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--sidebar-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: var(--_sh-tr);
 
   &:hover {
-    @apply bg-sidebar-accent text-sidebar-accent-fg;
+    color: var(--sidebar-accent-fg);
+    background-color: var(--sidebar-accent);
   }
 
   &.active {
-    @apply text-sidebar-active-fg font-medium;
+    font-weight: 500;
+    color: var(--sidebar-active-fg);
   }
 }
 
 /* ── Sidebar footer ───────────────────────────────────────────────── */
 
 .sidebar-footer {
-  @apply border-sidebar-border shrink-0 border-t p-2;
-  @apply pb-[max(0.5rem,env(safe-area-inset-bottom))];
+  flex-shrink: 0;
+  padding: 0.5rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--sidebar-border);
 }
 
 .sidebar-logout {
-  @apply text-sidebar-muted flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm no-underline [transition:color_.15s,background-color_.15s,border-color_.15s];
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--sidebar-muted);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: var(--_sh-tr);
 
   &:hover {
-    @apply bg-sidebar-accent text-sidebar-accent-fg;
+    color: var(--sidebar-accent-fg);
+    background-color: var(--sidebar-accent);
   }
 
   &.active {
-    @apply text-sidebar-active-fg font-medium;
+    font-weight: 500;
+    color: var(--sidebar-active-fg);
   }
 
   .sidebar-icon {
-    @apply flex shrink-0 items-center justify-center;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
     svg,
     img {
-      @apply h-4 w-4;
+      width: 1rem;
+      height: 1rem;
     }
   }
 
   .sidebar-label {
-    @apply flex-1 truncate;
+    flex: 1 1 0%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
-/* ── Main wrapper ─────────────────────────────────────────────────── */
+/* ── Main wrapper & Content card ──────────────────────────────────── */
 
 #main-wrapper {
-  /* h-full (not stretch-derived): body wraps stray third-party children onto
-     a second flex line; the first line must always be exactly viewport-high
-     so those wrapped lines land offscreen. basis-full (not w-full) on mobile:
-     with the sidebar out of flow, a zero flex-basis would leave room for a
-     stray full-width sibling on the same line instead of forcing it to wrap. */
-  @apply bg-background flex h-full flex-1 flex-col overflow-hidden py-2 pr-2 pl-0 max-md:basis-full max-md:p-0;
-}
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  overflow: hidden;
+  background-color: var(--background);
 
-/* ── Content card ────────────────────────────────────────────────── */
+  @media (--max-md) {
+    flex-basis: 100%;
+    padding: 0;
+  }
+}
 
 .content-card {
-  @apply border-panel-border bg-panel-bg flex flex-1 flex-col overflow-hidden rounded-xl border shadow-sm max-md:rounded-none max-md:border-none max-md:shadow-none;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+
+  @media (--max-md) {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
-/* The rail width eases and #main-wrapper (flex-1) follows it frame by frame.
-   data-sidebar-anim is set on the first toggle, so a page load never plays it. */
 html[data-sidebar-anim] #sidebar {
-  @apply md:[transition:width_200ms_var(--ease-out)];
+  @media (--md) {
+    transition: width 200ms var(--ease-out);
+  }
 }
 
 /* ── Card header ─────────────────────────────────────────────────── */
 
 .card-header {
-  @apply border-panel-border bg-panel-bg flex h-12 shrink-0 items-center justify-between border-b px-4;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 3rem;
+  padding-inline: 1rem;
+  background-color: var(--panel-bg);
+  border-bottom: 1px solid var(--panel-border);
 }
 
-.card-header-left {
-  @apply flex items-center gap-2;
-}
+.card-header-left,
 .card-header-right {
-  @apply flex items-center gap-2;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
 }
 
 .topbar-hamburger {
-  @apply text-muted-foreground hidden h-8 w-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 [transition:color_.15s,background-color_.15s,border-color_.15s] max-md:flex;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: var(--_sh-tr);
+
+  @media (--max-md) {
+    display: flex;
+  }
 
   &:hover {
-    @apply bg-muted;
+    background-color: var(--muted);
   }
 
   svg,
   img {
-    @apply h-5 w-5;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }
 
 .topbar-breadcrumb {
-  @apply flex items-center gap-1 text-sm;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
 
   .breadcrumb-item {
-    @apply text-muted-foreground;
+    color: var(--muted-foreground);
+
     &.active {
-      @apply text-foreground font-medium;
+      font-weight: 500;
+      color: var(--foreground);
     }
   }
 
   .breadcrumb-sep {
-    @apply text-muted-foreground;
+    color: var(--muted-foreground);
+
     svg,
     img {
-      @apply h-3.5 w-3.5;
+      width: 0.875rem;
+      height: 0.875rem;
     }
   }
 }
 
 button.topbar-icon-btn {
-  @apply text-muted-foreground inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 [transition:color_.15s,background-color_.15s,border-color_.15s];
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: var(--_sh-tr);
 
   &:hover {
-    @apply bg-muted text-foreground;
+    color: var(--foreground);
+    background-color: var(--muted);
   }
 
   img {
-    @apply h-4 w-4 shrink-0;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
   }
 }
 
 .topbar-indicators {
-  @apply flex items-center;
+  display: flex;
+  align-items: center;
 
-  /* LuCI-owned spans: icon via ::before mask only (no JS / no img) */
   span[data-indicator] {
-    > img {
-      @apply hidden;
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s,
+      width 0.15s ease-out,
+      opacity 0.15s ease-out,
+      margin-left 0.15s ease-out;
+
+    @starting-style {
+      width: 0;
+      opacity: 0;
     }
-    @apply text-muted-foreground relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[0px] [transition:color_.15s,background-color_.15s,border-color_.15s,width_.15s_ease-out,opacity_.15s_ease-out,margin-left_.15s_ease-out] starting:w-0 starting:opacity-0;
-    @apply before:relative before:block before:size-4 before:shrink-0 before:bg-current before:[mask-size:cover] before:[mask-position:center] before:[mask-repeat:no-repeat];
+
+    > img {
+      display: none;
+    }
+
+    &::before {
+      position: relative;
+      display: block;
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      content: "";
+      background-color: currentColor;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: cover;
+    }
 
     & + span[data-indicator] {
-      @apply ml-2 starting:ml-0;
+      margin-left: 0.5rem;
+
+      @starting-style {
+        margin-left: 0;
+      }
     }
 
     &:hover {
-      @apply bg-muted text-foreground;
+      color: var(--foreground);
+      background-color: var(--muted);
     }
 
     &[data-indicator="poll-status"] {
-      &[data-style="active"] {
-        @apply before:[mask-image:url('@assets/icons/refresh-cw.svg')];
+      &[data-style="active"]::before {
+        mask-image: url("@assets/icons/refresh-cw.svg");
       }
-      &[data-style="inactive"] {
-        @apply before:[mask-image:url('@assets/icons/refresh-cw-off.svg')];
+
+      &[data-style="inactive"]::before {
+        mask-image: url("@assets/icons/refresh-cw-off.svg");
       }
     }
 
-    &[data-indicator="media_error"] {
-      @apply before:[mask-image:url('@assets/icons/alert-circle.svg')];
+    &[data-indicator="media_error"]::before {
+      mask-image: url("@assets/icons/alert-circle.svg");
     }
 
     &[data-indicator="uci-changes"] {
-      @apply before:[mask-image:url('@assets/icons/settings.svg')];
+      &::before {
+        mask-image: url("@assets/icons/settings.svg");
+      }
 
-      &[data-count]:not([data-count="0"]) {
-        @apply after:bg-primary after:text-primary-foreground after:absolute after:-top-0.5 after:-right-0.5 after:z-10 after:flex after:min-h-3 after:min-w-3 after:items-center after:justify-center after:rounded-full after:px-0.5 after:text-[8px] after:leading-none after:font-bold after:content-[attr(data-count)];
+      &[data-count]:not([data-count="0"])::after {
+        position: absolute;
+        top: -0.125rem;
+        right: -0.125rem;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0.75rem;
+        min-height: 0.75rem;
+        padding-inline: 0.125rem;
+        font-size: 8px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--primary-foreground);
+        content: attr(data-count);
+        background-color: var(--primary);
+        border-radius: calc(infinity * 1px);
       }
     }
   }
@@ -345,83 +605,143 @@ button.topbar-icon-btn {
 /* ── Maincontent ──────────────────────────────────────────────────── */
 
 #maincontent {
-  @apply flex-1 [scrollbar-gutter:stable] overflow-y-auto p-6 max-md:p-4;
+  flex: 1 1 0%;
+  padding: 1.5rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+
+  @media (--max-md) {
+    padding: 1rem;
+  }
 
   h1 {
-    @apply mb-4 border-0 pl-0 text-2xl font-semibold tracking-tight;
+    padding-left: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: calc(2 / 1.5);
+    letter-spacing: -0.025em;
+    border: 0;
   }
+
   h2 {
-    @apply mb-3 border-0 pl-0 text-xl font-semibold;
+    padding-left: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: calc(1.75 / 1.25);
+    border: 0;
   }
+
   h3 {
-    @apply mb-2 text-lg font-semibold;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: calc(1.75 / 1.125);
   }
 
   .cbi-map-descr,
   .cbi-section-descr {
-    @apply text-muted-foreground mb-4 text-sm leading-relaxed;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: var(--muted-foreground);
   }
 
   .cbi-page-actions {
-    @apply border-border mt-4 flex flex-wrap items-center justify-end gap-2 border-t pt-4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
   }
 
-  /* Channel-analysis chart (#channel_graph) hardcodes a white bg + black grid
-     lines inline; recolor for dark mode. */
-  & div[style] {
-    > svg {
-      @apply dark:!bg-surface;
+  [data-darkmode="true"] & div[style] > svg {
+    background-color: var(--surface) !important;
 
-      & line[style] {
-        @apply dark:!stroke-text;
-      }
+    & line[style] {
+      stroke: var(--text) !important;
     }
   }
 
   .zone-forwards {
-    @apply flex flex-nowrap items-stretch gap-2 leading-relaxed;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    align-items: stretch;
+    line-height: 1.625;
+
     > span {
-      @apply text-muted-foreground flex shrink-0 basis-8 items-center justify-center self-center;
+      display: flex;
+      flex-shrink: 0;
+      flex-basis: 2rem;
+      align-items: center;
+       align-self: center;
+      justify-content: center;
+      color: var(--muted-foreground);
     }
+
     .zone-src,
     .zone-dest {
-      @apply flex flex-1 flex-col gap-1.5;
+      display: flex;
+      flex: 1 1 0%;
+      flex-direction: column;
+      gap: 0.375rem;
     }
   }
 
   .controls {
-    @apply flex flex-wrap items-center gap-3;
-    label {
-      input[type="radio"],
-      input[type="checkbox"] {
-        @apply mr-1 align-middle;
-      }
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+
+    label input[type="radio"],
+    label input[type="checkbox"] {
+      margin-right: 0.25rem;
+      vertical-align: middle;
     }
   }
 
   .cbi-title-section {
-    @apply mb-4 leading-relaxed;
+    margin-bottom: 1rem;
+    line-height: 1.625;
   }
 
   .control-group {
-    @apply mt-1;
+    margin-top: 0.25rem;
   }
 
   .control-group,
   .cbi-page-actions > div,
   .cbi-section-actions > div {
-    @apply flex flex-row flex-nowrap items-center gap-2;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 0.5rem;
+    align-items: center;
   }
 }
 
 /* ── Mobile sidebar overlay ───────────────────────────────────────── */
 
 #sidebar-overlay {
-  /* Absolute, not fixed: iOS Safari 26 tints its bars from edge-touching
-     fixed elements' background-color, opacity notwithstanding. */
-  @apply bg-overlay-base-a50 pointer-events-none absolute inset-0 z-30 opacity-0 [transition:opacity_.2s] md:hidden;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-color: var(--overlay-base-a50);
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  @media (--md) {
+    display: none;
+  }
 
   &.active {
-    @apply pointer-events-auto opacity-100;
+    pointer-events: auto;
+    opacity: 1;
   }
 }

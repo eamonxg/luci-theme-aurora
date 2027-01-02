@@ -18,7 +18,7 @@ const renderFor = (source, navType) =>
     );
 
 const replaySource = header.match(
-  /<script>\s*(\{% if \(nav_type == 'sidebar'\): %\}\s*\{#[^#]*#\}\s*function auroraCrumb[\s\S]*?)<\/script>/,
+  /<script>\s*(\{% if \(nav_type == 'sidebar'\): %\}\s*(?:\{#[^#]*#\}\s*)?function auroraCrumb[\s\S]*?)<\/script>/,
 )?.[1];
 const loginSource = header.match(
   /\{% if \(blank_page\): %\}\s*<script>([\s\S]*?)<\/script>/,

@@ -22,7 +22,7 @@ or to any view** — the router is additive theme JS plus three small template
 hooks (a patch manifest, a `<footer>` boundary, and `data-luci-*` markers
 on the stylesheets header.ut itself renders).
 
-![One LuCI navigation: what the device does, what the browser does, and which of those steps the same-document router deletes](https://raw.githubusercontent.com/eamonxg/assets/master/shared/architecture/same-document-router-architecture.svg)
+![One LuCI navigation: what the device does, what the browser does, and which of those steps the same-document router deletes](../../../docs/assets/shared/architecture/same-document-router-architecture.svg)
 
 ## Prior art
 
@@ -382,28 +382,21 @@ handler in order:
      document. Unsaved local edits die with the page as they would on a
      full load; saved changes live on the server and the Unsaved-changes
      indicator is unaffected.
-   - bare `setInterval`s registered since the router booted are cleared
-     (`setInterval`/`clearInterval` are hooked in `__init__`, i.e. when
-     `L.require('router-aurora')` instantiates the class; `poll.timer`, the
-     one interval `L.Poll` owns, is skipped). `setTimeout` and rAF are
-     **not** touched: the
+   - bare `setInterval`s registered **inside a view's `load()`/`render()`/`addFooter()`
+     scope** (or a template view's inline `<script>`) are cleared (`poll.timer`,
+     the one interval `L.Poll` owns, is skipped). Persistent shell or preload
+     intervals created outside view scopes survive across navigations.
+     `setTimeout` and rAF are **not** touched: the
      core keeps tooltips, notification timeouts and a request timeout on
      `setTimeout`, and there is no self-rescheduling timeout in any
      shipped view.
-   - `window`/`document` listeners a view registered **while it rendered**
-     are removed. Several shipped views add them per render (statistics
-     graphs: an anonymous `resize` that later throws against detached DOM;
-     nlbwmon: `tooltip-open`/`touchstart`; the core's own dropdown widgets:
-     one `window` click/touchstart per instance), so they accumulate and
-     act on pages that are gone. The hook records registrations inside the
-     render window only. A **warm** render evaluates no module, so its
-     registrations are per-render by construction and go on the next
-     teardown. A **cold** render also runs the module's top level, whose
-     registrations must survive (removing them is one-way — an editor's
-     module-eval listeners never come back), so cold registrations are only
-     credited to the class and released when a later warm render of the
-     same class registers the same target/type, which proves them
-     per-render.
+   - `window`/`document` listeners a view registered **during `load()`, `render()`
+     or `addFooter()`** (hooked via `L.view.prototype.__init__`, strictly *after*
+     `L.require()` evaluates top-level module factories) are removed on teardown.
+     Because module-level factory evaluation runs outside the view capture scope,
+     singleton module listeners survive indefinitely while per-view listeners
+     (including single-visit cold views and async `render().then(...)` callbacks)
+     are cleaned up deterministically on every navigation.
    - `ui.hideIndicator('poll-status')` — luci-base leaves a
      *Refreshing* / *Paused* indicator behind that a document death would
      have taken with it.
@@ -661,7 +654,7 @@ the only place this shows; warm ones are already 0-byte cache hits.
   on a minified head; readonly folding; expiry signals; the same-URL reload
   rule; node css of the resolved leaf; the contract check; the template
   loader staying reachable after `initialRoute()`.
-- Device (`.claude/skills/aurora-performance/scripts/bench-router.mjs`, CDP):
+- Device (`.agents/skills/aurora-performance/scripts/bench-router.mjs`, CDP):
   1. full walk of every clickable node in each nav mode, each compared
      against a real full load of the same URL — `data-page`,
      `dispatchpath`, URL, title, tab count, footer presence, console clean;
@@ -695,6 +688,6 @@ the only place this shows; warm ones are already 0-byte cache hits.
   before any page-specific work — process, module graph, menu tree, session
   probe — plus the loopback cost and size of each response a navigation pulls.
   The `en`-catalog row is the control that separates dispatch cost from payload.
-- The perf skill (`.claude/skills/aurora-performance/`) documents all three
+- The perf skill (`.agents/skills/aurora-performance/`) documents all three
   harnesses in `references/measuring.md`; the server-side cost this router
   removes is the S1/S2 budget in `references/server.md`.

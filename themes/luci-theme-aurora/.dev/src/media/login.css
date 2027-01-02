@@ -4,47 +4,37 @@
  * Licensed to the public under the Apache License 2.0.
  */
 
-/* Login only needs Tailwind's theme variables and generated utilities. The
-   full Preflight reset is intentionally omitted from this standalone entry. */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@eamonxg/luci-theme-devkit/css/_media.css";
 @import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css";
-
 @import "./_reduced-motion.css";
 @import "./_base.css";
 @import "./_page-bg.css";
 
-@custom-variant dark (&:where([data-darkmode=true], [data-darkmode=true] *));
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-/* Minimal reset for this template, replacing the much larger Preflight. */
-@layer base {
-  *,
-  *::before,
-  *::after {
-    @apply box-border;
-  }
+body,
+hr,
+p,
+button,
+input {
+  margin: 0;
+}
 
-  body,
-  hr,
-  p,
-  button,
-  input {
-    @apply m-0;
-  }
+button,
+input {
+  font: inherit;
+}
 
-  button,
-  input {
-    @apply [font:inherit];
-  }
+a {
+  text-decoration: none;
+}
 
-  a {
-    @apply no-underline;
-  }
-
-  [hidden] {
-    @apply hidden!;
-  }
+[hidden] {
+  display: none !important;
 }
 
 @keyframes divider-in {
@@ -54,133 +44,371 @@
   }
 }
 
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1.04);
+  }
+
+  50% {
+    transform: translate3d(5%, 3%, 0) scale(1.1);
+  }
+}
+
+@keyframes aurora-halo {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(2%, -2%, 0) scale(1);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: translate3d(-3%, 2%, 0) scale(1.08);
+  }
+}
+
+.login-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    position: absolute;
+    content: "";
+    will-change: transform;
+  }
+
+  /* Silky Aurora silk ribbons derived dynamically from Aurora's live OKLCH tokens */
+  &::before {
+    inset: -18% -24%;
+    background-image:
+      repeating-linear-gradient(
+        106deg,
+        var(--bg) 0%,
+        var(--bg) 7%,
+        transparent 10%,
+        transparent 13%,
+        var(--bg) 17%
+      ),
+      repeating-linear-gradient(
+        106deg,
+        var(--brand) 10%,
+        var(--progress-start) 17%,
+        var(--info) 24%,
+        var(--success) 31%,
+        var(--brand) 38%
+      );
+    background-position: 50% 50%, 50% 50%;
+    background-size: 240% 100%, 170% 100%;
+    opacity: 0.34;
+    filter: blur(22px) saturate(1.2);
+    mask-image: radial-gradient(
+      ellipse 95% 82% at 62% 16%,
+      #000 18%,
+      transparent 78%
+    );
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: aurora-drift 28s ease-in-out infinite;
+    }
+
+    html[data-darkmode="true"] & {
+      opacity: 0.44;
+    }
+  }
+
+  /* Soft atmospheric horizon bloom behind the centered login card */
+  &::after {
+    inset: -10%;
+    background:
+      radial-gradient(
+        ellipse 60% 48% at 50% 22%,
+        color-mix(in oklch, var(--brand) 24%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 50% 45% at 24% 78%,
+        color-mix(in oklch, var(--info) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 48% 42% at 78% 72%,
+        color-mix(in oklch, var(--success) 16%, transparent),
+        transparent 70%
+      );
+    filter: blur(28px);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: aurora-halo 22s ease-in-out infinite;
+    }
+  }
+}
+
 .login-screen {
-  @apply relative flex min-h-dvh flex-col items-center justify-center px-5 pb-14;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding-inline: var(--_au-s5);
+  padding-bottom: var(--_au-s14);
 }
 
 .login-shell {
-  @apply w-full max-w-md;
+  width: 100%;
+  max-width: 28rem;
 }
 
-/* Login maps its own token pair onto the shared page background layer. */
 .page-bg {
   --page-bg: var(--login-bg);
   --page-bg-lqip: var(--login-bg-lqip);
 }
 
-/* Login tunables — the var() fallbacks reproduce today's look exactly
-   (opaque card, no blur, no scrim), so an unset config changes nothing;
-   the config app's :root overrides pull them live. data-bg is stamped by
-   header.ut only when a login background is set. */
 body[data-bg] .page-bg::before {
-  @apply pointer-events-none absolute inset-0 z-1 content-[''] [background:color-mix(in_srgb,var(--bg)_var(--login-bg-scrim,0%),transparent)];
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background: color-mix(
+    in srgb,
+    var(--bg) var(--login-bg-scrim, 0%),
+    transparent
+  );
 }
 
 body[data-bg] .login-card {
-  @apply [background:color-mix(in_srgb,var(--surface)_var(--login-bg-alpha,100%),transparent)] [backdrop-filter:blur(var(--login-bg-blur,0px))_saturate(150%)];
+  background: color-mix(
+    in srgb,
+    var(--surface) var(--login-bg-alpha, 100%),
+    transparent
+  );
+  backdrop-filter: blur(var(--login-bg-blur, 0px)) saturate(150%);
 }
 
-/* login.css does not import _reduced-transparency.css (it would drag
-   admin-only tokens into the pruned sheet), so the login card carries its
-   own fallback: no blur, and the local --login-bg-alpha declaration
-   outranks the :root override to restore full opacity. */
+body:not([data-bg]) .login-card {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px) saturate(145%);
+}
+
 @media (prefers-reduced-transparency: reduce) {
   body[data-bg] .login-card {
     --login-bg-alpha: 100%;
-    @apply [backdrop-filter:none]!;
+    backdrop-filter: none !important;
+  }
+
+  body:not([data-bg]) .login-card {
+    background: var(--surface);
+    backdrop-filter: none !important;
   }
 }
 
 .login-card {
-  @apply bg-surface flex flex-col gap-7 rounded-4xl p-14 shadow-lg max-md:rounded-3xl max-md:p-9;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_au-s7);
+  padding: var(--_au-s14);
+  background-color: var(--surface);
+  border-radius: var(--radius-4xl);
+  box-shadow: var(--shadow-lg);
+
+  @media (--max-md) {
+    padding: calc(var(--spacing) * 9);
+    border-radius: var(--radius-3xl);
+  }
 }
 
 .login-brand {
-  @apply flex items-center gap-3.5;
+  display: flex;
+  gap: var(--_au-s35);
+  align-items: center;
 }
 
 .login-divider {
-  @apply via-hairline h-px w-full animate-[divider-in_0.7s_cubic-bezier(0.16,1,0.3,1)_0.1s_both] border-0 bg-linear-to-r from-transparent to-transparent;
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--hairline),
+    transparent
+  );
+  border: 0;
+  animation: divider-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
 .login-logo {
-  @apply bg-brand-subtle ring-brand-subtle flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 11);
+  height: calc(var(--spacing) * 11);
+  background-color: var(--brand-subtle);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 0 0 1px var(--brand-subtle);
 
   & img {
-    @apply h-6 w-6;
+    width: var(--_au-s6);
+    height: var(--_au-s6);
   }
 }
 
 .login-title {
-  @apply flex flex-col gap-1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_au-s1);
 }
 
 .login-hostname {
-  @apply text-text text-xl font-semibold tracking-tight;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  letter-spacing: -0.025em;
 }
 
 .login-subtitle {
-  @apply text-text text-sm;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--text);
 }
 
 .login-form {
-  @apply flex flex-col gap-5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_au-s5);
 }
 
 .login-fields {
-  @apply flex flex-col gap-4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_au-s4);
 }
 
 .login-field {
-  @apply flex flex-col gap-2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_au-s2);
 }
 
 .login-label {
-  @apply text-text text-xs font-semibold tracking-widest uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: calc(1 / 0.75);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .input-wrap {
-  @apply border-hairline bg-control-bg relative rounded-2xl border [contain:layout_style];
+  position: relative;
+  contain: layout style;
+  background-color: var(--control-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
 }
 
-/* Focus ring: opacity-only transition runs on compositor thread, not main thread —
-   border-color changes require a repaint (~400 ms INP); opacity changes do not. */
 .input-wrap::after {
-  @apply border-brand pointer-events-none absolute -inset-px rounded-[calc(var(--radius-2xl)+1px)] border-2 opacity-0 content-[''] [transition:opacity_150ms_ease];
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  content: "";
+  border: 2px solid var(--brand);
+  border-radius: calc(var(--radius-2xl) + 1px);
+  opacity: 0;
+  transition: opacity 150ms ease;
 }
 
 .input-wrap:focus-within::after {
-  @apply opacity-100;
+  opacity: 1;
 }
 
 .login-input {
-  @apply text-text placeholder:text-text-subtle w-full appearance-none rounded-2xl border-0 bg-transparent px-3 py-2.5 text-base outline-none;
+  width: 100%;
+  padding: var(--_au-s25) var(--_au-s3);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  appearance: none;
+  outline: none;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-2xl);
+
+  &::placeholder {
+    color: var(--text-subtle);
+  }
 }
 
 .login-error {
-  @apply bg-danger-surface text-danger border-hairline rounded-2xl border px-3 py-2 text-center text-sm;
+  padding: var(--_au-s2) var(--_au-s3);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--danger);
+  text-align: center;
+  background-color: var(--danger-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
 
   &.warning {
-    @apply bg-warning-surface text-warning;
+    color: var(--warning);
+    background-color: var(--warning-surface);
   }
 }
 
 .login-actions {
-  @apply pt-4;
+  padding-top: var(--_au-s4);
 }
 
 .login-submit {
-  @apply bg-brand text-on-brand w-full cursor-pointer rounded-2xl border-0 py-2.5 text-base font-medium hover:opacity-90 active:opacity-80;
+  width: 100%;
+  padding-block: var(--_au-s25);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--on-brand);
+  cursor: pointer;
+  background-color: var(--brand);
+  border: 0;
+  border-radius: var(--radius-2xl);
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
 }
 
 .login-footer {
-  @apply text-text-muted absolute right-0 bottom-5 left-0 px-5 text-center text-xs;
+  position: absolute;
+  right: 0;
+  bottom: var(--_au-s5);
+  left: 0;
+  padding-inline: var(--_au-s5);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  color: var(--text-muted);
+  text-align: center;
 
   & p {
-    @apply whitespace-normal;
+    white-space: normal;
   }
 
   & a {
-    @apply text-brand hover:underline;
+    color: var(--brand);
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }

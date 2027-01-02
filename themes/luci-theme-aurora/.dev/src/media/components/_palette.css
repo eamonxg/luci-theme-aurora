@@ -1,164 +1,306 @@
-/**
- * Command palette (⌘K) — Spotlight-style, available in all three nav types
- * (sidebar / mega-menu / dropdown). The trigger sits at the header's right
- * edge next to #indicators; ⌘K / Ctrl+K toggles the panel globally. Class
- * names mirror luci-theme-shadcn's palette so the two themes stay legible
- * side by side.
- *
- * The panel is built lazily by menu-aurora.js on first open; its index is
- * the navigation model the menus already render from (no extra requests)
- * plus three theme-mode command rows. An empty query browses the whole
- * index; typed queries rank via a fuzzy subsequence scorer; a leading ">"
- * (or full-width "＞") scopes the list to the command rows.
- */
-
 .cmdk-trigger {
-  /* Hover is a scale nudge with no plate behind it — the header's own
-     language, set by .navigation-toggle and shared with #indicators. The
-     size-8 box stays as the touch target; it just never paints.
-     order-last pins it to the bar's right edge: #indicators sits before it
-     and grows leftward, so a late indicator never shifts the trigger. */
-  @apply text-text relative order-last grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-transparent p-0 shadow-none transition-transform duration-150;
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  order: 9999;
+  width: var(--_au-s8);
+  height: var(--_au-s8);
+  padding: 0;
+  color: var(--text);
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  transition: scale 150ms var(--_au-ease-io);
 
-  /* size-5 (not the button's own size): the same box #indicators gives its
-     glyphs, so the shared 24×24 Tabler canvas scales identically and the
-     search icon carries the same stroke weight as the poll/changes ones
-     sitting next to it. */
   &::before {
-    @apply size-5 bg-current content-[''] [mask:var(--icon-search)_center/contain_no-repeat];
+    width: var(--_au-s5);
+    height: var(--_au-s5);
+    content: "";
+    background-color: currentColor;
+    mask: var(--_au-ico-search) center / contain no-repeat;
   }
 
   &:hover {
-    @apply scale-105;
+    scale: 1.05;
   }
 
   &:active {
-    @apply scale-95;
+    scale: 0.95;
   }
 
   &:focus-visible {
-    @apply ring-focus-ring ring-2 outline-none;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus-ring);
   }
 }
 
 .cmdk-panel {
-  @apply border-hairline bg-surface/85 fixed top-24 left-1/2 z-120 w-[min(36rem,calc(100vw-2.5rem))] -translate-x-1/2 overflow-hidden rounded-2xl border shadow-xl backdrop-blur-xl backdrop-saturate-150 transition-[opacity,translate] duration-150 ease-out starting:-translate-y-2 starting:opacity-0;
+  position: fixed;
+  top: calc(var(--spacing) * 24);
+  left: 50%;
+  z-index: 120;
+  width: min(36rem, calc(100vw - 2.5rem));
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--surface) 85%, transparent);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(24px) saturate(1.5);
+  translate: -50% 0;
+  transition:
+    opacity 150ms var(--_au-ease-out),
+    translate 150ms var(--_au-ease-out);
 
-  /* <md: the same panel becomes a full-screen takeover (Algolia DocSearch
-     manner) — opaque page background (no full-screen blur cost on phones),
-     input bar pinned top with a Cancel exit, results fill the rest. */
-  @apply max-md:top-0 max-md:right-0 max-md:bottom-0 max-md:left-0 max-md:flex max-md:w-auto max-md:translate-none max-md:flex-col max-md:rounded-none max-md:border-0 max-md:bg-bg max-md:shadow-none max-md:backdrop-blur-none max-md:backdrop-saturate-100;
+  @starting-style {
+    opacity: 0;
+    translate: -50% calc(var(--spacing) * -2);
+  }
+
+  @media (--max-md) {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    background-color: var(--bg);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    translate: none;
+  }
 
   & .cmdk-inputrow {
-    @apply flex items-center gap-3 px-5 py-3.5;
-    @apply max-md:border-hairline max-md:bg-surface max-md:border-b max-md:px-4 max-md:py-2.5;
+    display: flex;
+    gap: var(--_au-s3);
+    align-items: center;
+    padding: var(--_au-s35) var(--_au-s5);
+
+    @media (--max-md) {
+      padding: var(--_au-s25) var(--_au-s4);
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+    }
 
     &::before {
-      @apply text-text-subtle size-5 shrink-0 bg-current content-[''] [mask:var(--icon-search)_center/contain_no-repeat];
+      flex-shrink: 0;
+      width: var(--_au-s5);
+      height: var(--_au-s5);
+      color: var(--text-subtle);
+      content: "";
+      background-color: currentColor;
+      mask: var(--_au-ico-search) center / contain no-repeat;
     }
 
     & .cmdk-input {
-      @apply text-text placeholder-text-subtle w-full min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 text-base shadow-none focus:ring-0 focus:outline-none;
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      &::placeholder {
+        color: var(--text-subtle);
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+      }
     }
 
-    /* Shown only while the field holds a query: :placeholder-shown is true
-       exactly when the input is empty, so the state needs no JS mirror. */
     & .cmdk-clear {
-      @apply text-text-subtle grid size-5 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 shadow-none transition-colors duration-150;
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: var(--_au-s5);
+      height: var(--_au-s5);
+      padding: 0;
+      color: var(--text-subtle);
+      cursor: pointer;
+      background-color: transparent;
+      border: 0;
+      border-radius: var(--radius-md);
+      box-shadow: none;
+      transition: var(--_au-tr-c);
 
       &::before {
-        @apply size-4 bg-current content-[''] [mask:var(--icon-x)_center/contain_no-repeat];
+        width: var(--_au-s4);
+        height: var(--_au-s4);
+        content: "";
+        background-color: currentColor;
+        mask: var(--_au-ico-x) center / contain no-repeat;
       }
 
       &:hover {
-        @apply text-text;
+        color: var(--text);
       }
 
       .cmdk-input:placeholder-shown ~ & {
-        @apply hidden;
+        display: none;
       }
     }
 
     & .cmdk-cancel {
-      @apply text-brand hidden shrink-0 cursor-pointer border-0 bg-transparent p-1 text-sm shadow-none max-md:block;
+      display: none;
+      flex-shrink: 0;
+      padding: var(--_au-s1);
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+      color: var(--brand);
+      cursor: pointer;
+      background-color: transparent;
+      border: 0;
+      box-shadow: none;
+
+      @media (--max-md) {
+        display: block;
+      }
     }
   }
 
   & .cmdk-list {
-    @apply border-hairline max-h-80 overflow-y-auto border-t p-2 empty:hidden;
-    @apply max-md:max-h-none max-md:flex-1 max-md:overscroll-contain;
+    max-height: calc(var(--spacing) * 80);
+    padding: var(--_au-s2);
+    overflow-y: auto;
+    border-top: 1px solid var(--hairline);
+
+    &:empty {
+      display: none;
+    }
+
+    @media (--max-md) {
+      flex: 1;
+      max-height: none;
+      overscroll-behavior: contain;
+    }
 
     & .cmdk-row {
-      @apply text-text flex items-center gap-3 rounded-xl px-3 py-2 text-sm no-underline;
+      display: flex;
+      gap: var(--_au-s3);
+      align-items: center;
+      padding: var(--_au-s2) var(--_au-s3);
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: var(--radius-xl);
 
       & .cmdk-title {
-        @apply min-w-0 truncate;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       & .cmdk-group-name {
-        @apply text-text-subtle ml-auto shrink-0 text-xs;
+        flex-shrink: 0;
+        margin-left: auto;
+        font-size: 0.75rem;
+        line-height: calc(1 / 0.75);
+        color: var(--text-subtle);
       }
 
       & mark {
-        @apply text-brand bg-transparent font-semibold;
+        font-weight: 600;
+        color: var(--brand);
+        background-color: transparent;
       }
 
       &.is-selected {
-        @apply bg-brand-subtle;
+        background-color: var(--brand-subtle);
 
         & .cmdk-title {
-          @apply text-brand font-medium;
+          font-weight: 500;
+          color: var(--brand);
         }
       }
     }
 
     & .cmdk-empty {
-      @apply text-text-subtle px-3 py-6 text-center text-sm;
+      padding: var(--_au-s6) var(--_au-s3);
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+      color: var(--text-subtle);
+      text-align: center;
     }
   }
 
   & .cmdk-footer {
-    @apply border-hairline text-text-subtle flex items-center gap-4 border-t px-4 py-2 text-xs max-md:hidden;
+    display: flex;
+    gap: var(--_au-s4);
+    align-items: center;
+    padding: var(--_au-s2) var(--_au-s4);
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+    color: var(--text-subtle);
+    border-top: 1px solid var(--hairline);
+
+    @media (--max-md) {
+      display: none;
+    }
 
     & .cmdk-hint-close {
-      @apply ml-auto;
+      margin-left: auto;
     }
 
     & kbd {
-      @apply border-hairline bg-surface-sunken text-text-muted rounded-md border px-1.5 py-px font-mono text-[11px];
+      padding: 1px var(--_au-s15);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background-color: var(--surface-sunken);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
     }
   }
 }
 
-/* A tab row reads "Parent › Title": the parent gives way first, and keeps
-   at least an ellipsis so the "›" never leads the row. Like the section
-   label, it stays subtle on the selected row. Unnested: the classes exist
-   only inside palette rows, and the short selectors keep main.css lean. */
 .cmdk-title:has(> .cmdk-parent) {
-  @apply flex items-baseline;
+  display: flex;
+  align-items: baseline;
 }
 
 .cmdk-parent {
-  @apply text-text-subtle min-w-0 truncate font-normal;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  color: var(--text-subtle);
+  white-space: nowrap;
 }
 
 .cmdk-label {
-  @apply max-w-[calc(100%-1.5rem)] shrink-0 truncate;
+  flex-shrink: 0;
+  max-width: calc(100% - 1.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   &::before {
-    @apply text-text-subtle px-1.5 font-normal content-['›'];
+    padding-inline: var(--_au-s15);
+    font-weight: 400;
+    color: var(--text-subtle);
+    content: "›";
   }
 }
 
-/* The frost is decorative — both degradation paths go opaque. */
 @supports not (backdrop-filter: blur(1px)) {
   .cmdk-panel {
-    @apply bg-surface;
+    background-color: var(--surface);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .cmdk-panel {
-    @apply bg-surface;
+    background-color: var(--surface);
   }
 }

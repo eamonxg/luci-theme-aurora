@@ -1,1106 +1,2073 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2737
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3914
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "%d downloads"
+msgstr "%d unduhan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3544
+msgid "%d included, %s"
+msgstr "%d disertakan, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3183
+msgid "%d need an update"
+msgstr "%d perlu diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3180
+msgid "%d need an update before %s"
+msgstr "%d perlu diperbarui sebelum %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3188
+msgid "%d not listed for updated routers"
+msgstr "%d tidak ditampilkan untuk router yang sudah diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3554
+msgid "%d not shared — only PNG and SVG under %s travel with a theme"
+msgstr "%d tidak dibagikan — hanya PNG dan SVG di bawah %s yang ikut dengan tema"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2345
+msgid "%d of your shared themes are not listed for updated routers"
+msgstr "%d tema yang Anda bagikan tidak ditampilkan untuk router yang sudah diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2357
+msgid "%d of your shared themes need an update"
+msgstr "%d tema yang Anda bagikan perlu diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3528
+msgid "%d shortcuts"
+msgstr "%d pintasan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2788
+msgid "%s available"
+msgstr "%s tersedia"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3938
 msgid "(No icons uploaded)"
 msgstr "(Tidak ada ikon yang diunggah)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2570
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3836
 msgid "(None)"
 msgstr "(Tidak ada)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2594
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:753
+msgid "(disabled)"
+msgstr "(nonaktif)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3913
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "1 download"
+msgstr "1 unduhan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3182
+msgid "1 needs an update"
+msgstr "1 perlu diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3179
+msgid "1 needs an update before %s"
+msgstr "1 perlu diperbarui sebelum %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3187
+msgid "1 not listed for updated routers"
+msgstr "1 tidak ditampilkan untuk router yang sudah diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2344
+msgid "1 of your shared themes is not listed for updated routers"
+msgstr "1 tema yang Anda bagikan tidak ditampilkan untuk router yang sudah diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2356
+msgid "1 of your shared themes needs an update"
+msgstr "1 tema yang Anda bagikan perlu diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3527
+msgid "1 shortcut"
+msgstr "1 pintasan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3860
 msgid "192×192 icon for the installable web app manifest."
 msgstr "Ikon 192×192 untuk manifes aplikasi web yang dapat diinstal."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2600
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3866
 msgid "512×512 icon for the installable web app manifest."
 msgstr "Ikon 512×512 untuk manifes aplikasi web yang dapat diinstal."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:175
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:229
 msgid "Accent for errors, destructive controls, and critical states."
 msgstr "Aksen untuk kesalahan, kontrol destruktif, dan kondisi kritis."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:156
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:214
 msgid "Accent for informational alerts, labels, and tooltips."
 msgstr "Aksen untuk peringatan informasi, label, dan tooltip."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:197
 msgid "Accent for primary buttons, active navigation, and selected states."
 msgstr "Aksen untuk tombol utama, navigasi aktif, dan kondisi terpilih."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:168
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:224
 msgid "Accent for successful operations and healthy status."
 msgstr "Aksen untuk operasi sukses dan status sehat."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:219
 msgid "Accent for warnings, notices, and validation messages."
 msgstr "Aksen untuk peringatan, pemberitahuan, dan pesan validasi."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:361
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:382
 msgid "Accents for notifications, validation, and status feedback."
 msgstr "Aksen untuk notifikasi, validasi, dan umpan balik status."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2528
-msgid "Actions"
-msgstr "Tindakan"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2481
+msgid "Add"
+msgstr "Tambahkan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2708
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3909
 msgid "Add shortcuts, assign icons, and drag rows to reorder them."
-msgstr ""
-"Tambahkan pintasan, tetapkan ikon, dan seret baris untuk mengatur ulang "
-"urutannya."
+msgstr "Tambahkan pintasan, tetapkan ikon, dan seret baris untuk mengatur ulang urutannya."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1537
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2321
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2422
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2470
+msgid "Add the Aurora update source"
+msgstr "Tambahkan sumber pembaruan Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2331
+msgid "Add update source"
+msgstr "Tambahkan sumber pembaruan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2423
+msgid "Adding the update source…"
+msgstr "Menambahkan sumber pembaruan…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2474
+msgid "Afterwards you can upgrade Aurora in System → Software, like any other OpenWrt package."
+msgstr "Setelah itu Anda dapat memperbarui Aurora di Sistem → Perangkat Lunak, seperti paket OpenWrt lainnya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2606
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4058
+msgid "All"
+msgstr "Semua"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:169
 msgid "Amber Sand"
 msgstr "Pasir Ambar"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2592
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:946
+msgid "Anonymous"
+msgstr "Anonim"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4023
+msgid "Anyone who applies this gets all of it. You can update or remove it later."
+msgstr "Siapa pun yang menerapkan ini akan mendapatkan semuanya. Anda bisa memperbarui atau menghapusnya nanti."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:383
+msgid "App Icon"
+msgstr "Ikon aplikasi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3858
 msgid "App Icon 192×192"
 msgstr "Ikon Aplikasi 192×192"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2598
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3864
 msgid "App Icon 512×512"
 msgstr "Ikon Aplikasi 512×512"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2586
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3852
 msgid "Apple Touch Icon"
 msgstr "Ikon Apple Touch"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1665
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1671
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1742
+msgid "Applied."
+msgstr "Diterapkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1195
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1210
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1720
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1855
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1942
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2001
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2216
 msgid "Apply"
 msgstr "Terapkan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1614
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1618
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1788
+msgid "Apply Configuration"
+msgstr "Terapkan konfigurasi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1696
+msgid "Apply My Configuration"
+msgstr "Terapkan konfigurasi saya"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1821
 msgid "Apply Preset"
 msgstr "Terapkan Prasetel"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1655
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1847
 msgid "Apply failed: %s"
 msgstr "Gagal menerapkan: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1623
-msgid ""
-"Apply the '%s' preset now? It is saved immediately and the page reloads. "
-"Presets set the light and dark colors only — layout, typography, branding, "
-"navigation, and toolbar are left unchanged."
-msgstr ""
-"Terapkan prasetel '%s' sekarang? Perubahan akan segera disimpan dan halaman "
-"akan dimuat ulang. Prasetel hanya mengatur warna terang dan gelap — tata "
-"letak, tipografi, branding, navigasi, dan bilah alat tetap tidak berubah."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1208
+msgid "Apply it anyway? Your current settings are backed up first."
+msgstr "Tetap terapkan? Pengaturan Anda saat ini dicadangkan terlebih dahulu."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1635
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1825
+msgid "Apply the '%s' preset now? It is saved immediately and the page reloads. A preset carries a whole look — colors, navigation, spacing, corner radius, content width, fonts and shortcuts. Whatever the theme you are wearing now brought with it is replaced; images you uploaded yourself stay as they are."
+msgstr "Terapkan preset '%s' sekarang? Langsung disimpan dan halaman dimuat ulang. Preset membawa satu tampilan utuh — warna, navigasi, jarak, radius sudut, lebar konten, font, dan pintasan. Semua yang dibawa tema yang sedang Anda pakai akan diganti; gambar yang Anda unggah sendiri tetap apa adanya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1191
+msgid "Apply this configuration now? Your current settings are backed up first."
+msgstr "Terapkan konfigurasi ini sekarang? Pengaturan Anda saat ini dicadangkan terlebih dahulu."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1705
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1766
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1798
+msgid "Applying"
+msgstr "Menerapkan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1831
 msgid "Applying preset..."
 msgstr "Menerapkan prasetel..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1634
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1785
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1933
+msgid "Applying replaces the shortcuts above and removes the logo, icons and backgrounds the current theme brought with it. Images you uploaded yourself stay as they are."
+msgstr "Menerapkan akan mengganti pintasan di atas dan menghapus logo, ikon, serta latar belakang yang dibawa tema saat ini. Gambar yang Anda unggah sendiri tetap apa adanya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1767
+msgid "Applying this configuration…"
+msgstr "Menerapkan konfigurasi ini…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1076
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1732
+msgid "Applying timed out. Please try again."
+msgstr "Waktu penerapan habis. Silakan coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1830
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2493
 msgid "Applying..."
 msgstr "Menerapkan..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:38
-msgid ""
-"Are you sure you want to update <strong>%h</strong> to version <strong>%h</"
-"strong>?"
-msgstr ""
-"Apakah Anda yakin ingin memperbarui <strong>%h</strong> ke versi <strong>%h</"
-"strong>?"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1706
+msgid "Applying…"
+msgstr "Menerapkan…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2527
-msgid "Asset Filename"
-msgstr "Nama File Aset"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2796
+msgid "Assets not approved"
+msgstr "Aset tidak disetujui"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2551
-msgid ""
-"Assign uploaded images to icons, favicons, PWA metadata, and the login "
-"background. Saved on Save or Save & Apply."
-msgstr ""
-"Tetapkan gambar yang diunggah ke ikon, favicon, metadata PWA, dan latar "
-"belakang login. Disimpan saat mengklik Simpan atau Simpan & Terapkan."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2371
+msgid "Assets not approved: %s"
+msgstr "Aset tidak disetujui: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3816
+msgid "Assign uploaded images to icons, favicons, and PWA metadata. Saved on Save or Save & Apply."
+msgstr "Tetapkan gambar yang diunggah untuk ikon, favicon, dan metadata PWA. Disimpan lewat Simpan atau Simpan & Terapkan."
 
 #: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:3
-msgid "Aurora Settings"
-msgstr "Pengaturan Aurora"
+msgid "Aurora Theme Design"
+msgstr "Desain Tema Aurora"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1520
-msgid "Aurora Theme Settings"
-msgstr "Pengaturan Tema Aurora"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:957
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1318
 msgid "Automatic"
 msgstr "Otomatis"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:111
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3205
+msgid "Back up identity"
+msgstr "Cadangkan identitas"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3067
+msgid "Back up your creator identity"
+msgstr "Cadangkan identitas kreatormu"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3788
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3802
+msgid "Backdrop Scrim"
+msgstr "Lapisan Peredup"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Backed up"
+msgstr "Sudah dicadangkan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:175
 msgid "Background"
 msgstr "Latar Belakang"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:309
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:339
 msgid "Background for error alerts and destructive-action messages."
-msgstr ""
-"Latar belakang untuk peringatan kesalahan dan pesan tindakan destruktif."
+msgstr "Latar belakang untuk peringatan kesalahan dan pesan tindakan destruktif."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:286
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:322
 msgid "Background for informational alerts, labels, and tooltips."
 msgstr "Latar belakang untuk peringatan informasi, label, dan tooltip."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:301
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:334
 msgid "Background for success alerts and healthy-state labels."
 msgstr "Latar belakang untuk peringatan sukses dan label kondisi sehat."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:294
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:329
 msgid "Background for warning alerts, notices, and labels."
 msgstr "Latar belakang untuk peringatan, pemberitahuan, dan label."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:121
-msgid "Base surface for panels, cards, forms, tables, and neutral controls."
-msgstr ""
-"Permukaan dasar untuk panel, kartu, formulir, tabel, dan kontrol netral."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2871
+msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
+msgstr "Radius sudut dasar yang diterapkan pada tombol, input, kartu, dan permukaan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:135
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2858
+msgid "Base spacing unit that scales padding and gaps across the interface."
+msgstr "Unit spasi dasar yang menskalakan padding dan celah di seluruh antarmuka."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:183
+msgid "Base surface for panels, cards, forms, tables, and neutral controls."
+msgstr "Permukaan dasar untuk panel, kartu, formulir, tabel, dan kontrol netral."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:196
 msgid "Brand"
 msgstr "Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2238
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3250
 msgid "Brand Asset Library"
 msgstr "Pustaka Aset Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:234
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:283
 msgid "Brand Hover"
 msgstr "Sorotan Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:391
 msgid "Brand Interaction Details"
 msgstr "Detail Interaksi Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:245
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:291
 msgid "Brand-tinted surface for active navigation and selected states."
 msgstr "Permukaan bernuansa merek untuk navigasi aktif dan kondisi terpilih."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1975
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2804
 msgid "Branding & Shortcuts"
-msgstr "Branding & Pintasan"
+msgstr "Merek & Pintasan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1573
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4059
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2371
 msgid "Built-in"
 msgstr "Bawaan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1627
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1776
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1854
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2467
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:48
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:969
+msgid "Bundled content"
+msgstr "Konten yang disertakan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:274
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1166
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2563
 msgid "Cancel"
 msgstr "Batal"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:348
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:370
 msgid "Canvas and panel surfaces that frame the interface."
 msgstr "Permukaan kanvas dan panel yang membingkai antarmuka."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:388
-msgid "Check for Updates"
-msgstr "Periksa Pembaruan"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3814
+msgid "Change your name"
+msgstr "Ubah nama Anda"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:351
-msgid ""
-"Check for and install updates to the Aurora theme and configuration "
-"packages, pulled from their latest GitHub releases."
-msgstr ""
-"Periksa dan instal pembaruan untuk tema dan paket konfigurasi Aurora, yang "
-"diambil dari rilis GitHub terbaru."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:451
+msgid "Changes preview here instantly; Save or Save & Apply persists them."
+msgstr "Perubahan langsung dipratinjau di sini; Simpan atau Simpan & Terapkan menyimpannya."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1750
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2458
 msgid "Checking file…"
 msgstr "Memeriksa file…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:239
-msgid "Checking for updates..."
-msgstr "Memeriksa pembaruan..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:227
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:264
-msgid "Checking..."
-msgstr "Memeriksa..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1326
 msgid "Choose a literal color for this token"
 msgstr "Pilih warna literal untuk token ini"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2740
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3941
 msgid "Choose an uploaded icon for this shortcut"
 msgstr "Pilih ikon yang telah diunggah untuk pintasan ini"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3272
+msgid "Choose backup file…"
+msgstr "Pilih berkas cadangan…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3701
+msgid "Choose the name to publish under."
+msgstr "Pilih nama untuk digunakan saat membagikan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1870
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1979
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3099
 msgid "Close"
 msgstr "Tutup"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1973
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1905
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1963
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2802
 msgid "Colors"
 msgstr "Warna"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:373
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:456
+msgid "Colors only"
+msgstr "Hanya warna"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Community"
+msgstr "Komunitas"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1932
+msgid "Computed from the source colors; leave a field empty to keep its automatic value."
+msgstr "Dihitung dari warna sumber; biarkan kosong untuk mempertahankan nilai otomatisnya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2716
 msgid "Config"
 msgstr "Konfigurasi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1953
-msgid "Config:"
-msgstr "Konfigurasi:"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1718
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2426
 msgid "Configuration exported successfully."
 msgstr "Konfigurasi berhasil diekspor."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1797
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2505
 msgid "Configuration imported successfully."
 msgstr "Konfigurasi berhasil diimpor."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2043
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:308
+msgid "Confirm Upload"
+msgstr "Konfirmasi Unggah"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3569
+msgid "Content"
+msgstr "Konten"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2885
 msgid "Content Max Width"
 msgstr "Lebar Maksimum Konten"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3448
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:913
+msgid "Content Width"
+msgstr "Lebar konten"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:264
 msgid "Control Fill"
 msgstr "Isian kontrol"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2032
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3046
+msgid "Copied"
+msgstr "Tersalin"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3041
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3048
+msgid "Copy"
+msgstr "Salin"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:909
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2869
 msgid "Corner Radius"
 msgstr "Radius Sudut"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:173
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2435
+msgid "Could not add the update source: %s"
+msgstr "Tidak dapat menambahkan sumber pembaruan: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3059
+msgid "Couldn't copy. The identity is shown above — select it and copy it manually."
+msgstr "Tidak bisa menyalin. Identitas ditampilkan di atas — pilih dan salin secara manual."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1074
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1097
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1123
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1131
+msgid "Couldn't reach the theme store. Please try again."
+msgstr "Tidak dapat menghubungi toko tema. Silakan coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1108
+msgid "Couldn't read one of the assets from this router. Try reloading the page."
+msgstr "Salah satu aset tidak terbaca dari router. Muat ulang halaman lalu coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2996
+msgid "Couldn't read your identity. Please try again."
+msgstr "Identitasmu tidak bisa dibaca. Coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3286
+msgid "Couldn't restore that identity. Check it and try again."
+msgstr "Identitas itu tidak bisa dipulihkan. Periksa lalu coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1117
+msgid "Couldn't save that name. Try again."
+msgstr "Nama itu tidak dapat disimpan. Coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3235
+msgid "Created automatically the first time you publish — no sign-up, no password. It decides which configurations in the store are yours, and who can change or remove them. Backing it up saves an identity backup file; import that file after a reflash, or on a new router, and your work comes back to you."
+msgstr "Dibuat otomatis saat kamu pertama kali menerbitkan — tanpa pendaftaran, tanpa kata sandi. Identitas ini menentukan konfigurasi mana di toko yang milikmu, dan siapa yang boleh mengubah atau menghapusnya. Mencadangkannya menyimpan berkas cadangan identitas; impor berkas itu setelah flash ulang, atau di router baru, dan karyamu kembali menjadi milikmu."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3137
+msgid "Created the first time you publish — or restore one you backed up."
+msgstr "Dibuat saat pertama kali kamu memublikasikan — atau pulihkan dari cadangan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2344
+msgid "Custom"
+msgstr "Kustom"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2917
+msgid "Custom Fonts"
+msgstr "Fon Kustom"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:560
+msgid "Custom admin interface background"
+msgstr "Latar belakang antarmuka admin kustom"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:578
+msgid "Custom app icons"
+msgstr "Ikon aplikasi khusus"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:551
+msgid "Custom login page background"
+msgstr "Latar belakang khusus untuk halaman login"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:542
+msgid "Custom logo"
+msgstr "Logo khusus"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:569
+msgid "Custom site icons"
+msgstr "Ikon situs khusus"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:635
+msgid "Custom toolbar icons"
+msgstr "Ikon bilah alat khusus"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:228
 msgid "Danger"
 msgstr "Bahaya"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:307
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:338
 msgid "Danger Surface"
 msgstr "Permukaan Bahaya"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:316
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:345
 msgid "Danger Surface Hover"
 msgstr "Permukaan Bahaya"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1987
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:357
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:890
+msgid "Dark"
+msgstr "Gelap"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2816
 msgid "Dark Mode"
 msgstr "Mode Gelap"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1534
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:166
 msgid "Default"
 msgstr "Bawaan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:129
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:190
 msgid "Default foreground for headings, body text, icons, and form values."
 msgstr "Latar depan bawaan untuk tajuk, teks isi, ikon, dan nilai formulir."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2503
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2509
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:395
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2833
 msgid "Delete"
 msgstr "Hapus"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2460
-msgid ""
-"Delete '%s' from /www/luci-static/aurora/images/? Theme settings that "
-"reference it may need updating."
-msgstr ""
-"Hapus '%s' dari /www/luci-static/aurora/images/? Pengaturan tema yang "
-"merujuk padanya mungkin perlu diperbarui."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3309
+msgid "Delete '%s' from /www/luci-static/aurora/images/? Theme settings that reference it may need updating."
+msgstr "Hapus '%s' dari /www/luci-static/aurora/images/? Pengaturan tema yang merujuk padanya mungkin perlu diperbarui."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2455
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2953
+msgid "Delete '%s'? The interface will fall back to the default typeface."
+msgstr "Hapus '%s'? Antarmuka akan kembali ke fon bawaan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3308
 msgid "Delete Brand Asset"
 msgstr "Hapus Aset Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2952
+msgid "Delete Custom Font"
+msgstr "Hapus Fon Kustom"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2756
+msgid "Delete Share"
+msgstr "Hapus bagikan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+msgid "Delete failed: %s"
+msgstr "Gagal menghapus: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2757
+msgid "Delete this shared configuration from the theme store?"
+msgstr "Hapus konfigurasi yang dibagikan ini dari toko tema?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2765
+msgid "Deleted."
+msgstr "Dihapus."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3322
 msgid "Deleted: %s"
 msgstr "Dihapus: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2475
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3314
 msgid "Deleting…"
 msgstr "Menghapus…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1050
-msgid "Derived Color Tokens"
-msgstr "Token Warna Turunan"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1928
+msgid "Derived Colors"
+msgstr "Warna Turunan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:371
-msgid ""
-"Derived from the brand color: hover states, subtle fills, focus rings, and "
-"progress meters."
-msgstr ""
-"Turunan dari warna merek: kondisi sorotan, isian halus, cincin fokus, dan "
-"indikator kemajuan."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:392
+msgid "Derived from the brand color: hover states, subtle fills, focus rings, and progress meters."
+msgstr "Turunan dari warna merek: kondisi sorotan, isian halus, cincin fokus, dan indikator kemajuan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:378
-msgid ""
-"Derived from the canvas, surface, and text colors: muted and subtle text, "
-"borders, overlays, and menu layers."
-msgstr ""
-"Turunan dari warna kanvas, permukaan, dan teks: teks tersamar dan halus, "
-"batas, hamparan, dan lapisan menu."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:399
+msgid "Derived from the canvas, surface, and text colors: muted and subtle text, borders, overlays, and menu layers."
+msgstr "Turunan dari warna kanvas, permukaan, dan teks: teks tersamar dan halus, batas, hamparan, dan lapisan menu."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:406
 msgid "Derived from the status accents: alert, label, and badge backgrounds."
-msgstr ""
-"Turunan dari aksen status: latar belakang peringatan, label, dan lencana."
+msgstr "Turunan dari aksen status: latar belakang peringatan, label, dan lencana."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:324
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4009
+msgid "Description"
+msgstr "Deskripsi"
+
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
+msgid "Design Studio"
+msgstr "Studio Desain"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2205
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2221
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3570
+msgid "Details"
+msgstr "Detail"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:351
 msgid "Dimming backdrop behind modal dialogs."
 msgstr "Latar belakang redup di belakang dialog modal."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:67
-msgid "Downloading update files..."
-msgstr "Mengunduh file pembaruan..."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2574
+msgid "Done"
+msgstr "Selesai"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2336
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3093
+msgid "Download backup file"
+msgstr "Unduh berkas cadangan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3408
+msgid "Downloads"
+msgstr "Unduhan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2999
+msgid "Drop a .woff2 font here, or click to browse"
+msgstr "Seret fon .woff2 ke sini, atau klik untuk memilih"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3351
 msgid "Drop image asset here, or click to browse"
 msgstr "Letakkan aset gambar di sini, atau klik untuk mencari"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2013
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:158
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2843
 msgid "Dropdown"
 msgstr "Dropdown"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2717
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3918
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3957
 msgid "Enabled"
 msgstr "Diaktifkan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2732
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3933
 msgid "Enter a LuCI shortcut URL"
 msgstr "Masukkan URL pintasan LuCI"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2726
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3556
+msgid "Enter a number between %d and %d"
+msgstr "Masukkan angka antara %d dan %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3927
 msgid "Enter a shortcut label"
 msgstr "Masukkan label pintasan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1879
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2588
 msgid "Error: %s"
 msgstr "Kesalahan: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1188
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1858
 msgid "Expand or collapse this group"
 msgstr "Luaskan atau ciutkan grup ini"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1731
-msgid "Export"
-msgstr "Ekspor"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2439
+msgid "Export configuration"
+msgstr "Ekspor konfigurasi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1678
-msgid "Export Aurora Settings"
-msgstr "Ekspor Pengaturan Aurora"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1683
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2391
 msgid "Export failed"
 msgstr "Ekspor gagal"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1725
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2433
 msgid "Export failed: %s"
 msgstr "Ekspor gagal: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:320
-msgid "Failed to check for updates: %s. Check your internet connection."
-msgstr "Gagal memeriksa pembaruan: %s. Periksa koneksi internet Anda."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2492
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3330
 msgid "Failed to delete: %s"
 msgstr "Gagal menghapus: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:225
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:276
 msgid "Faint Hover"
 msgstr "Sorotan Tipis"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2576
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3842
 msgid "Favicon (ICO / Legacy)"
 msgstr "Favicon (ICO / Warisan)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2565
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3831
 msgid "Favicon (PNG)"
 msgstr "Favicon (PNG)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:392
-msgid ""
-"Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; "
-"other formats can be typed."
-msgstr ""
-"Kolom menerima format #hex, rgb(), hsl(), lab(), dan oklch(). Alat pemilih "
-"akan mengisi format hex; format lain dapat diketik secara manual."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:441
+msgid "Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; other formats can be typed."
+msgstr "Kolom menerima format #hex, rgb(), hsl(), lab(), dan oklch(). Alat pemilih akan mengisi format hex; format lain dapat diketik secara manual."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:206
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:42
+msgid "File is %s, exceeding the 8MB limit."
+msgstr "Berkas berukuran %s, melebihi batas 8 MB."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3402
+msgid "Filename (with extension)"
+msgstr "Nama berkas (dengan ekstensi)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:265
 msgid "Fill for form controls: inputs, selects, textareas, and checkboxes."
 msgstr "Warna isian untuk kontrol formulir: input, select, textarea, dan kotak centang."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2688
-msgid "Floating shortcut launcher shown along the right edge of the interface."
-msgstr ""
-"Peluncur pintasan mengambang yang ditampilkan di sepanjang tepi kanan "
-"antarmuka."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3674
+msgid "Finishing…"
+msgstr "Menyelesaikan…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:261
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3888
+msgid "Floating shortcut launcher shown along the right edge of the interface."
+msgstr "Peluncur pintasan mengambang yang ditampilkan di sepanjang tepi kanan antarmuka."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:587
+msgid "Floating toolbar shortcuts"
+msgstr "Pintasan bilah alat mengambang"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:304
 msgid "Focus Ring"
 msgstr "Cincin Fokus"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:263
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:305
 msgid "Focus outline for inputs, selects, and keyboard-operated controls."
-msgstr ""
-"Garis luar fokus untuk input, seleksi, dan kontrol yang dioperasikan dengan "
-"keyboard."
+msgstr "Garis luar fokus untuk input, seleksi, dan kontrol yang dioperasikan dengan keyboard."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2146
-msgid "Font CSS file is empty"
-msgstr "File CSS font kosong"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3009
+msgid "Font family name, e.g. MiSans"
+msgstr "Nama fon, mis. MiSans"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2142
-msgid "Font CSS file is not available"
-msgstr "File CSS font tidak tersedia"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3087
 msgid "Font for code, command output, and the system log viewer."
 msgstr "Font untuk kode, output perintah, dan penampil log sistem."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:354
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3454
+msgid "Fonts"
+msgstr "Font"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:375
 msgid "Foregrounds, hyperlinks, the brand color, and its contrast text."
 msgstr "Latar depan, hipertautan, warna merek, dan teks kontrasnya."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2619
-msgid "Full-screen login page background; use a wide image."
-msgstr "Latar belakang halaman login layar penuh; gunakan gambar yang lebar."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2325
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2479
+msgid "From openwrt.eamonxg.fun; the signing key ships with this package."
+msgstr "Dari openwrt.eamonxg.fun; kunci penandatanganan disertakan dalam paket ini."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2034
-msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
-msgstr ""
-"Radius sudut dasar yang diterapkan pada tombol, input, kartu, dan permukaan."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3787
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3801
+msgid "Frosted Blur"
+msgstr "Buram Kaca"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2023
-msgid "Base spacing unit that scales padding and gaps across the interface."
-msgstr ""
-"Unit spasi dasar yang menskalakan padding dan celah di seluruh antarmuka."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3614
+msgid "Give it a name"
+msgstr "Beri nama"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2456
+msgid "Go to Software"
+msgstr "Buka Perangkat Lunak"
 
 #: applications/luci-app-aurora-config/root/usr/share/rpcd/acl.d/luci-app-aurora.json:3
 msgid "Grant access to Aurora theme configuration"
 msgstr "Berikan akses ke konfigurasi tema Aurora"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:218
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:271
 msgid "Hairline"
 msgstr "Garis Sangat Tipis"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2588
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Hidden"
+msgstr "Disembunyikan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3026
+msgid "Hide"
+msgstr "Sembunyikan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3854
 msgid "Home Screen icon for iOS and iPadOS."
 msgstr "Ikon Layar Utama untuk iOS dan iPadOS."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:227
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4060
+msgid "Hot"
+msgstr "Populer"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:277
 msgid "Hover fill for menu items, table rows, and neutral controls."
 msgstr "Isian sorotan untuk item menu, baris tabel, dan kontrol netral."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:317
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:346
 msgid "Hover fill for quiet destructive and delete controls."
 msgstr "Isian sorotan untuk kontrol destruktif dan hapus yang senyap."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:254
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:298
 msgid "Hover fill for subtle primary buttons and selected surfaces."
 msgstr "Isian sorotan untuk tombol utama yang halus dan permukaan terpilih."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:236
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:284
 msgid "Hover state for filled primary buttons and high-emphasis controls."
-msgstr ""
-"Kondisi sorotan untuk tombol utama yang terisi dan kontrol berpenekanan "
-"tinggi."
+msgstr "Kondisi sorotan untuk tombol utama yang terisi dan kontrol berpenekanan tinggi."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:150
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4004
+msgid "How it looks in the store"
+msgstr "Tampilannya di etalase"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2234
+msgid "How this router looked before you applied a theme from the store."
+msgstr "Tampilan router ini sebelum kamu menerapkan tema dari toko."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:209
 msgid "Hyperlinks in page content, help text, and status output."
 msgstr "Hipertautan dalam konten halaman, teks bantuan, dan output status."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2734
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3935
 msgid "Icon"
 msgstr "Ikon"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1816
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1836
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:983
+msgid "Images: %s in total."
+msgstr "Gambar: %s seluruhnya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2524
 msgid "Import"
 msgstr "Impor"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1758
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2466
 msgid "Import Aurora Configuration?"
 msgstr "Impor Konfigurasi Aurora?"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1738
-msgid "Import Aurora Settings"
-msgstr "Impor Pengaturan Aurora"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2544
+msgid "Import configuration"
+msgstr "Impor konfigurasi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1808
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1825
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2516
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2533
 msgid "Import failed: %s"
 msgstr "Impor gagal: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1763
-msgid ""
-"Importing replaces /etc/config/aurora, applies all settings, and reloads the "
-"page. Uploaded images stay on disk."
-msgstr ""
-"Mengimpor akan menggantikan /etc/config/aurora, menerapkan semua pengaturan, "
-"dan memuat ulang halaman. Gambar yang diunggah tetap berada di penyimpanan."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2470
+msgid "Importing replaces /etc/config/aurora, applies all settings, and reloads the page. Uploaded images stay on disk."
+msgstr "Mengimpor akan menggantikan /etc/config/aurora, menerapkan semua pengaturan, dan memuat ulang halaman. Gambar yang diunggah tetap berada di penyimpanan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1784
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2492
 msgid "Importing..."
 msgstr "Mengimpor..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:155
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2788
+msgid "In review — appears in the store once its assets are approved."
+msgstr "Sedang ditinjau — muncul di toko setelah asetnya disetujui."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1875
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:829
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:832
+msgid "In use"
+msgstr "Sedang dipakai"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/preload/aurora-notices.js:91
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4053
+msgid "Inbox"
+msgstr "Kotak masuk"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3511
+msgid "Included, %s"
+msgstr "Disertakan, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1001
+msgid "Includes %s of font files. They are stored in the router's writable partition, which is shared with installed packages — on devices with little flash, check the free space first. Fonts are not kept across a firmware upgrade and have to be applied again."
+msgstr "Menyertakan %s berkas font. Berkas disimpan di partisi yang dapat ditulis pada router, yang dipakai bersama paket terpasang — pada perangkat dengan flash kecil, periksa dulu sisa ruangnya. Font tidak bertahan setelah pembaruan firmware dan harus diterapkan ulang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2091
+msgid "Includes assets"
+msgstr "Berisi aset"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:471
+msgid "Includes custom content"
+msgstr "Berisi konten khusus"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:213
 msgid "Info"
 msgstr "Info"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:284
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:321
 msgid "Info Surface"
 msgstr "Permukaan Informasi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:253
 msgid "Inset layer for inputs, code blocks, table headers, and badges."
 msgstr "Lapisan dalam untuk input, blok kode, tajuk tabel, dan lencana."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:111
-msgid "Installation Details"
-msgstr "Detail Instalasi"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2328
+msgid "Installed now: theme %s, configuration app %s."
+msgstr "Terpasang saat ini: tema %s, aplikasi konfigurasi %s."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:395
-msgid "Installed Version"
-msgstr "Versi Terinstal"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:78
-msgid "Installing update packages..."
-msgstr "Menginstal paket pembaruan..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:376
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:398
 msgid "Interface Hierarchy"
 msgstr "Hierarki Antarmuka"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2060
-msgid ""
-"Sans-serif and monospace typefaces used across the theme. Save or Save & "
-"Apply downloads and caches the selected fonts."
-msgstr ""
-"Rupa huruf sans-serif dan monospace yang digunakan di seluruh tema. Menekan "
-"Simpan atau Simpan & Terapkan akan mengunduh dan menyimpan font yang dipilih "
-"ke dalam cache."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:888
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:977
 msgid "Invalid color expression."
 msgstr "Ekspresi warna tidak valid."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:531
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:598
 msgid "Invalid, missing, or cyclic color expression."
 msgstr "Ekspresi warna tidak valid, hilang, atau melingkar."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2344
-msgid "JPG · PNG · WebP · AVIF · SVG · GIF"
-msgstr "JPG · PNG · WebP · AVIF · SVG · GIF"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3077
+msgid "It exists only on this router. Reflashing without keeping settings erases it."
+msgstr "Kunci ini hanya ada di router ini. Flash ulang tanpa menyimpan pengaturan akan menghapusnya."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:396
-msgid "Latest Version"
-msgstr "Versi Terbaru"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3352
+msgid "JPG · PNG · WebP · SVG · ICO · up to 8 MB each"
+msgstr "JPG · PNG · WebP · SVG · ICO · maksimal 8 MB per berkas"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1999
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3054
+msgid "Keep custom font files as small as possible, as they are stored in the router's limited flash storage."
+msgstr "Usahakan berkas fon kustom sekecil mungkin karena disimpan di penyimpanan flash router yang terbatas."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:403
+msgid "Large corners"
+msgstr "Sudut sangat membulat"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2828
 msgid "Layout"
 msgstr "Tata Letak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1974
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1907
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:961
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2803
 msgid "Layout & Typography"
 msgstr "Tata Letak & Tipografi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:271
-msgid "Leading color for progress meters."
-msgstr "Warna utama untuk indikator kemajuan."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2578
-msgid "Legacy ICO favicon fallback."
-msgstr "Cadangan favicon ICO lawas."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1986
-msgid "Light Mode"
-msgstr "Mode Terang"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:338
-msgid "Light backdrop behind the expanded mega menu."
-msgstr "Latar belakang redup terang di belakang mega menu yang diperluas."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:149
-msgid "Link"
-msgstr "Tautan"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2617
-msgid "Login Background"
-msgstr "Latar Belakang Login"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2556
-msgid "Logo (SVG)"
-msgstr "Logo (SVG)"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:195
-msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
-msgstr ""
-"Teks berpenekanan rendah untuk label kecil, teks tempat penampung, dan "
-"petunjuk yang dinonaktifkan."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2045
-msgid "Maximum width of the centered content area."
-msgstr "Lebar maksimum dari area konten yang ditengah."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:186
-msgid "Medium-emphasis text for helper copy, metadata, and summaries."
-msgstr "Teks berpenekanan sedang untuk teks bantuan, metadata, dan ringkasan."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2012
-msgid "Mega Menu"
-msgstr "Mega Menu"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:330
-msgid "Mega Menu Background"
-msgstr "Latar Belakang Mega Menu"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:337
-msgid "Mega Menu Scrim"
-msgstr "Lapisan Redup Mega Menu"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1535
-msgid "Monochrome"
-msgstr "Monokrom"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
-msgid "Monospace Typeface"
-msgstr "Rupa Huruf Monospace"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:184
-msgid "Muted Text"
-msgstr "Teks Tersamar"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2009
-msgid "Navigation Style"
-msgstr "Gaya Navigasi"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2011
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2840
 msgid "Layout pattern for the primary navigation menu."
 msgstr "Pola tata letak untuk menu navigasi utama."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2001
-msgid ""
-"Navigation, spacing, corner radius, and content width. Takes effect after "
-"Save & Apply."
-msgstr ""
-"Navigasi, spasi, radius sudut, dan lebar konten. Berlaku setelah Simpan & "
-"Terapkan."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:312
+msgid "Leading color for progress meters."
+msgstr "Warna utama untuk indikator kemajuan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2522
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2540
+msgid "Learn more"
+msgstr "Pelajari lebih lanjut"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3844
+msgid "Legacy ICO favicon fallback."
+msgstr "Cadangan favicon ICO lawas."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:356
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:889
+msgid "Light"
+msgstr "Terang"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2815
+msgid "Light Mode"
+msgstr "Mode Terang"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+msgid "Light and dark, 62 values"
+msgstr "Terang dan gelap, 62 nilai"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:361
+msgid "Light backdrop behind the expanded mega menu."
+msgstr "Latar belakang redup terang di belakang mega menu yang diperluas."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:208
+msgid "Link"
+msgstr "Tautan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:799
+msgid "Links marked ↗ open sites outside your router. You'll be asked to confirm before applying."
+msgstr "Tautan bertanda ↗ membuka situs di luar router Anda. Anda akan diminta konfirmasi sebelum menerapkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2811
+msgid "Listed until %s. Publish it again from this router to keep it listed."
+msgstr "Ditampilkan hingga %s. Terbitkan lagi dari router ini agar tetap ditampilkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1799
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1987
+msgid "Loading theme details…"
+msgstr "Memuat detail tema…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4184
+msgid "Loading…"
+msgstr "Memuat…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:384
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3783
+msgid "Login Background"
+msgstr "Latar Belakang Login"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:381
+msgid "Logo"
+msgstr "Logo"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3822
+msgid "Logo (SVG)"
+msgstr "Logo (SVG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:246
+msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
+msgstr "Teks berpenekanan rendah untuk label kecil, teks tempat penampung, dan petunjuk yang dinonaktifkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3796
+msgid "Main Background"
+msgstr "Latar Belakang Utama"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2623
+msgid "Mark all read"
+msgstr "Tandai semua sudah dibaca"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2573
+msgid "Mark unread"
+msgstr "Tandai belum dibaca"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2291
+msgid "Marketplace"
+msgstr "Marketplace"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2887
+msgid "Maximum width of the centered content area."
+msgstr "Lebar maksimum dari area konten yang ditengah."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:239
+msgid "Medium-emphasis text for helper copy, metadata, and summaries."
+msgstr "Teks berpenekanan sedang untuk teks bantuan, metadata, dan ringkasan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:157
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2842
+msgid "Mega Menu"
+msgstr "Mega Menu"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:355
+msgid "Mega Menu Background"
+msgstr "Latar Belakang Mega Menu"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:360
+msgid "Mega Menu Scrim"
+msgstr "Lapisan Redup Mega Menu"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4066
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "Mine"
+msgstr "Milik saya"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:917
+msgid "Mono Font"
+msgstr "Font mono"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Mono Font File"
+msgstr "Berkas font monospace"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:167
+msgid "Monochrome"
+msgstr "Monokrom"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3017
+msgid "Monospace"
+msgstr "Monospace"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
+msgid "Monospace Typeface"
+msgstr "Rupa Huruf Monospace"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2644
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2645
+msgid "More"
+msgstr "Lainnya"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:238
+msgid "Muted Text"
+msgstr "Teks Tersamar"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4276
+msgid "My Shares"
+msgstr "Bagian saya"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1952
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2177
+msgid "My configuration"
+msgstr "Konfigurasi saya"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3407
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4008
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3022
+msgid "Name"
+msgstr "Nama"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3395
+msgid "Name it login-bg.* to use it as the login page background."
+msgstr "Beri nama login-bg.* untuk menjadikannya latar belakang halaman masuk."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3427
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:907
+msgid "Navigation"
+msgstr "Navigasi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2838
+msgid "Navigation Style"
+msgstr "Gaya Navigasi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2829
+msgid "Navigation, spacing, corner radius, and content width. Takes effect after Save & Apply."
+msgstr "Navigasi, spasi, radius sudut, dan lebar konten. Berlaku setelah Simpan & Terapkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2591
+msgid "Needs action"
+msgstr "Perlu tindakan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2872
+msgid "Needs update"
+msgstr "Perlu diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4061
+msgid "New"
+msgstr "Terbaru"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3461
+msgid "No background selected"
+msgstr "Belum ada latar belakang dipilih"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3342
 msgid "No brand assets uploaded yet."
 msgstr "Belum ada aset merek yang diunggah."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1748
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4205
+msgid "No configs here yet — go share the first one."
+msgstr "Belum ada konfigurasi — bagikan yang pertama."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3134
+msgid "No creator identity yet"
+msgstr "Belum ada identitas kreator"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2977
+msgid "No custom fonts uploaded."
+msgstr "Belum ada fon kustom yang diunggah."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2456
 msgid "No file selected or upload failed"
 msgstr "Tidak ada file yang dipilih atau unggahan gagal"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:273
-msgid "No packages found. Please check your installation."
-msgstr "Tidak ada paket yang ditemukan. Silakan periksa instalasi Anda."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4204
+msgid "No themes match your search."
+msgstr "Tidak ada tema yang cocok dengan pencarian Anda."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2624
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3579
 msgid "None"
 msgstr "Tidak ada"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:212
-msgid "Not installed"
-msgstr "Belum terinstal"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Not backed up"
+msgstr "Belum dicadangkan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:143
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+msgid "Not in use"
+msgstr "Tidak dipakai"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2871
+msgid "Not listed for updated routers"
+msgstr "Tidak ditampilkan untuk router yang diperbarui"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3159
+msgid "Not named yet"
+msgstr "Belum diberi nama"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3399
+msgid "Nothing shared yet. Publish the configuration above and it shows up here."
+msgstr "Belum ada yang dibagikan. Publikasikan konfigurasi di atas dan akan muncul di sini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2138
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "On this router only"
+msgstr "Hanya di router ini"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:203
 msgid "On-Brand Text"
 msgstr "Teks Atas Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3959
+msgid "Once published, anyone can find it and apply it in one click. You can update or remove it later."
+msgstr "Setelah diterbitkan, siapa pun bisa menemukannya dan menerapkannya sekali klik. Kamu bisa memperbaruinya atau menghapusnya nanti."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3620
+msgid "One line about where this configuration fits."
+msgstr "Satu kalimat tentang kegunaan konfigurasi ini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "One more piece in the store"
+msgstr "Satu karya lagi di toko"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1105
+msgid "One of your assets is too large to share. Replace it, then share again."
+msgstr "Salah satu aset Anda terlalu besar untuk dibagikan. Ganti, lalu bagikan lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3000
+msgid "Only .woff2 files up to 8MB are accepted."
+msgstr "Hanya berkas .woff2 hingga 8 MB yang diterima."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:356
 msgid "Opaque surface for the expanded mega menu and its header."
 msgstr "Permukaan buram untuk mega menu yang diperluas dan tajuknya."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:359
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2376
+msgid "Open %s"
+msgstr "Buka %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:472
+msgid "Open this configuration to see everything it carries."
+msgstr "Buka konfigurasi ini untuk melihat semua yang dibawanya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:764
+msgid "Opens an external site"
+msgstr "Membuka situs eksternal"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:381
 msgid "Operational Status Accents"
 msgstr "Aksen Status Operasional"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:211
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:259
 msgid "Overlay Surface"
 msgstr "Permukaan Hamparan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3833
 msgid "PNG fallback when SVG favicons are unsupported."
 msgstr "Cadangan PNG ketika favicon SVG tidak didukung."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:394
-msgid "Package Name"
-msgstr "Nama Paket"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3619
+msgid "PNG · JPG · WebP · up to 8 MB"
+msgstr "PNG · JPG · WebP · maksimal 8 MB"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:113
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3772
+msgid "Page Backgrounds"
+msgstr "Latar Belakang Halaman"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:176
 msgid "Page canvas behind the header, navigation, content, and login screen."
 msgstr "Kanvas halaman di belakang tajuk, navigasi, konten, dan layar login."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2476
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3319
+msgid "Paste the identity you backed up, or pick the backup file you downloaded. What you shared before comes back under this router."
+msgstr "Tempel identitas yang kamu cadangkan, atau pilih berkas cadangan yang kamu unduh. Apa yang dulu kamu bagikan akan kembali ke router ini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3951
+msgid "Periodically check Aurora Hub for announcements and share review status updates."
+msgstr "Periksa Aurora Hub secara berkala untuk pengumuman dan pembaruan status tinjauan tema."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1094
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3825
+msgid "Pick a name between 1 and 40 characters."
+msgstr "Pilih nama sepanjang 1 sampai 40 karakter."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3773
+msgid "Pick wallpapers for the login page and the admin interface. Drag the sliders and watch the live preview; Save & Apply makes it real."
+msgstr "Pilih wallpaper untuk halaman login dan antarmuka admin. Geser penggeser dan lihat pratinjau langsung; Simpan & Terapkan untuk mengaktifkannya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3694
+msgid "Please enter a name."
+msgstr "Masukkan nama."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3315
 msgid "Please wait…"
 msgstr "Silakan tunggu…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2199
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3207
 msgid "Preparing Typography"
 msgstr "Menyiapkan Tipografi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2196
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3204
 msgid "Preparing selected typefaces..."
 msgstr "Menyiapkan rupa huruf yang dipilih..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1906
-msgid "Preset"
-msgstr "Prasetel"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3670
+msgid "Preparing…"
+msgstr "Menyiapkan…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1645
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1838
 msgid "Preset applied successfully."
 msgstr "Prasetel berhasil diterapkan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2526
-msgid "Preview"
-msgstr "Pratinjau"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3084
+msgid "Primary font for all interface text — headings, body, menus, forms, and tables."
+msgstr "Font utama untuk semua teks antarmuka — tajuk, isi teks, menu, formulir, dan tabel."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2089
-msgid ""
-"Primary font for all interface text — headings, body, menus, forms, and "
-"tables."
-msgstr ""
-"Font utama untuk semua teks antarmuka — tajuk, isi teks, menu, formulir, dan "
-"tabel."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:277
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:316
 msgid "Progress End"
 msgstr "Ujung Indikator Kemajuan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:270
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:311
 msgid "Progress Start"
 msgstr "Awal Indikator Kemajuan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:212
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3688
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Publish"
+msgstr "Terbitkan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3857
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3860
+msgid "Publish as"
+msgstr "Bagikan sebagai"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "Publish as a new one"
+msgstr "Terbitkan sebagai yang baru"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2812
+msgid "Publish it again from this router to keep it listed."
+msgstr "Terbitkan lagi dari router ini agar tetap ditampilkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2337
+msgid "Published with an older configuration format: %s."
+msgstr "Diterbitkan dengan format konfigurasi lama: %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3759
+msgid "Published."
+msgstr "Diterbitkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3758
+msgid "Published. Its assets are queued for review — it appears in the store once they are approved."
+msgstr "Diterbitkan. Asetnya sedang antre ditinjau — akan muncul di toko setelah disetujui."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:260
 msgid "Raised layer for dropdowns, modals, and tooltips."
 msgstr "Lapisan yang ditinggikan untuk dropdown, modal, dan tooltip."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:355
-msgid "Releases:"
-msgstr "Rilis:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+msgid "Re-apply"
+msgstr "Terapkan ulang"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:140
-msgid "Reload"
-msgstr "Muat Ulang"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3950
+msgid "Remote Announcements"
+msgstr "Pengumuman jarak jauh"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1888
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3211
+msgid "Rename"
+msgstr "Ganti nama"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3911
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Replace “%s”"
+msgstr "Ganti “%s”"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:457
+msgid "Replaces the light and dark colors; everything else stays as it is."
+msgstr "Hanya mengganti warna terang dan gelap; sisanya tetap sama."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2599
 msgid "Reset"
 msgstr "Atur Ulang"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1850
-msgid ""
-"Reset /etc/config/aurora to the packaged Default preset — colors, layout, "
-"typography, branding, navigation, and toolbar. Uploaded images stay on disk; "
-"custom selections not in the Default preset are cleared."
-msgstr ""
-"Atur ulang /etc/config/aurora ke prasetel Bawaan paket — warna, tata letak, "
-"tipografi, branding, navigasi, dan bilah alat. Gambar yang diunggah tetap "
-"berada di penyimpanan; pilihan khusus yang tidak ada dalam prasetel Bawaan "
-"akan dihapus."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2558
+msgid "Reset /etc/config/aurora to the packaged Default preset — colors, layout, typography, branding, navigation, and toolbar. Uploaded images stay on disk; custom selections not in the Default preset are cleared."
+msgstr "Atur ulang /etc/config/aurora ke prasetel Bawaan paket — warna, tata letak, tipografi, branding, navigasi, dan bilah alat. Gambar yang diunggah tetap berada di penyimpanan; pilihan khusus yang tidak ada dalam prasetel Bawaan akan dihapus."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1843
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1845
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2554
 msgid "Reset All Aurora Settings"
 msgstr "Atur Ulang Semua Pengaturan Aurora"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1861
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2605
+msgid "Reset everything to defaults"
+msgstr "Setel ulang semua ke bawaan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2570
 msgid "Resetting..."
 msgstr "Mengatur ulang..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:744
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:829
 msgid "Resolved color"
 msgstr "Warna yang dihasilkan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:754
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:839
 msgid "Resolved color cannot be shown by the picker."
 msgstr "Warna yang dihasilkan tidak dapat ditampilkan oleh alat pemilih."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1333
 msgid "Resolved preview color - click to pick"
 msgstr "Warna pratinjau yang dihasilkan - klik untuk memilih"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1862
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3344
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3345
+msgid "Restore your creator identity"
+msgstr "Pulihkan identitas kreatormu"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3306
+msgid "Restored."
+msgstr "Dipulihkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3305
+msgid "Restored. What you shared before is back under this identity."
+msgstr "Dipulihkan. Apa yang dulu kamu bagikan kembali di bawah identitas ini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3147
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3217
+msgid "Restore…"
+msgstr "Pulihkan…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2571
 msgid "Restoring..."
 msgstr "Memulihkan..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2557
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3377
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4168
+msgid "Retry"
+msgstr "Coba lagi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2334
+msgid "Review my shares"
+msgstr "Tinjau yang saya bagikan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2373
+msgid "Reviewer’s note: %s"
+msgstr "Catatan peninjau: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:402
+msgid "Rounded corners"
+msgstr "Sudut membulat"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3823
 msgid "SVG mark for the browser tab and login page."
 msgstr "Tanda SVG untuk tab browser dan halaman login."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1536
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:168
 msgid "Sage Green"
 msgstr "Hijau Sage"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:916
+msgid "Sans Font"
+msgstr "Font sans"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Sans Font File"
+msgstr "Berkas font sans"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3016
+msgid "Sans-Serif"
+msgstr "Sans-serif"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
 msgid "Sans-Serif Typeface"
 msgstr "Rupa Huruf Sans-Serif"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2908
+msgid "Sans-serif and monospace typefaces used across the theme. Pick a curated webfont — downloaded once after saving, from pinned, checksum-verified sources, then served locally — or upload your own .woff2 files."
+msgstr "Fon sans-serif dan monospace yang digunakan di seluruh tema. Pilih webfont pilihan — diunduh sekali setelah disimpan, dari sumber terkunci versi dan terverifikasi checksum, lalu disajikan secara lokal — atau unggah berkas .woff2 Anda sendiri."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3841
+msgid "Save"
+msgstr "Simpan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1319
 msgid "Saved or preset value"
 msgstr "Nilai yang disimpan atau prasetel"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:323
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:350
 msgid "Scrim"
 msgstr "Lapisan Redup"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:219
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4101
+msgid "Search themes or authors…"
+msgstr "Cari tema atau pembuat…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2636
+msgid "Select a notification"
+msgstr "Pilih notifikasi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:272
 msgid "Separators, dividers, and input or card borders."
 msgstr "Pemisah, pembagi, dan batas input atau kartu."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1871
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2580
 msgid "Settings reset successfully."
 msgstr "Pengaturan berhasil diatur ulang."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2722
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3440
+msgid "Shape"
+msgstr "Bentuk"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2200
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3955
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2621
+msgid "Share to the store"
+msgstr "Bagikan ke toko"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Shared by other people"
+msgstr "Dibagikan oleh orang lain"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1903
+msgid "Ships with the theme and works offline."
+msgstr "Disertakan dengan tema dan berfungsi offline."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+msgid "Ships with the theme, works offline"
+msgstr "Disertakan dengan tema, berfungsi offline"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3543
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3553
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3662
+msgid "Shortcut Icons"
+msgstr "Ikon pintasan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3923
 msgid "Shortcut Label"
 msgstr "Label Pintasan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2686
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3887
 msgid "Shortcut Toolbar"
 msgstr "Bilah Alat Pintasan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2728
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3929
 msgid "Shortcut URL"
 msgstr "URL Pintasan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2696
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:775
+msgid "Shortcuts %d"
+msgstr "Pintasan %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3032
+msgid "Show"
+msgstr "Tampilkan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3897
 msgid "Show Shortcut Toolbar"
 msgstr "Tampilkan Bilah Alat Pintasan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2698
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3899
 msgid "Show the floating launcher on all pages."
 msgstr "Tampilkan peluncur mengambang di semua halaman."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2014
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4223
+msgid "Showing a saved copy — reconnecting…"
+msgstr "Menampilkan salinan tersimpan — menghubungkan kembali…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Shown"
+msgstr "Ditampilkan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:159
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2841
 msgid "Sidebar"
 msgstr "Bilah Samping"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2549
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3173
+msgid "Signs everything you share. It lives only on this router."
+msgstr "Menandatangani semua yang kamu bagikan. Hanya ada di router ini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3815
 msgid "Site Branding"
 msgstr "Branding Situs"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1538
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:382
+msgid "Site Icon"
+msgstr "Ikon situs"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:122
+msgid "Size"
+msgstr "Ukuran"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:170
 msgid "Sky Blue"
 msgstr "Biru Langit"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1036
-msgid "Source Color Tokens"
-msgstr "Token Warna Sumber"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2976
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3023
+msgid "Slot"
+msgstr "Slot"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:401
+msgid "Small corners"
+msgstr "Sudut sedikit membulat"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:908
+msgid "Spacing"
+msgstr "Jarak"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2856
 msgid "Spacing Scale"
 msgstr "Skala Spasi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:400
-msgid "Status"
-msgstr "Status"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:400
+msgid "Square corners"
+msgstr "Sudut persegi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:405
 msgid "Status Message Surfaces"
 msgstr "Permukaan Pesan Status"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:243
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:290
 msgid "Subtle Brand"
 msgstr "Merek Halus"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:252
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:297
 msgid "Subtle Brand Hover"
 msgstr "Sorotan Merek Halus"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:193
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:245
 msgid "Subtle Text"
 msgstr "Teks Halus"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:167
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:223
 msgid "Success"
 msgstr "Sukses"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:300
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:333
 msgid "Success Surface"
 msgstr "Permukaan Sukses"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:202
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:252
 msgid "Sunken Surface"
 msgstr "Permukaan Cekung"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:119
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:182
 msgid "Surface"
 msgstr "Permukaan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1572
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3786
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3800
+msgid "Surface Opacity"
+msgstr "Opasitas"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
 msgid "System Mono"
 msgstr "Sistem Mono"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:347
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:369
 msgid "System Surfaces"
 msgstr "Permukaan Sistem"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:127
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
+msgid "System UI"
+msgstr "Antarmuka Sistem"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2382
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2893
+msgid "Taken down — no longer in the store. Nothing you can do from here."
+msgstr "Ditarik — tidak ada lagi di toko. Tidak ada yang bisa dilakukan dari sini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2380
+msgid "Taken down: %s"
+msgstr "Diturunkan: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:189
 msgid "Text"
 msgstr "Teks"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:144
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:204
 msgid "Text and icons shown on filled brand backgrounds."
 msgstr "Teks dan ikon ditampilkan pada latar belakang merek yang terisi."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:352
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:374
 msgid "Text, Links & Brand"
 msgstr "Teks, Tautan & Merek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1038
-msgid ""
-"The 10 source tokens that drive the theme. Changes preview here instantly; "
-"Save or Save & Apply persists them."
-msgstr ""
-"10 token sumber yang menggerakkan tema. Perubahan dipratinjau di sini secara "
-"instan; Tekan Simpan atau Simpan & Terapkan untuk menetapkannya."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1092
+msgid "That description is too long."
+msgstr "Deskripsi terlalu panjang."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:363
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3280
+msgid "That doesn't look like a creator identity."
+msgstr "Itu sepertinya bukan identitas kreator."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1093
+msgid "That name is already taken. Try another."
+msgstr "Nama itu sudah dipakai. Coba yang lain."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2374
+msgid "The colours and layout of this theme are live. Only the assets are held back."
+msgstr "Warna dan tata letak tema ini sudah tayang. Hanya asetnya yang ditahan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1013
+msgid "The font file comes from whoever shared this theme; the store does not verify its licence."
+msgstr "Berkas font berasal dari orang yang membagikan tema ini; toko tidak memverifikasi lisensinya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2233
+msgid "The look this router is wearing right now."
+msgstr "Tampilan yang sedang dipakai router ini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3629
+msgid "The name your shares are signed with"
+msgstr "Nama yang tercantum pada bagikan Anda"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3214
+msgid "The router did not respond. Please try again."
+msgstr "Router tidak merespons. Coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1101
+msgid "The theme store refused this configuration. Nothing was published."
+msgstr "Toko menolak konfigurasi ini. Tidak ada yang diterbitkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:790
+msgid "The toolbar itself is turned off in this configuration."
+msgstr "Bilah alat itu sendiri dimatikan dalam konfigurasi ini."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2453
+msgid "The update source was written, but refreshing the index failed. Hit Refresh on the Software page later."
+msgstr "Sumber pembaruan tertulis, tetapi penyegaran indeks gagal. Klik Segarkan di halaman Perangkat Lunak nanti."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2715
 msgid "Theme"
 msgstr "Tema"
 
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
-msgid "Theme Settings"
-msgstr "Pengaturan Tema"
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
+msgid "Theme Marketplace"
+msgstr "Marketplace Tema"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:453
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:513
 msgid "Theme stylesheet resolver timed out."
 msgstr "Penyelesai stylesheet tema habis waktu."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1941
-msgid "Theme:"
-msgstr "Tema:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1083
+msgid "There's nothing to restore yet."
+msgstr "Belum ada yang bisa dipulihkan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1052
-msgid ""
-"Tokens computed from the source colors. Leave a field empty to keep its "
-"automatic value; enter a color only to override it. Changes preview here "
-"instantly; Save or Save & Apply persists them."
-msgstr ""
-"Token dihitung dari warna sumber. Biarkan kolom kosong untuk mempertahankan "
-"nilai otomatisnya; masukkan warna hanya untuk menggantikannya. Perubahan "
-"dipratinjau di sini secara instan; Tekan Simpan atau Simpan & Terapkan untuk "
-"menetapkannya."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2362
+msgid "They stay listed for routers that have not upgraded. From %s, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "Tema tersebut tetap ditampilkan untuk router yang belum ditingkatkan. Mulai %s, router yang sudah diperbarui tidak lagi melihatnya sampai Anda menerbitkannya lagi dari router ini — tautan, jumlah unduhan, dan namanya tetap."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2707
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2363
+msgid "They stay listed for routers that have not upgraded. Later, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "Tema tersebut tetap ditampilkan untuk router yang belum ditingkatkan. Nantinya, router yang sudah diperbarui tidak lagi melihatnya sampai Anda menerbitkannya lagi dari router ini — tautan, jumlah unduhan, dan namanya tetap."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1075
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1080
+msgid "This configuration can't be applied."
+msgstr "Konfigurasi ini tidak dapat diterapkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1199
+msgid "This configuration links to these external sites:"
+msgstr "Konfigurasi ini menautkan ke situs eksternal berikut:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3818
+msgid "This name signs everything you have published, including what is already in the store."
+msgstr "Nama ini tercantum pada semua yang Anda bagikan, termasuk yang sudah ada di toko."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1923
+msgid "This preset uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "Preset ini memakai font yang perlu diunduh. Router mengunduhnya sekali setelah diterapkan; sampai itu selesai, teks memakai font bawaan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1700
+msgid "This puts back the look you had before applying a theme from the store."
+msgstr "Ini mengembalikan tampilan yang kamu miliki sebelum menerapkan tema dari toko."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2290
+msgid "This router"
+msgstr "Router ini"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3339
+msgid "This router already has shared configurations of its own. Switching to another identity gives them up for good — back up the current identity first if you still want them."
+msgstr "Router ini sudah punya konfigurasi yang dibagikan sendiri. Beralih ke identitas lain melepaskannya selamanya — cadangkan dulu identitas saat ini kalau kamu masih menginginkannya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1110
+msgid "This share belongs to another identity."
+msgstr "Bagikan ini milik identitas lain."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4035
+msgid "This share includes your uploaded font file. Please make sure you have the right to redistribute it — most commercial font licences do not allow it. Configurations reported for infringement are taken down."
+msgstr "Bagikan ini menyertakan berkas font yang Anda unggah. Pastikan Anda berhak mendistribusikannya kembali — sebagian besar lisensi font komersial melarangnya. Konfigurasi yang dilaporkan melanggar akan diturunkan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1130
+msgid "This share is no longer available."
+msgstr "Bagian ini sudah tidak tersedia."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3071
+msgid "This text is your identity. Anyone who has it can publish under your name and delete what you have shared — don't post it anywhere public."
+msgstr "Teks ini adalah identitasmu. Siapa pun yang memilikinya bisa menerbitkan atas namamu dan menghapus apa yang kamu bagikan — jangan tempel di tempat umum."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1073
+msgid "This theme is no longer available."
+msgstr "Tema ini sudah tidak tersedia."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1034
+msgid "This theme uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "Tema ini memakai font yang perlu diunduh. Router mengunduhnya sekali setelah diterapkan; sampai itu selesai, teks memakai font bawaan."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3507
+msgid "Too large to share (%s; the store's limit is %s)"
+msgstr "Terlalu besar untuk dibagikan (%s; batas toko adalah %s)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3524
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:918
+msgid "Toolbar"
+msgstr "Bilah alat"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:586
+msgid "Toolbar %d"
+msgstr "Bilah alat %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3908
 msgid "Toolbar Shortcuts"
 msgstr "Pintasan Bilah Alat"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:278
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:634
+msgid "Toolbar icons ×%d"
+msgstr "Ikon bilah alat ×%d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:317
 msgid "Trailing color for progress meters."
 msgstr "Warna akhir untuk indikator kemajuan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2058
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3341
+msgid "Type"
+msgstr "Jenis"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3183
+msgid "Typeface download failed after retries — the system font stack is in effect. Save again to retry."
+msgstr "Unduhan fon gagal setelah beberapa kali percobaan — fon sistem sedang digunakan. Simpan lagi untuk mencoba ulang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2907
 msgid "Typography"
 msgstr "Tipografi"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2220
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3232
 msgid "Typography preparation failed:"
 msgstr "Persiapan tipografi gagal:"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:989
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1350
 msgid "Unable to convert the selected color."
 msgstr "Tidak dapat mengonversi warna yang dipilih."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:473
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:540
 msgid "Unable to create the theme color resolver."
 msgstr "Tidak dapat membuat penyelesai warna tema."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:809
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1135
+msgid "Unable to delete this share right now."
+msgstr "Tidak dapat menghapus bagian ini sekarang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:895
 msgid "Unable to generate the automatic derived value."
 msgstr "Tidak dapat menghasilkan nilai turunan otomatis."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:21
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:62
 msgid "Unable to load %s."
 msgstr "Tidak dapat memuat %s."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:482
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:549
 msgid "Unable to load the Aurora stylesheet."
 msgstr "Tidak dapat memuat stylesheet Aurora."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:824
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1976
+msgid "Unable to load this theme right now. Please try again."
+msgstr "Tidak dapat memuat tema ini sekarang. Silakan coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4160
+msgid "Unable to reach the theme store right now."
+msgstr "Toko tema tidak dapat dihubungi sekarang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:911
 msgid "Unable to resolve color expressions."
 msgstr "Tidak dapat menyelesaikan ekspresi warna."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:177
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:192
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:193
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:217
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:238
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:243
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:244
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1088
+msgid "Unable to restore the previous configuration."
+msgstr "Tidak dapat memulihkan konfigurasi sebelumnya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1114
+msgid "Unable to share this configuration right now."
+msgstr "Tidak dapat membagikan konfigurasi ini sekarang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1127
+msgid "Unable to update this share right now."
+msgstr "Tidak dapat memperbarui bagian ini sekarang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1848
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2589
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2710
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3045
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3647
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:195
-msgid "Up to date"
-msgstr "Terbaru"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2436
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2511
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3215
+msgid "Unknown error"
+msgstr "Kesalahan tidak diketahui"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:59
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:191
-msgid "Update"
-msgstr "Perbarui"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2607
+msgid "Unread"
+msgstr "Belum dibaca"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:33
-msgid "Update Package"
-msgstr "Perbarui Paket"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:37
+msgid "Unsupported file type. Allowed: %s"
+msgstr "Jenis berkas tidak didukung. Diizinkan: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:124
-msgid ""
-"Update complete. Reload to apply the changes. If the old version persists, "
-"clear your browser cache or use a private window."
-msgstr ""
-"Pembaruan selesai. Muat ulang untuk menerapkan perubahan. Jika versi lama "
-"tetap muncul, bersihkan cache browser Anda atau gunakan jendela pribadi."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2083
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2285
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2863
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:942
+msgid "Untitled theme"
+msgstr "Tema tanpa judul"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:151
-msgid "Update failed: %s"
-msgstr "Pembaruan gagal: %s"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2452
+msgid "Update source added"
+msgstr "Sumber pembaruan ditambahkan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:66
-msgid "Updating Package"
-msgstr "Memperbarui Paket"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2824
+msgid "Update with current configuration"
+msgstr "Perbarui dengan konfigurasi saat ini"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2240
-msgid ""
-"Upload and manage images for icons, favicons, PWA assets, and the login "
-"background. Files are stored in <code>/www/luci-static/aurora/images/</code>."
-msgstr ""
-"Unggah dan kelola gambar untuk ikon, favicon, aset PWA, dan latar belakang "
-"login. File disimpan di <code>/www/luci-static/aurora/images/</code>."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2349
+msgid "Updated routers no longer see them. Update each one from this router to relist it — the link, the downloads and the name are kept."
+msgstr "Router yang sudah diperbarui tidak lagi melihatnya. Perbarui masing-masing dari router ini agar tampil kembali — tautan, jumlah unduhan, dan namanya tetap."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2399
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2808
+msgid "Updated routers no longer see this theme. Update it to relist — link and downloads are kept."
+msgstr "Router yang sudah diperbarui tidak lagi melihat tema ini. Perbarui agar tampil kembali — tautan dan jumlah unduhan tetap."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2592
+msgid "Updates"
+msgstr "Kabar terbaru"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2324
+msgid "Upgrading Aurora needs its update source. Once added, upgrades happen in System → Software like any other OpenWrt package."
+msgstr "Memperbarui Aurora memerlukan sumber pembaruannya. Setelah ditambahkan, pembaruan dilakukan di Sistem → Perangkat Lunak seperti paket OpenWrt lainnya."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3251
+msgid "Upload and manage images for icons, favicons, PWA assets, and page backgrounds. Files are stored in <code>/www/luci-static/aurora/images/</code>."
+msgstr "Unggah dan kelola gambar untuk ikon, favicon, aset PWA, dan latar belakang halaman. Berkas disimpan di <code>/www/luci-static/aurora/images/</code>."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:67
 msgid "Upload failed"
 msgstr "Unggahan gagal"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2371
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:64
 msgid "Upload failed (HTTP %s)"
 msgstr "Unggahan gagal (HTTP %s)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2388
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:342
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3653
 msgid "Upload failed: %s"
 msgstr "Unggahan gagal: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:347
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
-msgid "Version Management"
-msgstr "Manajemen Versi"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3465
+msgid "Uploaded with the theme, %s"
+msgstr "Diunggah bersama tema, %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3682
+msgid "Uploading %s… %d%%"
+msgstr "Mengunggah %s… %d%%"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3681
+msgid "Uploading %s… %d%% (%d/%d)"
+msgstr "Mengunggah %s… %d%% (%d/%d)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1109
+msgid "Uploading the assets failed. Check this computer's internet connection and try again."
+msgstr "Pengunggahan aset gagal. Periksa koneksi internet komputer ini lalu coba lagi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:218
 msgid "Warning"
 msgstr "Peringatan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:293
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:328
 msgid "Warning Surface"
 msgstr "Permukaan Peringatan"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2724
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4018
+msgid "What gets shared"
+msgstr "Apa yang dibagikan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3232
+msgid "What is this? Where did it come from?"
+msgstr "Ini apa? Dari mana asalnya?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3920
+msgid "Where this configuration goes"
+msgstr "Ke mana konfigurasi ini pergi"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3378
+msgid "Will replace the existing '%s'."
+msgstr "Akan menggantikan berkas '%s' yang sudah ada."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2072
+msgid "Works offline"
+msgstr "Berfungsi offline"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1100
+msgid "You've published as much as one router may publish today. Try again tomorrow."
+msgstr "Router ini sudah menerbitkan sebanyak yang boleh hari ini. Coba lagi besok."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3763
+msgid "Your creator identity lives only on this router — back it up so a reflash can't take it."
+msgstr "Identitas kreatormu hanya ada di router ini — cadangkan agar flash ulang tidak membawanya pergi."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1095
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1096
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1121
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1122
+msgid "Your current configuration can't be shared right now."
+msgstr "Konfigurasi Anda saat ini tidak dapat dibagikan sekarang."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1044
+msgid "Your current settings are backed up before applying, and you can roll back with one click afterwards."
+msgstr "Pengaturan Anda saat ini dicadangkan sebelum diterapkan, dan Anda dapat mengembalikannya dengan satu klik."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2292
+msgid "Your shares"
+msgstr "Yang Anda bagikan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2628
+msgid "You’re all caught up."
+msgstr "Semua sudah dibaca."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3925
 msgid "e.g., Network Interfaces"
 msgstr "misalnya, Antarmuka Jaringan"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2204
-msgid "unknown error"
-msgstr "kesalahan tidak diketahui"

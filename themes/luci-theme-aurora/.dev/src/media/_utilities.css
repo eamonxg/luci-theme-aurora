@@ -1,81 +1,124 @@
 .hidden {
-  @apply hidden!;
+  display: none !important;
 }
 
 .left {
-  @apply md:text-left!;
+  @media (--md) {
+    text-align: left !important;
+  }
+
   &:not(td) {
-    @apply text-left!;
+    text-align: left !important;
   }
 }
 
 .right {
-  @apply md:text-right!;
+  @media (--md) {
+    text-align: right !important;
+  }
+
   &:not(td) {
-    @apply text-right!;
+    text-align: right !important;
   }
 }
 
 .top {
-  @apply md:align-top!;
+  @media (--md) {
+    vertical-align: top !important;
+  }
+
   &:not(td) {
-    @apply align-top!;
+    vertical-align: top !important;
   }
 }
 
 .bottom {
-  @apply md:align-bottom!;
+  @media (--md) {
+    vertical-align: bottom !important;
+  }
+
   &:not(td) {
-    @apply align-bottom!;
+    vertical-align: bottom !important;
   }
 }
 
 .center {
-  @apply md:text-center!;
+  @media (--md) {
+    text-align: center !important;
+  }
+
   &:not(td) {
-    @apply text-center!;
+    text-align: center !important;
   }
 }
 
 .middle {
-  @apply md:align-middle!;
+  @media (--md) {
+    vertical-align: middle !important;
+  }
+
   &:not(td) {
-    @apply align-middle!;
+    vertical-align: middle !important;
   }
 }
 
 .nowrap:not(span) {
-  @apply md:whitespace-nowrap;
+  @media (--md) {
+    white-space: nowrap;
+  }
+
   &:not(td) {
-    @apply whitespace-nowrap;
+    white-space: nowrap;
   }
 }
 
 .fade-in,
 .fade-out {
-  @apply [transition:opacity_250ms_ease-in-out];
+  transition: opacity 250ms ease-in-out;
 }
 
 .fade-in {
   @starting-style {
-    @apply opacity-0;
+    opacity: 0;
   }
 }
 
 .fade-out {
-  @apply pointer-events-none opacity-0;
+  pointer-events: none;
+  opacity: 0;
 
   @media (prefers-reduced-motion: reduce) {
-    @apply [transition:opacity_1ms]!;
+    transition: opacity 1ms !important;
   }
 }
 
 .spinning {
-  @apply relative inline-block pl-8!;
+  position: relative;
+  display: inline-block;
+  padding-left: var(--_au-s8) !important;
+
   &::before {
-    @apply absolute top-1/2 left-[6px] size-5 -translate-y-1/2 animate-spin bg-current content-[''] [mask:var(--icon-spinning)_center/cover_no-repeat];
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: var(--_au-s5);
+    height: var(--_au-s5);
+    content: "";
+    background-color: currentColor;
+    mask: var(--_au-ico-spinning) center / cover no-repeat;
+    translate: 0 -50%;
+    animation: spin 1s linear infinite;
   }
-  #view > & {
-    @apply first:mx-auto first:grid first:min-h-48 first:w-fit first:place-items-center first:max-md:min-h-[calc(100dvh-4rem)];
+
+  #view > &:first-child {
+    display: grid;
+    place-items: center;
+    width: fit-content;
+    min-height: calc(var(--spacing) * 48);
+    margin-inline: auto;
+
+    @media (--max-md) {
+      min-height: calc(100dvh - 4rem);
+    }
   }
 }

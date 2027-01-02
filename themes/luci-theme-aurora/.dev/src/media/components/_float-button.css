@@ -1,68 +1,116 @@
 .floating-toolbar {
-  /* Detached-bubble speed dial: every shortcut is its own floating circle
-     (elevation only, no border), collapsing drops the bubbles into the
-     toggle one after another and the toggle's X rotates into a +.
+  position: fixed;
+  right: var(--_au-s4);
+  bottom: var(--_au-s4);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
 
-     All motion is translate/scale/opacity/rotate — compositor-only (R1).
-     The stagger math runs on custom properties set by header.ut:
-       --fab-n (on .toolbar-list)        item count
-       --fab-i (on each .toolbar-btn)    index, 0 = top bubble
-       --fab-icon (on each .toolbar-btn) configured icon URL, drawn via
-         mask + bg-current so it follows the theme text color in both
-         modes (replaces the old <img> + dark:invert).
-     Travel per step = bubble 44px + 10px gap = 3.375rem (40px + 8px =
-     3rem below md). Expanding pops bottom-first ("jump up"), collapsing
-     drops top-first; --fab-d only ever delays the motion properties, so
-     hover color feedback stays instant. */
-  /* The stack keeps its layout height when collapsed (the bubbles must
-     travel a real distance into the toggle), so the container itself must
-     not catch clicks — only the buttons do. */
-  @apply pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-center max-md:right-3 max-md:bottom-3;
+  @media (--max-md) {
+    right: var(--_au-s3);
+    bottom: var(--_au-s3);
+  }
 
   .toolbar-list {
-    @apply mb-2.5 flex flex-col items-center gap-2.5 max-md:mb-2 max-md:gap-2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--_au-s25);
+    align-items: center;
+    margin-bottom: var(--_au-s25);
+
+    @media (--max-md) {
+      gap: var(--_au-s2);
+      margin-bottom: var(--_au-s2);
+    }
   }
 
   .toolbar-btn {
-    @apply text-text-muted bg-surface-overlay pointer-events-auto grid size-11 cursor-pointer place-items-center rounded-full shadow-md max-md:size-10;
-    /* `visibility` rides the same transition so collapsed bubbles leave the
-       tab order, but only after the drop finishes (it flips at the end of
-       its transition window, so the motion itself is never clipped). */
-    @apply [transition:translate_320ms_cubic-bezier(0.34,1.25,0.5,1),scale_320ms_cubic-bezier(0.34,1.25,0.5,1),opacity_220ms_ease,visibility_320ms_ease,background-color_150ms_ease,color_150ms_ease];
-    @apply [transition-delay:var(--fab-d,0s),var(--fab-d,0s),var(--fab-d,0s),var(--fab-d,0s),0s,0s];
+    display: grid;
+    place-items: center;
+    width: calc(var(--spacing) * 11);
+    height: calc(var(--spacing) * 11);
+    color: var(--text-muted);
+    pointer-events: auto;
+    cursor: pointer;
+    background-color: var(--surface-overlay);
+    border-radius: var(--_au-pill);
+    box-shadow: var(--shadow-md);
+    transition:
+      translate 320ms cubic-bezier(0.34, 1.25, 0.5, 1),
+      scale 320ms cubic-bezier(0.34, 1.25, 0.5, 1),
+      opacity 220ms ease,
+      visibility 320ms ease,
+      background-color 150ms ease,
+      color 150ms ease;
+    transition-delay:
+      var(--_au-fab-d, 0s),
+      var(--_au-fab-d, 0s),
+      var(--_au-fab-d, 0s),
+      var(--_au-fab-d, 0s),
+      0s,
+      0s;
+
+    @media (--max-md) {
+      width: var(--_au-s10);
+      height: var(--_au-s10);
+    }
 
     &:hover {
-      @apply text-text bg-hover-faint;
+      color: var(--text);
+      background-color: var(--hover-faint);
     }
 
     &:active {
-      @apply scale-[0.92];
+      scale: 0.92;
     }
 
     &:not(.toggle) {
-      @apply [--fab-d:calc((var(--fab-n,1)-1-var(--fab-i,0))*60ms)] no-underline;
+      --_au-fab-d: calc((var(--fab-n, 1) - 1 - var(--fab-i, 0)) * 60ms);
+      text-decoration: none;
 
-      /* The stagger delay must not defer press feedback: `scale` shares the
-         delayed transition channel, so without this a press on the top
-         bubble would acknowledge (n-1)*60ms late. Nested (not merged into
-         the base `:active`) so it outranks the delay set just above. */
       &:active {
-        @apply [--fab-d:0s];
+        --_au-fab-d: 0s;
       }
 
       .icon {
-        @apply size-5 shrink-0 bg-current [mask:var(--fab-icon)_center/contain_no-repeat] max-md:size-4.5;
+        flex-shrink: 0;
+        width: var(--_au-s5);
+        height: var(--_au-s5);
+        background-color: currentColor;
+        mask: var(--fab-icon) center / contain no-repeat;
+
+        @media (--max-md) {
+          width: calc(var(--spacing) * 4.5);
+          height: calc(var(--spacing) * 4.5);
+        }
       }
     }
 
     &.toggle {
-      @apply text-text-subtle hover:text-text border-0;
+      color: var(--text-subtle);
+      border: 0;
+
+      &:hover {
+        color: var(--text);
+      }
 
       .icon {
-        @apply grid size-5 place-items-center transition-[rotate] duration-[250ms] ease-out max-md:size-4.5;
+        display: grid;
+        place-items: center;
+        width: var(--_au-s5);
+        height: var(--_au-s5);
+        transition: rotate 250ms var(--_au-ease-out);
+
+        @media (--max-md) {
+          width: calc(var(--spacing) * 4.5);
+          height: calc(var(--spacing) * 4.5);
+        }
 
         svg {
-          @apply size-full;
+          width: 100%;
+          height: 100%;
         }
       }
     }
@@ -71,12 +119,20 @@
   &.collapsed {
     .toolbar-btn {
       &:not(.toggle) {
-        @apply pointer-events-none invisible scale-[0.35] opacity-0;
-        @apply [--fab-d:calc(var(--fab-i,0)*60ms)] translate-y-[calc((var(--fab-n,1)-var(--fab-i,0))*3.375rem)] max-md:translate-y-[calc((var(--fab-n,1)-var(--fab-i,0))*3rem)];
+        --_au-fab-d: calc(var(--fab-i, 0) * 60ms);
+        visibility: hidden;
+        pointer-events: none;
+        opacity: 0;
+        scale: 0.35;
+        translate: 0 calc((var(--fab-n, 1) - var(--fab-i, 0)) * 3.375rem);
+
+        @media (--max-md) {
+          translate: 0 calc((var(--fab-n, 1) - var(--fab-i, 0)) * 3rem);
+        }
       }
 
       &.toggle .icon {
-        @apply rotate-45;
+        rotate: 45deg;
       }
     }
   }

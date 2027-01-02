@@ -1,156 +1,167 @@
-/*
-  Log viewer for the core System/Kernel Log pages (admin/status/logs/*).
-
-  This is theme styling for a stock LuCI page, so it lives in the main.css
-  component pipeline — NOT in patches/ — and consumes the Tailwind token
-  system: radii resolve through the --radius-base chain, shadows through
-  --app-shadow-*, colors through the theme map, so config-app overrides of
-  the base tokens reach this page like any other. (patches/ stays reserved
-  for third-party compatibility, written in plain CSS.)
-
-  The class names are deliberately global, not page-scoped: any package may
-  reuse the same markup contract for its own log UI — .syslog-view wrapping
-  .log-row rows built from .log-time / .log-sev / .log-tag / .log-msg spans,
-  with an lv-{info|notice|warn|err|crit|debug} severity class on the row —
-  and inherit this component wholesale.
-
-  The companion JS ships on-demand as patches/admin-status-logs.js. It
-  parses the read-only #syslog textarea into a .syslog-view sibling and
-  marks #content_syslog with .log-enhanced. Without JS (or when its parse
-  gate trips) none of the viewer markup exists and the stock textarea
-  styling above still applies.
-
-  Chosen design (user-picked variant "彩色级别词", Vercel/Axiom style):
-  min-width time · level · source columns so messages start flush while
-  every token renders verbatim — year, timezone, colons, ctime padding all
-  kept, nothing truncated — so a copied row is byte-identical to the source
-  line; the level token is colored per severity, source neutral,
-  err-and-above rows tinted, whole lines with sideways scrolling (the stock
-  textarea's wrap="off" model). Fields are
-  inline-blocks inside inline flow (not grid/flex) so the real spaces
-  between them survive into copied text.
-*/
-
 #content_syslog {
-  @apply m-2 max-md:m-1;
+  margin: var(--_au-s2);
+
+  @media (--max-md) {
+    margin: var(--_au-s1);
+  }
 
   & > div {
-    @apply flex flex-wrap items-center gap-x-2 max-md:gap-x-1.5;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--_au-s2);
+    align-items: center;
 
-    /* Upstream drops an inline margin-bottom:10px on some of these; under
-       items-center that reads as half a margin of offset. */
+    @media (--max-md) {
+      column-gap: var(--_au-s15);
+    }
+
     & > select,
     & > input {
-      @apply my-0!;
+      margin-block: 0 !important;
     }
 
     & > .cbi-input-select,
     & > .cbi-input-text {
-      @apply max-md:min-w-45;
+      @media (--max-md) {
+        min-width: calc(var(--spacing) * 45);
+      }
     }
   }
 }
 
-/* The viewer is a child div too, and a bare `.syslog-view` (0,1,0) loses to
-   the rule above — the escape has to carry the id. */
 #content_syslog > .syslog-view {
-  @apply block;
+  display: block;
 }
 
-/* #log_textarea: same contract under a third-party id (luci-app-aria2,
-   -v2raya, -openlist). */
 #syslog,
 #log_textarea {
-  @apply w-full font-mono text-xs leading-snug;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.375;
 }
 
 #syslog {
-  /* Explicit border color: bare `border` falls back to currentColor
-     (near-black text) in Tailwind v4. mb: upstream leaves the gap above
-     "Scroll to head" at zero, so the log window supplies it. */
-  @apply bg-surface-sunken border-hairline text-text mb-5 rounded-3xl border p-6 shadow-lg max-md:p-3;
+  padding: var(--_au-s6);
+  margin-bottom: var(--_au-s5);
+  color: var(--text);
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-lg);
+
+  @media (--max-md) {
+    padding: var(--_au-s3);
+  }
 }
 
 #content_syslog.log-enhanced > #syslog {
-  @apply hidden;
+  display: none;
 }
 
 .syslog-view {
-  @apply w-full;
-  /* Same shell as the stock textarea, with the border color made explicit:
-     a bare `border` falls back to currentColor (near-black) in Tailwind v4. */
-  @apply bg-surface-sunken border-hairline text-text mb-5 rounded-3xl border p-6 shadow-lg max-md:p-3;
-  @apply font-mono text-xs leading-relaxed;
-  /* Whole lines, sideways scroll (the stock textarea's wrap="off" model). */
-  @apply overflow-x-auto;
-  /* Focusable (tabIndex in the companion JS) so select-all stays inside the
-     log; only keyboard focus draws the ring — a click into the log must not. */
-  @apply focus-visible:ring-focus-ring outline-none focus-visible:ring-2;
+  width: 100%;
+  padding: var(--_au-s6);
+  margin-bottom: var(--_au-s5);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.625;
+  color: var(--text);
+  outline: none;
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-lg);
+
+  @media (--max-md) {
+    padding: var(--_au-s3);
+  }
+
+  &:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--focus-ring),
+      var(--shadow-lg);
+  }
 
   & .log-row {
-    /* max-content width so hover/tint backgrounds span the scrolled width. */
-    @apply w-max min-w-full rounded-md px-2 whitespace-pre;
+    width: max-content;
+    min-width: 100%;
+    padding-inline: var(--_au-s2);
+    white-space: pre;
+    border-radius: var(--radius-md);
 
     &:hover {
-      @apply bg-hover-faint;
+      background-color: var(--hover-faint);
     }
   }
 
-  /* The browser-default selection highlight turns the dimmed fields to mud;
-     use the theme's info surface pair and restore full text contrast. */
   & ::selection {
-    @apply bg-info-surface text-text;
+    color: var(--text);
+    background-color: var(--info-surface);
   }
 
   & .log-time {
-    @apply text-text-subtle;
-    /* ctime stamps are a fixed 24ch; RPC datestrs run longer but uniform. */
-    @apply md:inline-block md:min-w-[24ch] md:align-bottom;
+    color: var(--text-subtle);
+
+    @media (--md) {
+      display: inline-block;
+      min-width: 24ch;
+      vertical-align: bottom;
+    }
   }
 
   & .log-sev {
-    /* "authpriv.notice:" is 16ch — the longest real fac.sev token. */
-    @apply font-semibold;
-    @apply md:inline-block md:min-w-[16ch] md:align-bottom;
+    font-weight: 600;
+
+    @media (--md) {
+      display: inline-block;
+      min-width: 16ch;
+      vertical-align: bottom;
+    }
   }
 
   & .log-tag {
-    @apply text-text-muted;
-    /* min-width, not a clamp: long tags extend rather than truncate. */
-    @apply md:inline-block md:min-w-[18ch] md:align-bottom;
+    color: var(--text-muted);
+
+    @media (--md) {
+      display: inline-block;
+      min-width: 18ch;
+      vertical-align: bottom;
+    }
   }
 
   & .lv-info .log-sev {
-    @apply text-info;
+    color: var(--info);
   }
 
   & .lv-notice .log-sev {
-    @apply text-success;
+    color: var(--success);
   }
 
   & .lv-warn .log-sev {
-    @apply text-warning;
+    color: var(--warning);
   }
 
   & .lv-debug {
-    @apply text-text-subtle;
+    color: var(--text-subtle);
+
     & .log-sev,
     & .log-tag {
-      @apply text-text-subtle;
+      color: var(--text-subtle);
     }
   }
 
-  /* err and above are rare and load-bearing — full-row emphasis. */
   & .lv-err,
   & .lv-crit {
-    @apply bg-danger-surface;
+    background-color: var(--danger-surface);
 
     &:hover {
-      @apply bg-danger-surface-hover;
+      background-color: var(--danger-surface-hover);
     }
 
     & .log-sev {
-      @apply text-danger;
+      color: var(--danger);
     }
   }
 }

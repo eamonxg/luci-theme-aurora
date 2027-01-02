@@ -1,22 +1,43 @@
 #tabmenu {
-  @apply mb-8 w-full;
+  width: 100%;
+  margin-bottom: var(--_au-s8);
 }
 
 .tabs {
-  @apply border-hairline relative flex items-center gap-0 overflow-x-auto border-b;
+  position: relative;
+  display: flex;
+  gap: 0;
+  align-items: center;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--hairline);
 
   & a {
-    @apply text-text-muted hover:text-text block px-8 py-4 text-center text-sm font-medium whitespace-nowrap transition-colors duration-150 hover:no-underline;
+    display: block;
+    padding: var(--_au-s4) var(--_au-s8);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: calc(1.25 / 0.875);
+    color: var(--text-muted);
+    text-align: center;
+    white-space: nowrap;
+    transition: var(--_au-tr-c);
+
+    &:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
   }
 
   & > li.active {
-    @apply border-text border-b-2;
+    border-bottom: 2px solid var(--text);
+
     & > a {
-      @apply text-text font-semibold;
+      font-weight: 600;
+      color: var(--text);
     }
   }
 }
 
 .cbi-section-node-tabbed {
-  @apply mt-6;
+  margin-top: var(--_au-s6);
 }

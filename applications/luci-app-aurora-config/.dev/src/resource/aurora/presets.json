@@ -1,0 +1,259 @@
+{
+  "presets": {
+    "default": {
+      "colors": {
+        "light_bg": "#f7fafc",
+        "light_surface": "#fff",
+        "light_text": "#121a22",
+        "light_brand": "#0086bf",
+        "dark_bg": "#05070e",
+        "dark_surface": "#141822",
+        "dark_text": "#f9fafb",
+        "dark_brand": "#00978f"
+      },
+      "layout": {
+        "nav_type": "sidebar",
+        "struct_spacing": "0.25rem",
+        "struct_radius_base": "0.5rem",
+        "struct_content_width_centered": "80rem",
+        "toolbar_enabled": "1"
+      },
+      "typography": {
+        "struct_font_sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "struct_font_mono": "ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace",
+        "font_sans": "default",
+        "font_mono": "default"
+      },
+      "toolbar": [
+        {
+          "title": "Overview",
+          "url": "/cgi-bin/luci/admin/status/overview",
+          "icon": "overview.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "System",
+          "url": "/cgi-bin/luci/admin/system/system",
+          "icon": "system.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "Software",
+          "url": "/cgi-bin/luci/admin/system/package-manager",
+          "icon": "software.svg",
+          "enabled": "0"
+        },
+        {
+          "title": "Network",
+          "url": "/cgi-bin/luci/admin/network/network",
+          "icon": "network.svg",
+          "enabled": "1"
+        }
+      ]
+    },
+    "sage-green": {
+      "colors": {
+        "light_bg": "#f8f7f4",
+        "light_surface": "#fff",
+        "light_text": "#1a1f2e",
+        "light_brand": "#7c9082",
+        "dark_bg": "#0a0a0a",
+        "dark_surface": "#121212",
+        "dark_text": "#f5f5f5",
+        "dark_brand": "#7c9082"
+      },
+      "layout": {
+        "nav_type": "mega-menu",
+        "struct_spacing": "0.3rem",
+        "struct_radius_base": "0.875rem",
+        "struct_content_width_centered": "92rem",
+        "toolbar_enabled": "1"
+      },
+      "typography": {
+        "struct_font_sans": "\"Nunito\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "struct_font_mono": "\"Maple Mono\", ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace",
+        "font_sans": "nunito",
+        "font_mono": "maple-mono"
+      },
+      "toolbar": [
+        {
+          "title": "Overview",
+          "url": "/cgi-bin/luci/admin/status/overview",
+          "icon": "overview.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "System",
+          "url": "/cgi-bin/luci/admin/system/system",
+          "icon": "system.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "Software",
+          "url": "/cgi-bin/luci/admin/system/package-manager",
+          "icon": "software.svg",
+          "enabled": "0"
+        },
+        {
+          "title": "Network",
+          "url": "/cgi-bin/luci/admin/network/network",
+          "icon": "network.svg",
+          "enabled": "1"
+        }
+      ]
+    },
+    "amber-sand": {
+      "colors": {
+        "light_bg": "#faf9f5",
+        "light_surface": "#faf9f5",
+        "light_text": "#3d3929",
+        "light_brand": "#c96442",
+        "dark_bg": "#262624",
+        "dark_surface": "#30302e",
+        "dark_text": "#c3c0b6",
+        "dark_brand": "#d97757"
+      },
+      "layout": {
+        "nav_type": "sidebar",
+        "struct_spacing": "0.25rem",
+        "struct_radius_base": "0.375rem",
+        "struct_content_width_centered": "96rem",
+        "toolbar_enabled": "0"
+      },
+      "typography": {
+        "struct_font_sans": "\"Space Grotesk\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "struct_font_mono": "\"Fira Code\", ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace",
+        "font_sans": "space-grotesk",
+        "font_mono": "fira-code"
+      },
+      "toolbar": [
+        {
+          "title": "Overview",
+          "url": "/cgi-bin/luci/admin/status/overview",
+          "icon": "overview.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "System",
+          "url": "/cgi-bin/luci/admin/system/system",
+          "icon": "system.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "Software",
+          "url": "/cgi-bin/luci/admin/system/package-manager",
+          "icon": "software.svg",
+          "enabled": "0"
+        },
+        {
+          "title": "Network",
+          "url": "/cgi-bin/luci/admin/network/network",
+          "icon": "network.svg",
+          "enabled": "1"
+        }
+      ]
+    },
+    "monochrome": {
+      "colors": {
+        "light_bg": "#fcfcfc",
+        "light_surface": "#fff",
+        "light_text": "#000",
+        "light_brand": "#000",
+        "dark_bg": "#000",
+        "dark_surface": "#090909",
+        "dark_text": "#fff",
+        "dark_brand": "#fff"
+      },
+      "layout": {
+        "nav_type": "dropdown",
+        "struct_spacing": "0.2rem",
+        "struct_radius_base": "0rem",
+        "struct_content_width_centered": "88rem",
+        "toolbar_enabled": "0"
+      },
+      "typography": {
+        "struct_font_sans": "\"Geist Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "struct_font_mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace",
+        "font_sans": "geist-sans",
+        "font_mono": "jetbrains-mono"
+      },
+      "toolbar": [
+        {
+          "title": "Overview",
+          "url": "/cgi-bin/luci/admin/status/overview",
+          "icon": "overview.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "System",
+          "url": "/cgi-bin/luci/admin/system/system",
+          "icon": "system.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "Software",
+          "url": "/cgi-bin/luci/admin/system/package-manager",
+          "icon": "software.svg",
+          "enabled": "0"
+        },
+        {
+          "title": "Network",
+          "url": "/cgi-bin/luci/admin/network/network",
+          "icon": "network.svg",
+          "enabled": "1"
+        }
+      ]
+    },
+    "sky-blue": {
+      "colors": {
+        "light_bg": "#fff",
+        "light_surface": "#f7f8f8",
+        "light_text": "#0f1419",
+        "light_brand": "#1e9df1",
+        "dark_bg": "#000",
+        "dark_surface": "#17181c",
+        "dark_text": "#e7e9ea",
+        "dark_brand": "#1c9cf0"
+      },
+      "layout": {
+        "nav_type": "sidebar",
+        "struct_spacing": "0.25rem",
+        "struct_radius_base": "0.75rem",
+        "struct_content_width_centered": "80rem",
+        "toolbar_enabled": "1"
+      },
+      "typography": {
+        "struct_font_sans": "system-ui, -apple-system, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "struct_font_mono": "ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace",
+        "font_sans": "system",
+        "font_mono": "default"
+      },
+      "toolbar": [
+        {
+          "title": "Overview",
+          "url": "/cgi-bin/luci/admin/status/overview",
+          "icon": "overview.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "System",
+          "url": "/cgi-bin/luci/admin/system/system",
+          "icon": "system.svg",
+          "enabled": "1"
+        },
+        {
+          "title": "Software",
+          "url": "/cgi-bin/luci/admin/system/package-manager",
+          "icon": "software.svg",
+          "enabled": "0"
+        },
+        {
+          "title": "Network",
+          "url": "/cgi-bin/luci/admin/network/network",
+          "icon": "network.svg",
+          "enabled": "1"
+        }
+      ]
+    }
+  }
+}

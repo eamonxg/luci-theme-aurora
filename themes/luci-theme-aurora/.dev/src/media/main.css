@@ -3,17 +3,14 @@
  * Licensed under the Apache License, Version 2.0.
  */
 
-/* Every shipped utility is referenced through @apply in these CSS sources.
-   Disabling automatic repository scanning prevents class-like words in docs,
-   scripts and fixtures from leaking into the OpenWrt payload. */
-@import "tailwindcss" source(none);
+@layer reset, tokens, base;
 
-@custom-variant dark (&:where([data-darkmode=true], [data-darkmode=true] *));
+@import "@eamonxg/luci-theme-devkit/css/_media.css";
+@import "@eamonxg/luci-theme-devkit/css/_reset.css";
+@import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css" layer(tokens);
+@import "./_base.css" layer(base);
 
-@import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css";
 @import "./_icons.css";
-
-@import "./_base.css";
 @import "./_page-bg.css";
 @import "./_elements.css";
 @import "./_layout.css";
@@ -41,7 +38,6 @@
 @import "./components/_palette.css";
 
 @import "./_page-bg-mode.css";
-
 @import "./_utilities.css";
 @import "./_reduced-motion.css";
 @import "./_reduced-transparency.css";

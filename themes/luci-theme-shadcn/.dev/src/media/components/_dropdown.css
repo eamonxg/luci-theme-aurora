@@ -1,106 +1,174 @@
 .cbi-dropdown {
-  @apply relative inline-flex h-fit max-w-full min-w-fit shrink-0 items-center p-0 whitespace-nowrap [transition:color_.2s,background-color_.2s,border-color_.2s];
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: fit-content;
+  max-width: 100%;
+  height: fit-content;
+  padding: 0;
+  white-space: nowrap;
+  transition: var(--_sh-tr2);
 
   &[disabled] {
-    @apply pointer-events-none opacity-40;
+    pointer-events: none;
+    opacity: 0.4;
   }
 
   &:not(.btn):not(.cbi-button) {
-    @apply border-input bg-background max-w-full min-w-52.5 rounded-lg border md:max-w-100;
+    min-width: 13.125rem;
+    max-width: 100%;
+    background-color: var(--background);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-lg);
+
+    @media (--md) {
+      max-width: 25rem;
+    }
 
     > ul > li[placeholder] {
-      @apply hidden;
+      display: none;
     }
   }
 
-  /* luci-base moves focus into the list only on the ul's transitionend. */
   > ul {
-    @apply m-0 flex flex-1 list-none flex-nowrap items-center gap-0.5 overflow-hidden opacity-99 [transition:opacity_120ms_ease-out];
+    display: flex;
+    flex: 1 1 0%;
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    opacity: 0.99;
+    transition: opacity 120ms ease-out;
 
     > li {
-      @apply m-0 hidden list-none items-center gap-1 overflow-hidden px-2 py-1.5;
+      display: none;
+      gap: 0.25rem;
+      align-items: center;
+      padding: 0.375rem 0.5rem;
+      margin: 0;
+      overflow: hidden;
+      list-style: none;
 
       &[display] {
-        @apply !flex;
+        display: flex !important;
       }
 
       .hide-open {
-        @apply block;
+        display: block;
       }
+
       .hide-close {
-        @apply hidden;
+        display: none;
       }
 
       > form {
-        @apply pointer-events-none hidden;
+        display: none;
+        pointer-events: none;
       }
 
       > label {
-        @apply flex items-center gap-2;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
       }
 
       img {
-        @apply h-5 w-5 flex-none align-middle;
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        vertical-align: middle;
       }
 
       span {
-        @apply truncate;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
 
     &.dropdown {
-      @apply border-border bg-panel-bg absolute left-0 z-50 w-fit min-w-full overflow-y-auto rounded-lg border opacity-100 shadow-lg;
+      position: absolute;
+      left: 0;
+      z-index: 50;
+      width: fit-content;
+      min-width: 100%;
+      overflow-y: auto;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      opacity: 1;
 
       > li {
-        @apply text-muted-foreground hover:bg-muted min-h-9 w-full cursor-pointer px-3 py-1.5 text-sm font-medium;
+        width: 100%;
+        min-height: 2.25rem;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: calc(1.25 / 0.875);
+        color: var(--muted-foreground);
+        cursor: pointer;
+
+        &:hover {
+          background-color: var(--muted);
+        }
       }
     }
 
     &.preview {
-      @apply hidden;
+      display: none;
     }
   }
 
-  &[empty] {
-    > ul {
-      @apply max-h-px max-w-px;
-      > li {
-        @apply block;
-      }
+  &[empty] > ul {
+    max-width: 1px;
+    max-height: 1px;
+
+    > li {
+      display: block;
     }
   }
 
   &[optional][open] > ul.dropdown > li[placeholder] {
-    @apply block;
+    display: block;
   }
 
   &[open] {
-    @apply border-primary ring-ring ring-2;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--ring);
 
     > ul.dropdown {
-      @apply block w-auto max-w-none;
+      display: block;
+      width: auto;
+      max-width: none;
 
       > li {
-        @apply flex;
+        display: flex;
 
         &[selected] {
-          @apply bg-primary-a15 text-primary;
+          color: var(--primary);
+          background-color: var(--primary-a15);
         }
+
         &[unselectable] {
-          @apply opacity-40;
+          opacity: 0.4;
         }
 
         .hide-open {
-          @apply hidden;
+          display: none;
         }
+
         .hide-close {
-          @apply block;
+          display: block;
         }
       }
     }
 
     > ul.preview {
-      @apply flex;
+      display: flex;
     }
   }
 
@@ -108,28 +176,42 @@
     &[more],
     &[empty] {
       > .more {
-        @apply flex flex-none shrink-0 px-2.5 py-1.5;
+        display: flex;
+        flex: none;
+        flex-shrink: 0;
+        padding: 0.375rem 0.625rem;
       }
     }
 
     &[empty] > .more {
-      @apply flex-1;
+      flex: 1 1 0%;
     }
 
     &[open] > ul.dropdown > li > form {
-      @apply flex items-center;
+      display: flex;
+      align-items: center;
     }
 
     > ul > li > label {
-      @apply flex;
+      display: flex;
     }
   }
 
   > .open {
-    @apply border-input flex flex-none shrink-0 cursor-pointer items-center justify-center border-l px-2.5 py-0.5 text-sm text-current;
+    display: flex;
+    flex: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.875rem;
+    line-height: calc(1.25 / 0.875);
+    color: currentColor;
+    cursor: pointer;
+    border-left: 1px solid var(--input);
   }
 
   > .more {
-    @apply hidden;
+    display: none;
   }
 }

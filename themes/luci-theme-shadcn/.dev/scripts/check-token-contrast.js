@@ -4,7 +4,7 @@
  */
 
 import Color from "colorjs.io";
-import { resolveMode } from "../tokens/resolve.js";
+import { resolveMode } from "@eamonxg/luci-theme-tokens/shadcn";
 
 const MIN_TEXT_CONTRAST = 4.5;
 const checks = [

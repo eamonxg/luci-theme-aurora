@@ -11,8 +11,9 @@ import { DEFAULTS } from "./defaults.js";
 
 export { DERIVATIONS, FIXED } from "./spec.js";
 export { DEFAULTS } from "./defaults.js";
-export { STRUCTURE, THEME_STRUCTURE } from "./structure.js";
+export { STRUCTURE, DERIVED_STRUCTURE, THEME_STRUCTURE } from "./structure.js";
 export { PRESETS } from "./presets.js";
+export * from "./schema.js";
 
 export const resolveTokens = createResolver(DERIVATIONS);
 export const resolveMode = (mode) => resolveTokens(mode, { ...DEFAULTS[mode] });

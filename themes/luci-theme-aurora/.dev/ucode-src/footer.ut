@@ -1,0 +1,37 @@
+		{% if (!blank_page): %}
+			<footer>
+				<span>
+					Powered by
+					<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+						{{ version.luciname }} ({{ version.luciversion }})</a>
+					/
+					<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
+						{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})</a>
+					{% if (lua_active): %}
+						/ {{ _('Lua compatibility mode active') }}
+					{% endif %}
+				</span>
+				<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+				<div class="theme-switcher">
+					<label class="theme-option active" data-theme="device">
+						<input type="radio" name="theme" value="device" checked>
+						<span class="theme-icon" aria-hidden="true"></span>
+					</label>
+					<label class="theme-option" data-theme="light">
+						<input type="radio" name="theme" value="light">
+						<span class="theme-icon" aria-hidden="true"></span>
+					</label>
+					<label class="theme-option" data-theme="dark">
+						<input type="radio" name="theme" value="dark">
+						<span class="theme-icon" aria-hidden="true"></span>
+					</label>
+				</div>
+			</footer>
+		</div>
+		<script>
+			L.require('menu-aurora');
+			if (window.navigation) L.require('router-aurora');
+		</script>
+		{% endif %}
+	</body>
+</html>

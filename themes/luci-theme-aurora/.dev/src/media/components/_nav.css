@@ -1,169 +1,226 @@
-/**
- * Shared navigation vocabulary.
- *
- * One visual definition consumed by the desktop sidebar, the mobile
- * drawer and (incrementally) the other navigation modes. Mode files
- * (_layout.css, _overlay.css) keep positioning, sizing overrides and
- * show/hide state only — never duplicate these recipes there.
- */
-
 .nav-row {
-  @apply focus-visible:ring-focus-ring flex w-full cursor-pointer appearance-none items-center border-0 bg-transparent text-left no-underline shadow-none transition-colors duration-150 select-none hover:no-underline focus-visible:ring-2 focus-visible:outline-none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  appearance: none;
+  cursor: pointer;
+  user-select: none;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  transition: var(--_au-tr-c);
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus-ring);
+  }
 }
 
 .nav-link {
-  /* hover:no-underline: the global `a:hover { underline }` in _elements.css
-     outranks a bare class (a:hover is 0,1,1), so nav rows must opt out at
-     the same specificity tier. */
-  @apply text-text hover:bg-hover-faint block rounded-xl px-3 py-1.5 no-underline transition-colors duration-150 hover:no-underline;
+  display: block;
+  padding: var(--_au-s15) var(--_au-s3);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-xl);
+  transition: var(--_au-tr-c);
+
+  &:hover {
+    text-decoration: none;
+    background-color: var(--hover-faint);
+  }
 }
 
 .navigation-direct {
-  @apply text-text hover:text-text;
+  color: var(--text);
+
+  &:hover {
+    color: var(--text);
+  }
 }
 
-/* Direct destinations use the same selected state in both navigation modes:
-   a filled brand pill, matching the active sublink. */
 .navigation-direct.is-active-page {
-  @apply text-brand hover:text-brand bg-brand-subtle;
+  color: var(--brand);
+  background-color: var(--brand-subtle);
+
+  &:hover {
+    color: var(--brand);
+  }
 }
 
 :where(.sidebar-list) {
   & .nav-row {
-    @apply text-text-muted hover:text-text;
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--text);
+    }
   }
 
-  & .navigation-direct {
-    @apply hover:bg-hover-faint;
+  & .navigation-direct:hover {
+    background-color: var(--hover-faint);
   }
 }
 
 .navigation-group-toggle {
-  /* size-4.5 ≈ the row's text height — 3.5 read as undersized next to the
-     text-lg category labels, on desktop and in the mobile drawer alike. */
   &::after {
-    @apply size-4.5 shrink-0 bg-current opacity-55 transition-[transform,opacity] duration-[250ms] content-[''] [mask:var(--icon-arrow-right)_center/cover_no-repeat];
+    flex-shrink: 0;
+    width: calc(var(--spacing) * 4.5);
+    height: calc(var(--spacing) * 4.5);
+    content: "";
+    background-color: currentColor;
+    opacity: 0.55;
+    mask: var(--_au-ico-arrow-right) center / cover no-repeat;
+    transition:
+      transform 250ms var(--_au-ease-io),
+      rotate 250ms var(--_au-ease-io),
+      opacity 250ms var(--_au-ease-io);
   }
-  @variant hover {
-    &::after {
-      @apply opacity-100;
-    }
+
+  &:hover::after {
+    opacity: 1;
   }
 }
 
-/* An expanded group's label turns brand and its arrow rotates open. */
 .navigation-group.is-expanded > .navigation-group-toggle {
-  @apply text-brand;
+  color: var(--brand);
+
   &::after {
-    @apply rotate-90;
+    rotate: 90deg;
   }
 }
 
-/* The active group keeps its brand label even when the user manually
-   collapses it — otherwise the active-page pill is hidden inside the inert
-   region and no "you are here" marker survives. No arrow rotation here: a
-   collapsed group's arrow must still point right. */
 .navigation-group.is-active-group > .navigation-group-toggle {
-  @apply text-brand;
+  color: var(--brand);
 }
 
-/* ── Row icons ──
-   A leading glyph inline with the label, on sidebar and mobile-drawer
-   rows alike (the mega-menu title draws its own ::before). bg-current +
-   mask lets the glyph track the row's text colour through hover, expanded
-   and active states; the size is set per surface — sidebar rows in
-   _layout.css, drawer rows in _overlay.css. */
 .nav-icon {
-  @apply shrink-0 bg-current opacity-55 transition-opacity duration-150 [mask:var(--menu-icon,var(--icon-category))_center/contain_no-repeat];
+  flex-shrink: 0;
+  background-color: currentColor;
+  opacity: 0.55;
+  mask: var(--_au-menu-ico, var(--_au-ico-category)) center / contain no-repeat;
+  transition: opacity 150ms var(--_au-ease-io);
 }
 
 .nav-label,
 .nav-category-label {
-  @apply min-w-0 flex-1 truncate;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Full-strength glyph wherever the row itself is highlighted. */
 .navigation-direct:hover .nav-icon,
 .navigation-group-toggle:hover .nav-icon,
 .navigation-direct.is-active-page .nav-icon,
 .navigation-group.is-expanded > .navigation-group-toggle .nav-icon,
 .navigation-group.is-active-group > .navigation-group-toggle .nav-icon {
-  @apply opacity-100;
+  opacity: 1;
 }
 
 .navigation-group-region {
-  @apply grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[250ms] ease-out;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 250ms var(--_au-ease-out),
+    opacity 250ms var(--_au-ease-out);
 }
 
 .navigation-group.is-expanded > .navigation-group-region {
-  @apply grid-rows-[1fr] opacity-100;
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .navigation-submenu-list {
-  @apply min-h-0 list-none overflow-hidden;
+  min-height: 0;
+  overflow: hidden;
+  list-style: none;
 }
 
 .navigation-sublink {
-  @apply text-text-muted hover:bg-hover-faint hover:text-text relative flex rounded-xl font-medium no-underline transition-colors duration-150;
-}
+  position: relative;
+  display: flex;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-xl);
+  transition: var(--_au-tr-c);
 
-/* Active page: a filled brand pill, shared by the sidebar and the drawer. */
-.navigation-sublink.is-active-page {
-  @apply text-brand hover:text-brand bg-brand-subtle font-semibold;
-}
-
-.nav-category-preview {
-  @apply text-text-subtle truncate pb-1;
-
-  & .nav-preview-current {
-    @apply text-brand;
+  &:hover {
+    color: var(--text);
+    background-color: var(--hover-faint);
   }
 }
 
-/* ── First-level section icons ──
-   The name → icon map, shared by every navigation surface: the mega-menu
-   title (::before consumer in _layout.css) and the sidebar/mobile-drawer
-   row glyphs (.nav-icon below). Keyed on the LuCI node name (data-section,
-   set by menu-aurora.js) — stable and language-independent. Scoped to the
-   three row elements that carry the attribute so the selector can't
-   accidentally match unrelated data-section usage elsewhere; :is() keeps
-   every key at (0,2,0) — the mega-menu consumer's fallback chain would
-   outrank anything higher (see _layout.css). The only maintenance point:
-   add new first-level sections here; anything unmapped falls back to the
-   default icon at the consumer. */
+.navigation-sublink.is-active-page {
+  font-weight: 600;
+  color: var(--brand);
+  background-color: var(--brand-subtle);
+
+  &:hover {
+    color: var(--brand);
+  }
+}
+
+.nav-category-preview {
+  padding-bottom: var(--_au-s1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-subtle);
+  white-space: nowrap;
+
+  & .nav-preview-current {
+    color: var(--brand);
+  }
+}
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="status"] {
-  @apply [--menu-icon:var(--icon-activity)];
+  --_au-menu-ico: var(--_au-ico-activity);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="statistics"] {
-  @apply [--menu-icon:var(--icon-chart-bar)];
+  --_au-menu-ico: var(--_au-ico-chart-bar);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="nlbw"] {
-  @apply [--menu-icon:var(--icon-gauge)];
+  --_au-menu-ico: var(--_au-ico-gauge);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="system"] {
-  @apply [--menu-icon:var(--icon-settings)];
+  --_au-menu-ico: var(--_au-ico-settings);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="services"] {
-  @apply [--menu-icon:var(--icon-apps)];
+  --_au-menu-ico: var(--_au-ico-apps);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="nas"] {
-  @apply [--menu-icon:var(--icon-server)];
+  --_au-menu-ico: var(--_au-ico-server);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="control"] {
-  @apply [--menu-icon:var(--icon-adjustments)];
+  --_au-menu-ico: var(--_au-ico-adjustments);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="network"] {
-  @apply [--menu-icon:var(--icon-world)];
+  --_au-menu-ico: var(--_au-ico-world);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="vpn"] {
-  @apply [--menu-icon:var(--icon-shield)];
+  --_au-menu-ico: var(--_au-ico-shield);
 }
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="docker"] {
-  @apply [--menu-icon:var(--icon-box)];
+  --_au-menu-ico: var(--_au-ico-box);
 }
-/* "asterisk" covers VoIP/PBX apps (e.g. luci-app-asterisk forks) — no
-   official OpenWrt package registers a verified menu.d node under this
-   name, so this is a best-effort key. */
+
 :is(.desktop-nav-title, .navigation-direct, .navigation-group-toggle)[data-section="asterisk"] {
-  @apply [--menu-icon:var(--icon-phone)];
+  --_au-menu-ico: var(--_au-ico-phone);
 }

@@ -1,25 +1,19 @@
 /**
- * luci-theme-shadcn: main stylesheet
+ * luci-theme-shadcn: main stylesheet (100% native modern CSS, zero Tailwind)
  * Copyright 2025 eamonxg <eamonxiong@gmail.com>
  * Licensed to the public under the Apache License 2.0.
  */
 
-@import "tailwindcss";
-@import "./inter.css";
-@import "./_tokens.css";
+@layer reset, tokens, base;
 
-/* Dev-only tooling holds prose and plain CSS whose bare words (static,
-   transition, backdrop-filter, …) Tailwind's automatic source detection would
-   otherwise read as utility candidates and emit into this shipped stylesheet.
-   Nothing here renders markup, so none of it belongs in the scan. */
-@source not "../../vite.config.ts";
-@source not "../../scripts/*.client.js";
-@source not "../../tests/*.js";
-@source not "../../docs/*.md";
+@import "@eamonxg/luci-theme-devkit/css/_media.css";
+@import "@eamonxg/luci-theme-devkit/css/_reset.css";
+@import "@eamonxg/luci-theme-tokens/dist/shadcn/tokens.css" layer(tokens);
+@import "./_base.css" layer(base);
 
-@custom-variant dark (&:where([data-darkmode=true], [data-darkmode=true] *));
-
-@import "./_base.css";
+/* Layout, components, and utilities stay unlayered so they outrank unlayered
+   third-party LuCI stylesheets and keep .cbi-progressbar visible at top level
+   of document.styleSheets[].cssRules (luci-app-qmodem-next compatibility). */
 @import "./_layout.css";
 @import "./components/_button.css";
 @import "./components/_input.css";

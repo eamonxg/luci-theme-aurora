@@ -1,18 +1,57 @@
-*:not(html) {
-  @apply [scrollbar-color:var(--text-muted)_transparent] [scrollbar-width:thin];
+:where(
+  .sidebar-list,
+  .mobile-nav-list,
+  .desktop-nav,
+  .cmdk-list,
+  .syslog-view,
+  .cbi-dropdown > ul.dropdown,
+  .cbi-tabmenu,
+  .tabs,
+  #modal_overlay,
+  #modal_overlay > .modal > ul,
+  pre,
+  .cbi-tooltip
+) {
+  scrollbar-color: var(--text-muted) transparent;
+  scrollbar-width: thin;
 }
 
 html {
-  /* Stable gutter: short pages and open modals (body overflow hidden) would
-     otherwise drop the classic scrollbar and shift the whole layout. */
-  @apply [scrollbar-color:var(--text-muted)_var(--surface)] [scrollbar-gutter:stable] [scrollbar-width:thin];
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--text-muted) var(--surface);
+  scrollbar-width: thin;
 
   body {
-    @apply text-text relative flex min-h-dvh flex-col text-sm leading-relaxed font-normal;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.625;
+    color: var(--text);
 
     &.modal-overlay-active {
-      @apply h-screen overflow-hidden;
+      height: 100vh;
+      overflow: hidden;
     }
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--text-muted);
+    border-radius: 9999px;
   }
 }
 
@@ -22,69 +61,146 @@ h3,
 h4,
 h5,
 h6 {
-  @apply text-text font-sans leading-tight font-semibold tracking-tight;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  @apply mb-4 pl-6 text-3xl max-md:pl-4 max-md:text-2xl;
+  padding-left: var(--_au-s6);
+  margin-bottom: var(--_au-s4);
+  font-size: 1.875rem;
+
+  @media (--max-md) {
+    padding-left: var(--_au-s4);
+    font-size: 1.5rem;
+  }
 }
 
 h2 {
-  @apply mb-4 pl-5 text-2xl max-md:mb-2 max-md:pl-4 max-md:text-xl;
+  padding-left: var(--_au-s5);
+  margin-bottom: var(--_au-s4);
+  font-size: 1.5rem;
+
+  @media (--max-md) {
+    padding-left: var(--_au-s4);
+    margin-bottom: var(--_au-s2);
+    font-size: 1.25rem;
+  }
 }
 
 h3 {
-  @apply mb-4 text-xl font-semibold tracking-tight max-md:mb-2 max-md:text-lg;
+  margin-bottom: var(--_au-s4);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+
+  @media (--max-md) {
+    margin-bottom: var(--_au-s2);
+    font-size: 1.125rem;
+  }
 }
 
 h4 {
-  @apply mb-2 text-lg max-md:text-base;
+  margin-bottom: var(--_au-s2);
+  font-size: 1.125rem;
+
+  @media (--max-md) {
+    font-size: 1rem;
+  }
 }
 
 h5 {
-  @apply mb-2 text-base max-md:text-sm;
+  margin-bottom: var(--_au-s2);
+  font-size: 1rem;
+
+  @media (--max-md) {
+    font-size: 0.875rem;
+  }
 }
 
 h6 {
-  @apply mb-2 text-sm max-md:text-xs;
+  margin-bottom: var(--_au-s2);
+  font-size: 0.875rem;
+
+  @media (--max-md) {
+    font-size: 0.75rem;
+  }
 }
 
 hr {
-  @apply border-hairline my-6 border-t max-md:my-4;
+  margin-block: var(--_au-s6);
+  border-top: 1px solid var(--hairline);
+
+  @media (--max-md) {
+    margin-block: var(--_au-s4);
+  }
 }
 
 strong {
-  @apply font-semibold tracking-tight;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 abbr {
-  @apply cursor-help;
+  cursor: help;
 }
 
 p {
-  @apply text-text text-sm leading-relaxed;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--text);
 }
 
 pre {
-  @apply text-text-muted border-hairline bg-surface-sunken block rounded-xl border px-3 py-2 font-mono text-sm leading-relaxed wrap-break-word whitespace-pre-wrap;
+  display: block;
+  padding: var(--_au-s2) var(--_au-s3);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
 }
 
 code {
-  @apply text-text-muted bg-surface-sunken rounded px-2 py-1 font-mono text-sm;
+  padding: var(--_au-s1) var(--_au-s2);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--text-muted);
+  background-color: var(--surface-sunken);
+  border-radius: var(--radius);
 }
 
 a {
-  @apply text-link no-underline hover:underline;
+  color: var(--link);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 var {
-  @apply text-link font-mono;
+  font-family: var(--font-mono);
+  color: var(--link);
 }
 
 small {
-  @apply text-text text-xs font-normal;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: calc(1 / 0.75);
+  color: var(--text);
 }
 
 em {
-  @apply text-text-muted font-medium italic;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-muted);
 }

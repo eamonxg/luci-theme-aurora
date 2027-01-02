@@ -11,17 +11,12 @@ const layoutCss = await readFile(
   "utf8",
 );
 
-test("mobile and mega navigation share the translucent menu background", () => {
+test("mobile and mega navigation share the menu background token", () => {
   const overlayRule = overlayCss.match(
     /\.mobile-menu-overlay\s*\{([\s\S]*?)\n\s*\.mobile-nav\s*\{/,
   )?.[1];
-  const navRule = overlayCss.match(
-    /\.mobile-nav\s*\{\s*@apply\s+([^;]+);/,
-  )?.[1];
 
-  assert.ok(overlayRule?.includes("max-md:bg-mega-menu-bg"));
-  assert.ok(!overlayRule?.includes("max-md:bg-scrim"));
-  assert.ok(!overlayRule?.includes("max-md:p-1"));
-  assert.ok(!navRule?.includes("max-md:bg-"));
-  assert.match(layoutCss, /\bbg-mega-menu-bg\b/);
+  assert.match(overlayRule ?? "", /background-color:\s*var\(--mega-menu-bg\)/);
+  assert.doesNotMatch(overlayRule ?? "", /var\(--scrim\)/);
+  assert.match(layoutCss, /background-color:\s*var\(--mega-menu-bg\)/);
 });

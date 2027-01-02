@@ -39,7 +39,7 @@
 - dom: `[data-name="bridge-vlan"] > div` — the SectionValue option `bridge-vlan` wrapping the Bridge VLAN TableSection (tools/network.js:1354); patch rule under `@media (width < 48rem)`
 - symptom: dropdown clipped on mobile (c5a2dff subject: "fix(mobile): resolve clipped dropdown in bridge-vlan table")
 - cause: unknown (commit c5a2dff has subject only; the diff shows only the override, not which rule clipped the dropdown)
-- fix: patches/admin-network-network.css line 8-12 `@media (width < 48rem) { [data-name="bridge-vlan"] > div { overflow: visible !important; } }` · c5a2dff 2025-10-19 · 0.6.1_beta (first tag v0.7.0_beta) — written as `@layer patches > admin-network-network { … @apply max-md:!overflow-visible }` in main.css, moved to `_patches.css` by aedf3dc, split into its own on-demand file by 1c924cf (#82, `@reference` + `@apply`), rewritten as native CSS by e14cfcd
+- fix: components/_table.css `@media (--max-md) { [data-name="bridge-vlan"] > div { overflow: visible !important; } }` — migrated back from `patches/admin-network-network.css` into core `_table.css` per Invariant #6 (originally added in c5a2dff 2025-10-19)
 - verified: not measured (no record)
 - fixture: none (backfill)
 - issue: — · mirror: pending · status: active

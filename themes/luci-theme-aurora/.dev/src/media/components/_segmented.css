@@ -1,30 +1,81 @@
 .cbi-tabmenu {
-  @apply border-hairline bg-surface-sunken mb-1 flex items-center gap-1 overflow-x-auto rounded-4xl border p-1;
+  display: flex;
+  gap: var(--_au-s1);
+  align-items: center;
+  padding: var(--_au-s1);
+  margin-bottom: var(--_au-s1);
+  overflow-x: auto;
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-4xl);
 
   & li {
-    @apply relative m-0 min-w-fit shrink-0 list-none;
+    position: relative;
+    flex-shrink: 0;
+    min-width: fit-content;
+    margin: 0;
+    list-style: none;
+
     &[data-errors] {
       &::after {
-        @apply bg-danger text-on-brand absolute -top-0.5 -right-1.5 z-20 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold content-[attr(data-errors)];
+        position: absolute;
+        top: calc(var(--spacing) * -0.5);
+        right: calc(var(--spacing) * -1.5);
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: var(--_au-s4);
+        min-height: var(--_au-s4);
+        padding: var(--_au-s05) var(--_au-s15);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: calc(1 / 0.75);
+        color: var(--on-brand);
+        content: attr(data-errors);
+        background-color: var(--danger);
+        border-radius: var(--_au-pill);
       }
 
       & > a {
-        @apply border-hairline border;
+        border: 1px solid var(--hairline);
       }
     }
+
     & > a {
-      @apply text-text-muted hover:text-text block rounded-4xl px-4 py-2 text-center text-sm font-medium whitespace-nowrap no-underline;
+      display: block;
+      padding: var(--_au-s2) var(--_au-s4);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: calc(1.25 / 0.875);
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+      text-decoration: none;
+      border-radius: var(--radius-4xl);
+
+      &:hover {
+        color: var(--text);
+      }
     }
 
     &.cbi-tab a {
-      @apply bg-text text-surface font-semibold shadow-sm;
+      font-weight: 600;
+      color: var(--surface);
+      background-color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
   }
 }
 
 [data-tab-title] {
-  @apply invisible h-0 overflow-hidden;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
 }
+
 [data-tab-active="true"] {
-  @apply visible h-auto overflow-visible;
+  visibility: visible;
+  height: auto;
+  overflow: visible;
 }

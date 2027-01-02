@@ -1,69 +1,142 @@
-input {
-  @apply disabled:cursor-not-allowed disabled:opacity-(--app-opacity-disabled);
+input:disabled {
+  cursor: not-allowed;
+  opacity: var(--app-opacity-disabled);
 }
 
 input[type="text"],
 input[type="password"],
 .cbi-input-text,
 .cbi-input {
-  @apply text-text border-hairline bg-control-bg placeholder-text-muted focus:border-brand focus:ring-focus-ring relative w-52.5 max-w-full rounded-2xl border px-3 py-1.5 text-sm font-normal shadow-sm transition-[border-color,box-shadow] duration-150 focus:ring-2 focus:outline-none;
+  position: relative;
+  width: calc(var(--spacing) * 52.5);
+  max-width: 100%;
+  padding: var(--_au-s15) var(--_au-s3);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: calc(1.25 / 0.875);
+  color: var(--text);
+  background-color: var(--control-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 150ms var(--_au-ease-io),
+    box-shadow 150ms var(--_au-ease-io);
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow:
+      0 0 0 2px var(--focus-ring),
+      var(--shadow-sm);
+  }
 
   .table.cbi-section-table & {
-    @apply w-full;
+    width: 100%;
   }
 }
 
 .cbi-input-text {
-  @apply min-w-20 max-md:min-w-14;
+  min-width: calc(var(--spacing) * 20);
+
+  @media (--max-md) {
+    min-width: var(--_au-s14);
+  }
 }
 
 #localtime {
-  @apply min-w-70;
+  min-width: calc(var(--spacing) * 70);
 }
 
 input[type="radio"],
 input[type="checkbox"] {
-  @apply relative mr-3 inline-block h-4 w-4 cursor-pointer appearance-none align-middle disabled:cursor-not-allowed;
+  position: relative;
+  display: inline-block;
+  width: var(--_au-s4);
+  height: var(--_au-s4);
+  margin-right: var(--_au-s3);
+  vertical-align: middle;
+  appearance: none;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
   &::before {
-    @apply border-hairline bg-control-bg absolute top-0 left-0 h-4 w-4 border transition-[background-color,border-color,box-shadow] duration-150 content-[''];
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--_au-s4);
+    height: var(--_au-s4);
+    content: "";
+    background-color: var(--control-bg);
+    border: 1px solid var(--hairline);
+    transition:
+      background-color 150ms var(--_au-ease-io),
+      border-color 150ms var(--_au-ease-io),
+      box-shadow 150ms var(--_au-ease-io);
   }
+
   &::after {
-    @apply bg-on-brand absolute top-0.5 left-0.5 h-3 w-3 opacity-0 transition-opacity duration-150 content-[''];
+    position: absolute;
+    top: var(--_au-s05);
+    left: var(--_au-s05);
+    width: var(--_au-s3);
+    height: var(--_au-s3);
+    content: "";
+    background-color: var(--on-brand);
+    opacity: 0;
+    transition: opacity 150ms var(--_au-ease-io);
   }
+
   &:checked::before {
-    @apply border-brand bg-brand;
+    background-color: var(--brand);
+    border-color: var(--brand);
   }
+
   &:checked::after {
-    @apply opacity-100;
+    opacity: 1;
   }
-  @variant hover {
-    &::before {
-      @apply border-hairline;
-    }
+
+  &:hover::before {
+    border-color: var(--hairline);
   }
+
   &:focus::before {
-    @apply border-brand ring-focus-ring ring-2 outline-none;
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 2px var(--focus-ring);
   }
 }
 
 input[type="radio"] {
   &::before {
-    @apply rounded-full;
+    border-radius: var(--_au-pill);
   }
+
   &::after {
-    @apply [mask:var(--icon-radio)_center/cover_no-repeat];
+    mask: var(--_au-ico-radio) center / cover no-repeat;
   }
 }
 
 input[type="checkbox"] {
   &::before {
-    @apply rounded;
+    border-radius: var(--radius);
   }
+
   &::after {
-    @apply [mask:var(--icon-check)_center/cover_no-repeat];
+    mask: var(--_au-ico-check) center / cover no-repeat;
   }
 }
 
 .cbi-checkbox {
-  @apply relative inline-flex items-center align-middle;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
 }

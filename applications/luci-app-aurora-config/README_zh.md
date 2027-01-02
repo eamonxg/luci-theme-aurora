@@ -1,88 +1,79 @@
-<h4 align="right"><a href="README.md"><strong>English</strong></a> | 简体中文</h4>
-<h1 align="center">LuCI App Aurora Config</h1>
-<p align="center"><strong>Aurora 主题的个性化助手。</strong></p>
-<h4 align="center">🎨 视觉定制 | 📐 界面布局 | 🚀 一键更新</h4>
-<div align="center">
-  <a href="https://openwrt.org"><img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-%E2%89%A523.05-00B5E2?logo=openwrt&logoColor=white"></a>
-  <a href="https://github.com/eamonxg/luci-theme-aurora"><img alt="LuCI Theme Aurora" src="https://img.shields.io/badge/Theme-Aurora-46a3d1?logo=openwrt&logoColor=white"></a>
-  <a href="https://github.com/eamonxg/luci-app-aurora-config/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/eamonxg/luci-app-aurora-config?logo=github&color=4ADE80"></a>
-  <a href="https://github.com/eamonxg/luci-app-aurora-config/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/eamonxg/luci-app-aurora-config/total?color=orange"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue?logo=apache"></a>
-</div>
+<p align="right"><a href="../../README_zh.md">← openwrt-aurora</a> &nbsp;·&nbsp; <a href="README.md">English</a> · <strong>简体中文</strong></p>
+
+<br>
+
+<p align="center">
+  <img src="../../docs/assets/aurora/logo/logo-rounded.png" width="76" alt="Aurora Config">
+</p>
+
+<h2 align="center">luci-app-aurora-config</h2>
+
+<p align="center">
+  <strong>LuCI Theme Aurora 的可视化设计工作台与在线主题商店。</strong><br>
+  实时 OKLCH 配色、多导航布局、字体排版、品牌资源管理与整套主题一键分享。
+</p>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/preview/config/theme-settings-showcase.png" alt="Theme Settings Showcase" width="100%">
+  <a href="https://github.com/eamonxg/openwrt-aurora/releases"><img alt="Version" src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Feamonxg%2Fopenwrt-aurora%2Fmain%2Fapplications%2Fluci-app-aurora-config%2FMakefile&search=PKG_VERSION%3A%3D(%5B0-9.%5D%2B)&replace=v%241&label=version&color=0EA5E9"></a>
+  <a href="https://github.com/eamonxg/openwrt-aurora/releases"><img alt="APK Size" src="https://img.shields.io/badge/apk-95.0%20KiB-10B981"></a>
+  <a href="../../themes/luci-theme-aurora/README_zh.md"><img alt="Requires Aurora" src="https://img.shields.io/badge/Aurora-%E2%89%A5v1.5.0-0EA5E9?logo=openwrt&logoColor=white"></a>
 </div>
 
-## 功能特性
-
-- **专业配色系统**：内置 5 种主题预设（Default、Monochrome、Sage Green、Amber Sand、Sky Blue），并提供浅色/深色独立的实时配色编辑器，派生色彩自动生成。
-- **布局与排版**：在 Mega Menu、下拉菜单、侧边栏三种导航样式间切换；通过滑块微调间距比例、圆角半径与内容最大宽度；并可选择无衬线与等宽字体，字体会自动下载并缓存到路由器。
-- **品牌标识与 PWA**：拖拽上传品牌资源到资源库，再分配 Logo、favicon、Apple Touch / 192×192 / 512×512 应用图标，以及全屏登录背景。生成的 Web 应用清单（manifest）让面板可作为 PWA 安装。
-- **悬浮工具栏**：在悬浮启动器中添加、命名、配图标并拖拽排序快捷方式，快速访问常用页面。
-- **备份与更新**：一键导出、导入或重置整套配置，并直接在界面中更新主题和配置应用，无需使用 CLI 命令行或 SSH。
+<br>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/preview/config/multi-theme-showcase.png" alt="Multi Theme Showcase" width="1200">
+  <img src="../../docs/assets/aurora/preview/config/preview-demo.webp" alt="Aurora Config 工作台与主题商店演示" width="100%">
 </div>
 
-## 兼容性
+## 核心特性
 
-| 组件                  | 要求        | 说明                     |
-| :-------------------- | :---------- | :----------------------- |
-| **LuCI Theme Aurora** | `≥ v1.0.0`  | 旧版本将忽略这些配置。   |
-| **OpenWrt**           | `≥ 23.05`   | 不支持基于 Lua 的 LuCI。 |
+| 能力模块 | 说明 |
+| :--- | :--- |
+| **5 套离线内置预设** | 内置 `Default`、`Monochrome`、`Sage Green`、`Amber Sand`、`Sky Blue` 5 套完整视觉方案，同时涵盖配色、导航形态、圆角、间距与字体。 |
+| **零依赖 OKLCH 调色台** | 内置自研 CSS Color 4 OKLCH 引擎（仅 `15.9 KiB`），浅色/深色独立编辑并自动计算派生色，修改即刻 60 fps 实时预览。 |
+| **多布局与密度调节** | 一键切换**侧边栏**、**Mega Menu**、**下拉菜单**三种导航；滑块实时微调间距比例、圆角大小与页面内容宽度。 |
+| **按需排版与网络字体** | 默认采用零体积系统原生 UI 字体栈；精选网络字体仅在保存时按校验和下载一次，亦支持拖拽上传自定义 `.woff2`。 |
+| **壁纸毛玻璃与品牌库** | 登录页与主界面独立设置壁纸、毛玻璃模糊度与遮罩浓度；拖拽管理 Logo、Favicon 与应用图标并自动生成 PWA 清单。 |
+| **快捷栏与免 SSH 备份** | 拖拽排序右侧悬浮快捷栏；支持一键导出、导入或重置配置（运行时 `/etc/config/aurora` 稀疏存储）。 |
+| **在线主题商店** | 浏览、一键应用或分享整套主题，自定义字体、快捷图标与壁纸随配置打包流转。 |
 
-## 安装预编译包
+## 安装
 
-### 使用 opkg:
+需 **OpenWrt `≥ 23.05`**（`ucode` LuCI），并搭配 [**`luci-theme-aurora`**](../../themes/luci-theme-aurora/README_zh.md) `≥ v1.5.0` 使用。
 
 ```sh
-cd /tmp && uclient-fetch -O luci-app-aurora-config.ipk https://github.com/eamonxg/luci-app-aurora-config/releases/latest/download/luci-app-aurora-config_1.0.0-r20260619_all.ipk && opkg install luci-app-aurora-config.ipk
+# 推荐：通过软件源一键安装（自动适配 opkg / apk）
+wget -qO- https://openwrt.eamonxg.fun/install.sh | sh
+
+# 或手动安装从 GitHub Releases 下载的离线包
+opkg install /tmp/luci-app-aurora-config_*.ipk
+apk add --allow-untrusted /tmp/luci-app-aurora-config-*.apk
 ```
 
-### 使用 apk:
+## 源码编译
+
+生产环境静态资源已预构建并提交至 `htdocs/` 与 `root/`，使用 OpenWrt 源码树或 [SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk) 编译时**无需安装 Node.js**。
 
 ```sh
-cd /tmp && uclient-fetch -O luci-app-aurora-config.apk https://github.com/eamonxg/luci-app-aurora-config/releases/latest/download/luci-app-aurora-config-1.0.0-r20260619.apk && apk add --allow-untrusted luci-app-aurora-config.apk
-```
+# 在 OpenWrt 源码或 SDK 根目录执行
+echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
+./scripts/feeds update -a && ./scripts/feeds install -a
+./scripts/feeds install -p aurora luci-theme-aurora luci-app-aurora-config
 
-## 从源码构建
-
-使用 OpenWrt 构建系统自行编译。主机前置条件见 [Build system setup](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)。产物位于 `bin/packages/<arch>/base/`（例如 `bin/packages/x86_64/base/luci-app-aurora-config_*_all.ipk`），拷贝到路由器后按上文方式安装即可。
-
-### 通过 OpenWrt buildroot
-
-```sh
-# 克隆 OpenWrt——openwrt-24.10 分支构建 .ipk，main 分支构建 .apk
-git clone https://github.com/openwrt/openwrt.git
-cd openwrt
-git checkout openwrt-24.10       # 省略则停留在 main（snapshot → .apk）
-
-# 加入本软件包并安装 feeds（提供 luci-base）
-git clone https://github.com/eamonxg/luci-app-aurora-config.git package/luci-app-aurora-config
-./scripts/feeds update -a
-./scripts/feeds install -a
-
-# 在 menuconfig 中勾选应用：LuCI → Applications → luci-app-aurora-config
-make menuconfig
-
-# 先编译主机工具与工具链，再编译本软件包
-make tools/install -j$(nproc)
-make toolchain/install -j$(nproc)
-make package/luci-app-aurora-config/compile -j$(nproc) V=s
-```
-
-### 通过预编译 SDK（更快）
-
-[OpenWrt SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk) 自带预编译工具链，可省去 `tools/install` / `toolchain/install` 步骤。从 [downloads.openwrt.org](https://downloads.openwrt.org) 下载与目标匹配的 SDK（release SDK 构建 `.ipk`，snapshot SDK 构建 `.apk`）并解压，然后在 SDK 目录中执行：
-
-```sh
-git clone https://github.com/eamonxg/luci-app-aurora-config.git package/luci-app-aurora-config
-./scripts/feeds update -a
-./scripts/feeds install -a
-
-# 在 menuconfig 中勾选应用：LuCI → Applications → luci-app-aurora-config
+# 在 menuconfig 中勾选：LuCI → 3. Applications → luci-app-aurora-config
 make menuconfig
 make package/luci-app-aurora-config/compile -j$(nproc) V=s
 ```
+
+也可不改 `feeds.conf.default`，仅稀疏检出本应用目录至 `package/`：
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eamonxg/openwrt-aurora.git package/aurora
+git -C package/aurora sparse-checkout set applications/luci-app-aurora-config
+```
+
+<br>
+
+<p align="center">
+  <sub><a href="LICENSE">Apache-2.0 协议</a> &nbsp;·&nbsp; <a href="../../README_zh.md#轻量化设计">体积优化基准</a> &nbsp;·&nbsp; <a href="../../README_zh.md">openwrt-aurora</a></sub>
+</p>

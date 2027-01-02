@@ -4,14 +4,26 @@ input[type="submit"],
 input[type="reset"],
 .btn,
 .cbi-button {
-  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium [transition:color_.2s,background-color_.2s,border-color_.2s];
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  transition: var(--_sh-tr2);
 
   &[disabled] {
-    @apply cursor-not-allowed opacity-40;
+    cursor: not-allowed;
+    opacity: 0.4;
   }
 
   .td & {
-    @apply whitespace-nowrap;
+    white-space: nowrap;
   }
 }
 
@@ -23,11 +35,23 @@ input[type="reset"],
 .cbi-button-link,
 .cbi-button-up,
 .cbi-button-down {
-  @apply border-secondary bg-secondary text-secondary-foreground hover:bg-secondary-a80;
+  color: var(--secondary-foreground);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+
+  &:hover {
+    background-color: var(--secondary-a80);
+  }
 }
 
 .drag-handle {
-  @apply border-muted bg-muted text-muted-foreground hover:bg-muted-a80;
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  border-color: var(--muted);
+
+  &:hover {
+    background-color: var(--muted-a80);
+  }
 }
 
 .btn.primary,
@@ -36,18 +60,36 @@ input[type="reset"],
 .cbi-button-reload,
 .cbi-button-add,
 .cbi-button-edit {
-  @apply border-primary bg-primary text-primary-foreground hover:bg-primary-a90;
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+  border-color: var(--primary);
+
+  &:hover {
+    background-color: var(--primary-a90);
+  }
 }
 
 .cbi-button-positive,
 .cbi-button-fieldadd,
 .cbi-button-save {
-  @apply border-primary-a25 bg-primary-a15 text-primary hover:bg-primary-a25;
+  color: var(--primary);
+  background-color: var(--primary-a15);
+  border-color: var(--primary-a25);
+
+  &:hover {
+    background-color: var(--primary-a25);
+  }
 }
 
 .cbi-button-negative,
 .cbi-section-remove .cbi-button,
 .cbi-button-reset,
 .cbi-button-remove {
-  @apply border-destructive bg-destructive text-destructive-fg hover:bg-destructive-a90;
+  color: var(--destructive-fg);
+  background-color: var(--destructive);
+  border-color: var(--destructive);
+
+  &:hover {
+    background-color: var(--destructive-a90);
+  }
 }

@@ -106,7 +106,7 @@ test("compat fixtures keep their geometry", { skip: skipReason ?? false }, async
   const profile = mkdtempSync(join(tmpdir(), "cdp-compat-"));
   const chrome = spawn(
     chromeBin,
-    ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+    ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
      "--no-first-run", "--no-default-browser-check", "--allow-file-access-from-files", "about:blank"],
     { stdio: "ignore" },
   );
@@ -172,9 +172,9 @@ test("compat fixtures keep their geometry", { skip: skipReason ?? false }, async
           });
           await send("Page.navigate", { url: pathToFileURL(join(fixtureDir, file)).href }, sessionId);
           await loaded;
-          // Force the theme font to load before measuring (font-display: swap
-          // would otherwise measure the fallback), then give layout one frame.
-          await evaljs(`document.fonts.load('12px "Lato"').then(() => document.fonts.ready)
+          // If a custom webfont stylesheet exists, wait for it; otherwise wait for system fonts & two layout frames.
+          await evaljs(`(${JSON.stringify(!!fontCss)} ? document.fonts.load('12px "Lato"') : Promise.resolve())
+            .then(() => document.fonts.ready)
             .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))`);
           const fontOk = await evaljs(`!${JSON.stringify(!!fontCss)} || document.fonts.check('12px "Lato"')`);
           assert.ok(fontOk, `${file}: theme font did not load from ${output}/fonts`);
@@ -193,8 +193,12 @@ test("compat fixtures keep their geometry", { skip: skipReason ?? false }, async
     }
   } finally {
     ws.close();
-    chrome.kill();
-    await sleep(200);
-    rmSync(profile, { recursive: true, force: true });
+    if (chrome.exitCode === null) {
+      const exited = new Promise((r) => chrome.once("close", r));
+      chrome.kill();
+      await Promise.race([exited, sleep(2000)]);
+    }
+    await sleep(100);
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });

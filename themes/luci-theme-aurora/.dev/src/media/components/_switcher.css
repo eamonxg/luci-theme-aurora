@@ -1,73 +1,130 @@
 .theme-switcher {
-  @apply bg-surface-sunken relative inline-flex items-center gap-0 rounded-full shadow-sm transition-transform duration-150 max-md:py-0.5;
-  @apply border-hairline border;
+  position: relative;
+  display: inline-flex;
+  gap: 0;
+  align-items: center;
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--_au-pill);
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms var(--_au-ease-io);
+
+  @media (--max-md) {
+    padding-block: var(--_au-s05);
+  }
+
   &::before {
-    @apply bg-surface-overlay absolute top-1 left-1 z-0 h-[calc(100%-0.5rem)] w-[calc(33.333%-0.5rem)] rounded-full shadow-md transition-transform duration-[250ms] content-[''];
+    position: absolute;
+    top: var(--_au-s1);
+    left: var(--_au-s1);
+    z-index: 0;
+    width: calc(33.333% - 0.5rem);
+    height: calc(100% - 0.5rem);
+    content: "";
+    background-color: var(--surface-overlay);
+    border-radius: var(--_au-pill);
+    box-shadow: var(--shadow-md);
+    transition: translate 250ms var(--_au-ease-io);
   }
 
   footer & {
-    @apply max-md:hidden;
+    @media (--max-md) {
+      display: none;
+    }
   }
 
   & .theme-option {
-    @apply relative z-10 flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 transition-transform duration-150 hover:scale-105 active:scale-95;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    gap: var(--_au-s15);
+    align-items: center;
+    justify-content: center;
+    padding: var(--_au-s15) var(--_au-s3);
+    cursor: pointer;
+    border-radius: var(--_au-pill);
+    transition: scale 150ms var(--_au-ease-io);
+
+    &:hover {
+      scale: 1.05;
+    }
+
+    &:active {
+      scale: 0.95;
+    }
 
     & input[type="radio"] {
-      @apply sr-only;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      white-space: nowrap;
+      border-width: 0;
+      clip: rect(0, 0, 0, 0);
     }
 
     & .theme-icon {
-      @apply text-text-muted flex items-center justify-center transition-colors duration-150;
+      display: inline-block;
+      width: var(--_au-s4);
+      height: var(--_au-s4);
+      color: var(--text-muted);
+      background-color: currentColor;
+      transition:
+        color 150ms var(--_au-ease-io),
+        scale 150ms var(--_au-ease-io);
+    }
 
-      & svg {
-        @apply size-4 transition-transform duration-150;
-      }
+    &[data-theme="device"] .theme-icon {
+      mask: var(--_au-ico-theme-device) center / contain no-repeat;
+    }
+
+    &[data-theme="light"] .theme-icon {
+      mask: var(--_au-ico-theme-light) center / contain no-repeat;
+    }
+
+    &[data-theme="dark"] .theme-icon {
+      mask: var(--_au-ico-theme-dark) center / contain no-repeat;
     }
 
     & .theme-label {
-      @apply text-text-muted hidden text-xs font-medium transition-colors duration-150;
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: calc(1 / 0.75);
+      color: var(--text-muted);
+      transition: var(--_au-tr-c);
     }
 
     &.active {
       & .theme-icon {
-        @apply text-text;
-
-        & svg {
-          @apply scale-110;
-        }
+        color: var(--text);
+        scale: 1.1;
       }
 
       & .theme-label {
-        @apply text-text;
+        color: var(--text);
       }
     }
 
     &:hover:not(.active) {
-      & .theme-icon {
-        @apply text-text;
-      }
-
+      & .theme-icon,
       & .theme-label {
-        @apply text-text;
+        color: var(--text);
       }
     }
   }
 
-  &:has(.theme-option[data-theme="device"].active) {
-    &::before {
-      @apply translate-x-0;
-    }
+  &:has(.theme-option[data-theme="device"].active)::before {
+    translate: 0 0;
   }
 
-  &:has(.theme-option[data-theme="light"].active) {
-    &::before {
-      @apply translate-x-[calc(100%+0.5rem)];
-    }
+  &:has(.theme-option[data-theme="light"].active)::before {
+    translate: calc(100% + 0.5rem) 0;
   }
 
-  &:has(.theme-option[data-theme="dark"].active) {
-    &::before {
-      @apply translate-x-[calc(200%+1rem)];
-    }
+  &:has(.theme-option[data-theme="dark"].active)::before {
+    translate: calc(200% + 1rem) 0;
   }
 }

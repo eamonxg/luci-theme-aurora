@@ -9,4 +9,5 @@ const cfg = (await import(pathToFileURL(resolve(process.cwd(), "luci-theme.confi
 const root = resolve(process.cwd(), "..");
 await rm(resolve(root, `htdocs/luci-static/${cfg.name}`), { recursive: true, force: true });
 await rm(resolve(root, "htdocs/luci-static/resources"), { recursive: true, force: true });
+await rm(resolve(root, `ucode/template/themes/${cfg.name}`), { recursive: true, force: true });
 console.log(`Cleaned build output (${cfg.name}).`);

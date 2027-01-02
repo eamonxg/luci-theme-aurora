@@ -1,84 +1,177 @@
 .label {
-  @apply bg-surface-sunken text-text rounded-full px-3 py-1 text-xs font-bold uppercase;
+  padding: var(--_au-s1) var(--_au-s3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: calc(1 / 0.75);
+  color: var(--text);
+  text-transform: uppercase;
+  background-color: var(--surface-sunken);
+  border-radius: var(--_au-pill);
 
   &.important {
-    @apply bg-info-surface text-info;
+    color: var(--info);
+    background-color: var(--info-surface);
   }
 
   &.warning {
-    @apply bg-danger-surface text-danger;
+    color: var(--danger);
+    background-color: var(--danger-surface);
   }
 
   &.success {
-    @apply bg-success-surface text-success;
+    color: var(--success);
+    background-color: var(--success-surface);
   }
 
   &.notice {
-    @apply bg-warning-surface text-warning;
+    color: var(--warning);
+    background-color: var(--warning-surface);
   }
 }
 
 .zonebadge {
-  @apply border-hairline bg-surface-sunken text-text inline-flex items-center gap-1.5 overflow-visible rounded-lg border px-2 py-1 align-middle text-sm leading-normal font-semibold max-md:gap-1 max-md:px-1.5 max-md:text-xs;
+  display: inline-flex;
+  gap: var(--_au-s15);
+  align-items: center;
+  padding: var(--_au-s1) var(--_au-s2);
+  overflow: visible;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+  color: var(--text);
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+
+  @media (--max-md) {
+    gap: var(--_au-s1);
+    padding-inline: var(--_au-s15);
+    font-size: 0.75rem;
+  }
 
   &[style*="--zone-color-rgb"] {
-    @apply border-transparent bg-[rgb(var(--zone-color-rgb),.7)]!;
+    background-color: rgb(var(--zone-color-rgb), 0.7) !important;
+    border-color: transparent;
 
     & em {
-      @apply text-text;
+      color: var(--text);
     }
   }
 
   &.zonebadge-empty {
-    @apply text-text-muted border-dashed bg-transparent font-normal italic;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-muted);
+    background-color: transparent;
+    border-style: dashed;
   }
 
-  /* Bare zone-colour swatch: the interface overview / tooltip renders a
-     label-less `.zonebadge` as a colour chip prefixing an `.ifacebadge`. The
-     tag redesign's horizontal padding is meant for text labels, so keep the
-     label-less swatch a compact pill instead of a wide block. */
   .ifacebadge > & {
-    @apply rounded-full px-1 py-0.5;
+    padding: var(--_au-s05) var(--_au-s1);
+    border-radius: var(--_au-pill);
   }
 
   .cbi-dropdown & {
-    @apply px-1.5 py-0.5;
+    padding: var(--_au-s05) var(--_au-s15);
   }
 }
 
 .ifacebadge {
-  @apply border-hairline bg-surface-sunken text-text hover:border-hairline hover:bg-surface-sunken inline-flex cursor-default flex-nowrap items-center gap-2 rounded-2xl border px-3 py-2 text-sm font-normal shadow-sm transition-[box-shadow,border-color,background-color] duration-150 hover:shadow-md max-md:gap-1.5 max-md:px-2.5 max-md:py-1.5 max-md:text-xs;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: var(--_au-s2);
+  align-items: center;
+  padding: var(--_au-s2) var(--_au-s3);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: calc(1.25 / 0.875);
+  color: var(--text);
+  cursor: default;
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 150ms var(--_au-ease-io),
+    border-color 150ms var(--_au-ease-io),
+    background-color 150ms var(--_au-ease-io);
+
+  &:hover {
+    background-color: var(--surface-sunken);
+    border-color: var(--hairline);
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (--max-md) {
+    gap: var(--_au-s15);
+    padding: var(--_au-s15) var(--_au-s25);
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+  }
 
   .zonebadge > & {
-    @apply rounded-2xl px-1.5 py-0;
+    padding: 0 var(--_au-s15);
+    border-radius: var(--radius-2xl);
+
     & img {
-      @apply mr-1 w-4;
+      width: var(--_au-s4);
+      margin-right: var(--_au-s1);
     }
   }
 
   .cbi-dropdown & {
-    @apply gap-1 rounded-lg px-1.5 py-0.5 shadow-none hover:shadow-none;
+    gap: var(--_au-s1);
+    padding: var(--_au-s05) var(--_au-s15);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+
+    &:hover {
+      box-shadow: none;
+    }
+
     & img {
-      @apply mr-1 w-4;
+      width: var(--_au-s4);
+      margin-right: var(--_au-s1);
     }
   }
 
   & > img,
   & > .cbi-tooltip-container > img {
-    @apply w-5 shrink-0 self-center max-md:w-4;
+    flex-shrink: 0;
+    align-self: center;
+    width: var(--_au-s5);
+
+    @media (--max-md) {
+      width: var(--_au-s4);
+    }
   }
 
-  & > span {
-    & > .nowrap {
-      @apply mb-1.5 inline-block text-sm max-md:text-xs;
+  & > span > .nowrap {
+    display: inline-block;
+    margin-bottom: var(--_au-s15);
+    font-size: 0.875rem;
+    line-height: calc(1.25 / 0.875);
+
+    @media (--max-md) {
+      font-size: 0.75rem;
+      line-height: calc(1 / 0.75);
     }
   }
 
   &.ifacebadge-active {
-    @apply border-brand font-semibold;
+    font-weight: 600;
+    border-color: var(--brand);
   }
 
   &.large {
-    @apply min-w-[200px] flex-1 px-4 py-3 max-md:min-w-[180px] max-md:px-3 max-md:py-2.5;
+    flex: 1;
+    min-width: 200px;
+    padding: var(--_au-s3) var(--_au-s4);
+
+    @media (--max-md) {
+      min-width: 180px;
+      padding: var(--_au-s25) var(--_au-s3);
+    }
   }
 }

@@ -1,13 +1,18 @@
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    @apply transition-none! animate-none!;
+    transition: none !important;
+    animation: none !important;
   }
 
-  /* Loading indicators communicate in-progress state, not decoration —
-     keep them spinning so the page doesn't read as frozen. */
   .spinning::before {
-    @apply animate-spin!;
+    animation: spin 1s linear infinite !important;
   }
 }

@@ -284,7 +284,7 @@ const loadMenuModule = ({
 
 // header.ut's crumb renderer (shared with menu-aurora.js), on a fake document.
 const loadHeaderCrumb = (elements) => {
-  const fn = header.match(/function auroraCrumb\(\) \{[\s\S]*?\n\t\t\t\}/)?.[0];
+  const fn = header.match(/function auroraCrumb\(\)\s*\{[\s\S]*?\n\s*\}/)?.[0];
 
   assert.ok(fn, "header.ut must define auroraCrumb()");
 

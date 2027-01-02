@@ -56,9 +56,9 @@
         /* Inline info tables (e.g. DNS): strip card decoration, restore table layout */
         & .table:not(.assoclist) {
           margin-bottom: 0;
-          border-radius: 0;
-          border: 0;
           background: transparent;
+          border: 0;
+          border-radius: 0;
           box-shadow: none;
 
           & tr {
@@ -68,14 +68,14 @@
 
             @media (width < 48rem) {
               display: table-row;
-              border: 0;
               padding: 0;
+              border: 0;
             }
           }
 
           & td {
-            border: 0;
             padding: 0.125rem 0;
+            border: 0;
 
             @media (width < 48rem) {
               display: table-cell;
@@ -91,13 +91,13 @@
       }
 
       .title h3 {
+        padding-bottom: 1rem;
         color: var(--text);
         border: 0;
-        padding-bottom: 1rem;
 
         @media (width < 48rem) {
-          margin-inline: 0;
           padding-bottom: 0.5rem;
+          margin-inline: 0;
         }
       }
 

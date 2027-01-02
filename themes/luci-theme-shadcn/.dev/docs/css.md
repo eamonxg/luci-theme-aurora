@@ -1,28 +1,32 @@
 # CSS conventions
 
-Style with TailwindCSS v4 `@apply`, using CSS Nesting (`&:hover`, `&[disabled]`, `.parent &`, etc.) for scoped selectors — this is the dominant pattern across every component file. Fall back to raw CSS declarations only when `@apply` can't express the rule: custom properties, `@keyframes`/`animation`/`filter`, `clip-path`, `backdrop-filter`, and inline SVG data-URI backgrounds. The single deliberate exception is `patches/*.css`, plain CSS by design — see [patches.md](patches.md).
+Author pure modern CSS using native CSS Nesting (`&:hover`, `&[disabled]`, `& .child`), shared `@custom-media` breakpoints, and flat OKLCH custom properties. Tailwind CSS (`@apply`, `@theme`, `--tw-*`) is completely prohibited and enforced by root `stylelint.config.mjs` (`stylelint-config-recess-order`) and `verifyCssOutput`.
 
-## Import order
+## Cascade & `@layer` order
 
-`main.css` import order is meaningful (later imports win the cascade): `_tokens.css` → `_base.css` → `_layout.css` → `components/_*.css` → `_utilities.css` → `_shared.css`. New component styles get their own `components/_name.css`, imported before `_utilities.css`. Third-party app patches are **not** bundled into `main.css` — they load on demand per page.
+`main.css` declares `@layer reset, tokens, base;` at the top:
 
-Built CSS keeps Tailwind's native `@layer` structure. Theme partials (`_base.css`, `components/*`, `_utilities.css`, …) are plain unlayered CSS — organization comes from the file split, never wrap rules in `@layer`. Unlayered partials outrank Tailwind's layered base/utilities regardless of specificity; the OKLCH tokens already gate browsers to ones with `@layer` support.
+1. `@eamonxg/luci-theme-devkit/css/_media.css` (`@custom-media` queries)
+2. `@eamonxg/luci-theme-devkit/css/_reset.css` (`@layer reset`)
+3. `@eamonxg/luci-theme-tokens/dist/shadcn/tokens.css` (`layer(tokens)`)
+4. `./_base.css` (`layer(base)`)
+5. Unlayered partials in strict cascade order: `_layout.css` → `components/_*.css` → `_utilities.css` → `_shared.css` → `_reduced-motion.css`.
 
-## Tokens
+Keep `_layout.css`, `components/*`, and `_utilities.css` **unlayered** so theme rules naturally outrank layered resets/defaults and expose top-level rules (such as `.cbi-progressbar`) to third-party LuCI apps inspecting `sheet.cssRules`.
 
-- **Token source**: the engine and resolver (operators, `createResolver`, CSS emission helpers) come from `@eamonxg/luci-theme-tokens` (`/engine`, `/emit`); this repo only keeps `tokens/spec.js` (derivations, baked-alpha variants) + `tokens/defaults.js` (input colors). Edit those, then run `pnpm gen:tokens`. Do not edit generated `src/media/_tokens.css` directly.
-- **`_tokens.css`**: generated flat OKLCH custom properties for light and dark modes plus the shared `@theme inline` mapping. It is imported by both `main.css` and `login.css`; runtime token-based `color-mix()` and relative `oklch(from …)` are prohibited.
-- **`login.css`**: separate Vite build entry for the login page; it does **not** import `main.css`, but re-imports the generated `_tokens.css`.
+## Tokens & private variables
 
-## Dark mode
+- **Token source**: `packages/tokens/shadcn/{defaults,spec,structure,index}.js` in `@eamonxg/luci-theme-tokens`. Run `pnpm --filter @eamonxg/luci-theme-tokens build` after editing tokens.
+- **Flat OKLCH**: All color and baked-alpha tokens compile to static `oklch()` literals; runtime token-based `color-mix()` and relative `oklch(from …)` are rejected by `scripts/check-built-css.js`.
+- **Private `--_sh-*` variables**: Theme-internal repeated values (`--_sh-tr`, `--_sh-tr2`, `--_sh-lh`) use the `--_sh-` prefix and are AST-mangled to short `--_a` identifiers by LightningCSS while public tokens remain untouched.
+- **`login.css`**: Separate Vite build entry for `sysauth.ut`; unreferenced admin-only tokens are automatically pruned at build time.
 
-`@custom-variant dark` keyed on `[data-darkmode=true]`, set by an inline script in `header.ut` before paint (reads `localStorage['shadcn.theme']`) to avoid a flash of the wrong theme.
+## Dark mode & responsive breakpoints
 
-## Responsive breakpoints
-
-Use Tailwind's standard breakpoint modifiers (primarily `max-md:` for mobile and `md:` for desktop/tablet) rather than ad-hoc raw media queries (e.g. `@media (max-width: 900px)`). This keeps the mobile/desktop layout boundary consistent across all components.
+- Dark mode overrides live under `[data-darkmode="true"]`, set synchronously before first paint by `header.ut` (`localStorage['shadcn.theme']`).
+- Use `@media (--max-md)` (`width < 48rem`) and `@media (--md)` (`width >= 48rem`) instead of ad-hoc pixel media queries.
 
 ## Icons, two sources
 
-- `.dev/src/assets/icons/` (Lucide SVGs) are referenced from CSS via the `@assets` alias as `mask-image`/`mask`, so they inherit `currentColor`.
-- `.dev/public/shadcn/icons/` are SVGs referenced directly via `<img>`/JS (sidebar, menu, login, theme toggle) and copied verbatim to `htdocs/luci-static/shadcn/icons/`.
+- `.dev/src/assets/icons/` (Lucide SVGs) are referenced from CSS via `@assets/icons/*.svg` as `mask-image`/`mask` (`currentColor`), compacted and deduplicated by `compactSvgDataUris`.
+- `.dev/public/shadcn/icons/` are SVGs referenced directly via `<img>`/JS (`menu-shadcn.js`, `sidebar-shadcn.js`, `header.ut`, `sysauth.ut`) and copied to `htdocs/luci-static/shadcn/icons/`.

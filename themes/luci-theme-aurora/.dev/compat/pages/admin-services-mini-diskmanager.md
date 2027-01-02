@@ -23,3 +23,13 @@
 - verified: headless Chrome, fixture at 1280 — table 1152.7 → 1142.1px, cell content 114.9 → 113.4px against a 114.3px line (fits → wraps); `pnpm test` compat fails without the pin and passes with it
 - fixture: fixtures/admin-services-mini-diskmanager-minidiskmanager--partition-table.html
 - issue: — · mirror: shadcn 50c53a9 · status: active
+
+## partition-table-system-font — compact horizontal padding for fixed-layout tables under System UI
+
+- page: admin-services-mini-diskmanager-minidiskmanager · Services → Disk Manager
+- package: luci-app-mini-diskmanager (4IceG/luci-app-mini-diskmanager)
+- dom: `table.table[style*="table-layout:fixed"] :is(th, .th, td, .td)`
+- symptom: after removing bundled Lato in v2.0.0 (`System UI` / SF Pro Text at 12px), `0BOOTCONFIG` + swatch measured ~1px wider than the 114.9px cell under 12px horizontal cell padding
+- fix: `components/_table.css` `&[style*="table-layout:fixed"]` sets `@media (--md) { padding-inline: var(--_au-s2) }` (8px horizontal cell padding on desktop fixed-layout tables), giving +8px headroom per column without affecting normal auto-layout LuCI tables
+- verified: `pnpm test` (`compat.test.js` #65 at 1280 & 390) + `verify-computed-styles.mjs`
+- status: active

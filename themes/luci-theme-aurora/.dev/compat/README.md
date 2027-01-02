@@ -85,7 +85,7 @@ events, not dispatch synthetic completion events or remove failed nodes.
 A check may carry its own `"viewports": [...]` (a mobile card layout wraps on
 purpose). Capture the DOM from a device running this theme (`.dev/mocks/`
 snapshot, DevTools `copy(el.outerHTML)`, or the probe script in
-`.claude/skills/luci-dom-compat/scripts/`), strip it down, and confirm the
+`.agents/skills/luci-dom-compat/scripts/`), strip it down, and confirm the
 check fails against the pre-fix CSS before committing it.
 
 ## Running

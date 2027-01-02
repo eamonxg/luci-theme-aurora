@@ -16,15 +16,14 @@ This guide covers the complete development workflow for the Aurora theme, from e
 ### 1. Clone and Install
 
 ```bash
-# Clone the repository
-git clone git@github.com:eamonxg/luci-theme-aurora.git
-cd luci-theme-aurora/.dev/
-
-# Enable Corepack to manage pnpm version
+# Clone the monorepo and install workspace dependencies
+git clone git@github.com:eamonxg/openwrt-aurora.git
+cd openwrt-aurora
 corepack enable && corepack prepare
-
-# Install dependencies
 pnpm install
+
+# Enter the Aurora theme dev workspace
+cd themes/luci-theme-aurora/.dev/
 ```
 
 ### 2. Configure Environment
@@ -214,19 +213,19 @@ Style a third-party app's page — write or adjust its `patches/*.css`, or check
 
 ### Design Tokens
 
-There is no local `_tokens.css` and no generation step: `main.css`/`login.css` `@import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css"` directly, resolved straight out of `node_modules` at build time. The source of truth lives in the standalone [`@eamonxg/luci-theme-tokens`](https://github.com/eamonxg/luci-theme-tokens) npm package, consumed here as a devDependency:
+There is no local `_tokens.css` and no theme-local generation step: `main.css`/`login.css` `@import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css"` directly, resolved from the workspace package [`packages/tokens`](../../../packages/tokens) (`workspace:*`):
 
 - **`aurora/defaults.js`** — the 10 editable input colors (`bg`, `surface`, `text`, `brand`, `on_brand`, `link`, `info`, `warning`, `success`, `danger`) for light and dark mode, as OKLCH strings.
 - **`aurora/spec.js`** — `DERIVATIONS` (how every other token — `text_muted`, `surface_sunken`, `hairline`, `brand_hover`, `brand_subtle`, `focus_ring`, `progress_start`/`progress_end`, `*_surface`, `scrim`, `mega_menu_bg`, …) is computed from the inputs via `mix`/`shade`/`set`/`alpha`/`const` operators, and `FIXED` (mode-specific literals such as shadows that bypass derivation).
-- **`engine.js`** — the OKLCH/OKLAB color math behind those operators, via [colorjs.io](https://colorjs.io/).
+- **`color-core.js` / `engine.js`** — the zero-dependency CSS Color 4 OKLCH/OKLab color math behind those operators.
 - **`resolve.js`** — `createResolver` walks a `DERIVATIONS` spec and returns a flat `{token: oklchString}` map with no `color-mix()`/`var()` left in it; `aurora/index.js` pre-binds this to Aurora's own spec as `resolveMode(mode)`, exported from the package's `/aurora` entry point.
-- **`dist/aurora/tokens.css`** — built by the package's own `build.mjs` (its `prepublishOnly`) and shipped in the published tarball; nothing in this repo regenerates it.
+- **`dist/aurora/tokens.css`** — built by `packages/tokens/build.mjs` (`pnpm build` at the workspace root runs `pnpm build:tokens` first).
 
 **Changing a color:**
 
-1. Edit `aurora/spec.js`/`aurora/defaults.js` in the [`luci-theme-tokens`](https://github.com/eamonxg/luci-theme-tokens) repo (derivation rules, fixed literals, base input colors), tag a release so CI tests, builds `dist/`, and publishes the package, then bump the `@eamonxg/luci-theme-tokens` devDependency version here and run `pnpm install`. For unreleased iteration against a local checkout, run `pnpm link ../../luci-theme-tokens` from `.dev` instead of bumping/publishing.
-2. Run `pnpm build` — Vite resolves `@eamonxg/luci-theme-tokens/dist/aurora/tokens.css` straight from `node_modules`, so a version bump (or `pnpm link`) is all a color change needs on this side.
-3. Run `pnpm test` to check the color-math and derived-token invariants (`tests/resolve.test.js`, `tests/surfaces.test.js`, both importing `resolveMode` from `@eamonxg/luci-theme-tokens/aurora`) — e.g. hue families, lightness ordering between `bg`/`surface_sunken`/`surface`, and translucency of menu backgrounds.
+1. Edit `packages/tokens/aurora/spec.js` or `packages/tokens/aurora/defaults.js` directly in this monorepo.
+2. Run `pnpm build` from the repository root — this rebuilds `packages/tokens/dist/` and recompiles both themes and `luci-app-aurora-config` against the updated workspace output.
+3. Run `pnpm test` to check the color-math and derived-token invariants (`tests/resolve.test.js`, `tests/surfaces.test.js`, both importing `resolveMode` from `@eamonxg/luci-theme-tokens/aurora`).
 
 **Runtime overrides from UCI:** `header.ut` reads `uci get_all aurora.theme` on each render and re-emits stored tokens as CSS custom-property overrides in an inline `<style>` after `main.css`. Keys are namespaced by prefix — `light_*` and `struct_*` land in `:root`, `dark_*` in `[data-darkmode="true"]` — with the prefix stripped and `_` mapped to `-` (e.g. `light_surface_sunken` → `--surface-sunken`). The template flattens all keys in a single pass into two pre-joined declaration strings (rather than per-key template loops), which halves the iteration work and keeps the emitted `<style>` compact. This is the hook `luci-app-aurora-config` writes through.
 
@@ -383,13 +382,10 @@ luci-theme-aurora/
 
 ## Tools and Technologies
 
-- **[Tailwind CSS v4](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[Vite](https://vitejs.dev/)** - Build tool and development server
-- **[pnpm](https://pnpm.io/)** - Fast, disk space efficient package manager
-- **[lightningcss](https://lightningcss.dev/)** - CSS minifier
-- **[colorjs.io](https://colorjs.io/)** - OKLCH/OKLAB color math for design token generation (used by [`@eamonxg/luci-theme-tokens`](https://github.com/eamonxg/luci-theme-tokens))
-- **[Terser](https://terser.org/)** - JavaScript minifier
-- **[Prettier](https://prettier.io/)** - Code formatter
-- **[prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss)** - Tailwind class sorting
-- **[tw-animate-css](https://github.com/Wombosvideo/tw-animate-css)** - Animation utilities for Tailwind CSS
-- **[tailwind-scrollbar](https://github.com/adoxography/tailwind-scrollbar)** - Custom scrollbar styling plugin
+- **[Vite](https://vite.dev/)** - Build tool and router proxy dev server
+- **[pnpm](https://pnpm.io/)** - Workspace package manager
+- **[LightningCSS](https://lightningcss.dev/)** - Native CSS bundler, nesting & `@custom-media` lowering, and minifier
+- **`@eamonxg/luci-theme-tokens`** (`packages/tokens`) - Zero-dependency OKLCH/OKLab color math and design token engine
+- **`@eamonxg/luci-theme-devkit`** (`packages/devkit`) - Shared build pipeline, AST custom-property mangler, and client runtime modules
+- **[Terser](https://terser.org/)** & **[esbuild](https://esbuild.github.io/)** - JavaScript bundling and minification
+- **[Stylelint](https://stylelint.io/)** & **[Prettier](https://prettier.io/)** - CSS lint guardrails and formatting

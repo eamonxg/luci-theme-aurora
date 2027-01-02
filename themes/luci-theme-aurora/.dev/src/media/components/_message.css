@@ -1,33 +1,57 @@
 .alert-message {
-  /* Radius matches `.cbi-section` (16px): the alert sits in the content layer,
-     same width and edge alignment as the sections it stacks above. The larger
-     radii in this theme belong to overlays (24px) and pills (32px). */
-  @apply bg-surface-sunken text-text border-hairline mb-4 rounded-2xl border p-6 max-md:mx-0 max-md:mb-3 max-md:p-4;
+  padding: var(--_au-s6);
+  margin-bottom: var(--_au-s4);
+  color: var(--text);
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
+
+  @media (--max-md) {
+    padding: var(--_au-s4);
+    margin-inline: 0;
+    margin-bottom: var(--_au-s3);
+  }
 
   .modal & {
-    @apply mb-0;
+    margin-bottom: 0;
   }
 
   .login-shell & {
-    @apply mb-0 px-2 py-2.5 text-center text-base max-md:px-0.5;
+    padding: var(--_au-s25) var(--_au-s2);
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+
+    @media (--max-md) {
+      padding-inline: var(--_au-s05);
+    }
   }
 
   &.success {
-    @apply border-hairline bg-success-surface text-success;
+    color: var(--success);
+    background-color: var(--success-surface);
+    border-color: var(--hairline);
   }
 
   &.info {
-    @apply border-hairline bg-info-surface text-info;
+    color: var(--info);
+    background-color: var(--info-surface);
+    border-color: var(--hairline);
   }
 
   &.warning,
   &.notice {
-    @apply border-hairline bg-warning-surface text-warning;
+    color: var(--warning);
+    background-color: var(--warning-surface);
+    border-color: var(--hairline);
   }
 
   &.error,
   &.danger {
-    @apply border-hairline bg-danger-surface text-danger;
+    color: var(--danger);
+    background-color: var(--danger-surface);
+    border-color: var(--hairline);
   }
 
   h4,
@@ -36,18 +60,34 @@
   ul,
   li,
   p {
-    @apply border-0 bg-transparent text-inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 0;
   }
 
   & h4 {
-    @apply mb-2 text-lg font-semibold max-md:mb-1.5 max-md:text-base;
+    margin-bottom: var(--_au-s2);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: calc(1.75 / 1.125);
+
+    @media (--max-md) {
+      margin-bottom: var(--_au-s15);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
   }
 
   & p {
-    @apply text-sm leading-relaxed max-md:text-sm;
+    font-size: 0.875rem;
+    line-height: 1.625;
   }
 
   & .right {
-    @apply mt-4 max-md:mt-3;
+    margin-top: var(--_au-s4);
+
+    @media (--max-md) {
+      margin-top: var(--_au-s3);
+    }
   }
 }

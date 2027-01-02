@@ -1,1091 +1,2073 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2737
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3914
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "%d downloads"
+msgstr "다운로드 %d회"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3544
+msgid "%d included, %s"
+msgstr "%d개 포함됨, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3183
+msgid "%d need an update"
+msgstr "%d개 업데이트 필요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3180
+msgid "%d need an update before %s"
+msgstr "%d개를 %s 전에 업데이트해야 함"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3188
+msgid "%d not listed for updated routers"
+msgstr "%d개가 업데이트된 라우터에 표시되지 않음"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3554
+msgid "%d not shared — only PNG and SVG under %s travel with a theme"
+msgstr "%d개는 공유되지 않음 — %s 미만의 PNG와 SVG만 테마와 함께 전달됩니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2345
+msgid "%d of your shared themes are not listed for updated routers"
+msgstr "공유한 테마 중 %d개가 업데이트된 라우터에 표시되지 않습니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2357
+msgid "%d of your shared themes need an update"
+msgstr "공유한 테마 중 %d개는 업데이트가 필요합니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3528
+msgid "%d shortcuts"
+msgstr "바로가기 %d개"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2788
+msgid "%s available"
+msgstr "%s 사용 가능"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3938
 msgid "(No icons uploaded)"
 msgstr "(업로드된 아이콘 없음)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2570
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3836
 msgid "(None)"
 msgstr "(없음)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2594
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:753
+msgid "(disabled)"
+msgstr "(사용 안 함)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3913
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "1 download"
+msgstr "다운로드 1회"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3182
+msgid "1 needs an update"
+msgstr "1개 업데이트 필요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3179
+msgid "1 needs an update before %s"
+msgstr "1개를 %s 전에 업데이트해야 함"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3187
+msgid "1 not listed for updated routers"
+msgstr "1개가 업데이트된 라우터에 표시되지 않음"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2344
+msgid "1 of your shared themes is not listed for updated routers"
+msgstr "공유한 테마 중 1개가 업데이트된 라우터에 표시되지 않습니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2356
+msgid "1 of your shared themes needs an update"
+msgstr "공유한 테마 중 1개는 업데이트가 필요합니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3527
+msgid "1 shortcut"
+msgstr "바로가기 1개"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3860
 msgid "192×192 icon for the installable web app manifest."
 msgstr "설치 가능한 웹 앱 매니페스트용 192×192 아이콘."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2600
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3866
 msgid "512×512 icon for the installable web app manifest."
 msgstr "설치 가능한 웹 앱 매니페스트용 512×512 아이콘."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:175
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:229
 msgid "Accent for errors, destructive controls, and critical states."
 msgstr "오류, 파괴적인 제어 요소 및 심각한 상태를 위한 강조색."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:156
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:214
 msgid "Accent for informational alerts, labels, and tooltips."
 msgstr "정보 알림, 레이블 및 툴팁을 위한 강조색."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:197
 msgid "Accent for primary buttons, active navigation, and selected states."
 msgstr "기본 버튼, 활성화된 탐색 및 선택된 상태를 위한 강조색."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:168
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:224
 msgid "Accent for successful operations and healthy status."
 msgstr "성공적인 작업 및 정상 상태를 위한 강조색."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:219
 msgid "Accent for warnings, notices, and validation messages."
 msgstr "경고, 주의 사항 및 유효성 검사 메시지를 위한 강조색."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:361
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:382
 msgid "Accents for notifications, validation, and status feedback."
 msgstr "알림, 유효성 검사 및 상태 피드백을 위한 강조색."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2528
-msgid "Actions"
-msgstr "작업"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2481
+msgid "Add"
+msgstr "추가"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2708
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3909
 msgid "Add shortcuts, assign icons, and drag rows to reorder them."
-msgstr ""
-"바로가기를 추가하고, 아이콘을 지정하고, 행을 드래그하여 순서를 변경합니다."
+msgstr "바로가기를 추가하고, 아이콘을 지정하고, 행을 드래그하여 순서를 변경합니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1537
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2321
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2422
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2470
+msgid "Add the Aurora update source"
+msgstr "Aurora 업데이트 소스 추가"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2331
+msgid "Add update source"
+msgstr "업데이트 소스 추가"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2423
+msgid "Adding the update source…"
+msgstr "업데이트 소스를 추가하는 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2474
+msgid "Afterwards you can upgrade Aurora in System → Software, like any other OpenWrt package."
+msgstr "그 후에는 다른 OpenWrt 패키지와 마찬가지로 시스템 → 소프트웨어에서 Aurora를 업그레이드할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2606
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4058
+msgid "All"
+msgstr "전체"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:169
 msgid "Amber Sand"
 msgstr "호박색 모래"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2592
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:946
+msgid "Anonymous"
+msgstr "익명"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4023
+msgid "Anyone who applies this gets all of it. You can update or remove it later."
+msgstr "이것을 적용하는 사람은 전부 그대로 받습니다. 나중에 업데이트하거나 삭제할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:383
+msgid "App Icon"
+msgstr "앱 아이콘"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3858
 msgid "App Icon 192×192"
 msgstr "앱 아이콘 192×192"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2598
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3864
 msgid "App Icon 512×512"
 msgstr "앱 아이콘 512×512"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2586
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3852
 msgid "Apple Touch Icon"
 msgstr "Apple 터치 아이콘"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1665
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1671
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1742
+msgid "Applied."
+msgstr "적용되었습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1195
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1210
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1720
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1855
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1942
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2001
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2216
 msgid "Apply"
 msgstr "적용"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1614
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1618
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1788
+msgid "Apply Configuration"
+msgstr "구성 적용"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1696
+msgid "Apply My Configuration"
+msgstr "내 설정 적용"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1821
 msgid "Apply Preset"
 msgstr "프리셋 적용"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1655
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1847
 msgid "Apply failed: %s"
 msgstr "적용 실패: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1623
-msgid ""
-"Apply the '%s' preset now? It is saved immediately and the page reloads. "
-"Presets set the light and dark colors only — layout, typography, branding, "
-"navigation, and toolbar are left unchanged."
-msgstr ""
-"지금 '%s' 프리셋을 적용하시겠습니까? 즉시 저장되고 페이지가 새로고침됩니다. "
-"프리셋은 라이트 및 다크 색상만 설정하며, 레이아웃, 타이포그래피, 브랜딩, 탐"
-"색 및 툴바는 변경되지 않습니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1208
+msgid "Apply it anyway? Your current settings are backed up first."
+msgstr "그래도 적용할까요? 현재 설정은 먼저 백업됩니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1635
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1825
+msgid "Apply the '%s' preset now? It is saved immediately and the page reloads. A preset carries a whole look — colors, navigation, spacing, corner radius, content width, fonts and shortcuts. Whatever the theme you are wearing now brought with it is replaced; images you uploaded yourself stay as they are."
+msgstr "'%s' 프리셋을 지금 적용할까요? 즉시 저장되고 페이지가 새로 고쳐집니다. 프리셋은 색상, 내비게이션, 간격, 모서리 반경, 콘텐츠 너비, 글꼴, 바로가기까지 외형 한 벌을 통째로 가져옵니다. 지금 적용된 테마가 가져온 것은 모두 교체되며, 직접 업로드한 이미지는 그대로 유지됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1191
+msgid "Apply this configuration now? Your current settings are backed up first."
+msgstr "이 구성을 지금 적용할까요? 현재 설정은 먼저 백업됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1705
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1766
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1798
+msgid "Applying"
+msgstr "적용 중"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1831
 msgid "Applying preset..."
 msgstr "프리셋 적용 중..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1634
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1785
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1933
+msgid "Applying replaces the shortcuts above and removes the logo, icons and backgrounds the current theme brought with it. Images you uploaded yourself stay as they are."
+msgstr "적용하면 위 바로가기가 교체되고 현재 테마가 가져온 로고, 아이콘, 배경이 제거됩니다. 직접 업로드한 이미지는 그대로 유지됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1767
+msgid "Applying this configuration…"
+msgstr "구성을 적용하는 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1076
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1732
+msgid "Applying timed out. Please try again."
+msgstr "적용 시간이 초과되었습니다. 다시 시도해 주세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1830
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2493
 msgid "Applying..."
 msgstr "적용 중..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:38
-msgid ""
-"Are you sure you want to update <strong>%h</strong> to version <strong>%h</"
-"strong>?"
-msgstr ""
-"정말로 <strong>%h</strong>을(를) 버전 <strong>%h</strong>(으)로 업데이트하시"
-"겠습니까?"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1706
+msgid "Applying…"
+msgstr "적용 중…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2527
-msgid "Asset Filename"
-msgstr "자산 파일명"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2796
+msgid "Assets not approved"
+msgstr "자산이 승인되지 않았습니다"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2551
-msgid ""
-"Assign uploaded images to icons, favicons, PWA metadata, and the login "
-"background. Saved on Save or Save & Apply."
-msgstr ""
-"업로드된 이미지를 아이콘, 파비콘, PWA 메타데이터 및 로그인 배경에 할당합니"
-"다. '저장' 또는 '저장 및 적용' 시 저장됩니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2371
+msgid "Assets not approved: %s"
+msgstr "에셋이 승인되지 않음: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3816
+msgid "Assign uploaded images to icons, favicons, and PWA metadata. Saved on Save or Save & Apply."
+msgstr "업로드한 이미지를 아이콘, 파비콘, PWA 메타데이터에 지정합니다. 저장 또는 저장 후 적용 시 반영됩니다."
 
 #: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:3
-msgid "Aurora Settings"
-msgstr "Aurora 설정"
+msgid "Aurora Theme Design"
+msgstr "Aurora 테마 디자인"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1520
-msgid "Aurora Theme Settings"
-msgstr "Aurora 테마 설정"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:957
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1318
 msgid "Automatic"
 msgstr "자동"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:111
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3205
+msgid "Back up identity"
+msgstr "신원 백업"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3067
+msgid "Back up your creator identity"
+msgstr "제작자 신원 백업"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3788
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3802
+msgid "Backdrop Scrim"
+msgstr "스크림"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Backed up"
+msgstr "백업됨"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:175
 msgid "Background"
 msgstr "배경"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:309
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:339
 msgid "Background for error alerts and destructive-action messages."
 msgstr "오류 알림 및 파괴적 작업 메시지용 배경."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:286
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:322
 msgid "Background for informational alerts, labels, and tooltips."
 msgstr "정보 알림, 레이블 및 툴팁용 배경."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:301
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:334
 msgid "Background for success alerts and healthy-state labels."
 msgstr "성공 알림 및 정상 상태 레이블용 배경."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:294
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:329
 msgid "Background for warning alerts, notices, and labels."
 msgstr "경고 알림, 주의 사항 및 레이블용 배경."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:121
-msgid "Base surface for panels, cards, forms, tables, and neutral controls."
-msgstr "패널, 카드, 폼, 테이블 및 중립적 제어 요소를 위한 기본 서페이스."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:135
-msgid "Brand"
-msgstr "브랜드"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2238
-msgid "Brand Asset Library"
-msgstr "브랜드 자산 라이브러리"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:234
-msgid "Brand Hover"
-msgstr "브랜드 호버"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:369
-msgid "Brand Interaction Details"
-msgstr "브랜드 상호작용 세부 정보"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:245
-msgid "Brand-tinted surface for active navigation and selected states."
-msgstr "활성화된 탐색 및 선택된 상태를 위한 브랜드 색조 서페이스."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1975
-msgid "Branding & Shortcuts"
-msgstr "브랜딩 및 바로가기"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1573
-msgid "Built-in"
-msgstr "내장형"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1627
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1776
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1854
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2467
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:48
-msgid "Cancel"
-msgstr "취소"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:348
-msgid "Canvas and panel surfaces that frame the interface."
-msgstr "인터페이스의 틀을 형성하는 캔버스 및 패널 서페이스."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:388
-msgid "Check for Updates"
-msgstr "업데이트 확인"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:351
-msgid ""
-"Check for and install updates to the Aurora theme and configuration "
-"packages, pulled from their latest GitHub releases."
-msgstr ""
-"최신 GitHub 릴리스에서 제공되는 Aurora 테마 및 구성 패키지의 업데이트를 확인"
-"하고 설치합니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1750
-msgid "Checking file…"
-msgstr "파일 확인 중…"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:239
-msgid "Checking for updates..."
-msgstr "업데이트 확인 중..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:227
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:264
-msgid "Checking..."
-msgstr "확인 중..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:965
-msgid "Choose a literal color for this token"
-msgstr "이 토큰에 사용할 정확한 색상을 선택하세요"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2740
-msgid "Choose an uploaded icon for this shortcut"
-msgstr "이 바로가기에 사용할 업로드된 아이콘을 선택하세요"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:162
-msgid "Close"
-msgstr "닫기"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1973
-msgid "Colors"
-msgstr "색상"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:373
-msgid "Config"
-msgstr "구성"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1953
-msgid "Config:"
-msgstr "구성:"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1718
-msgid "Configuration exported successfully."
-msgstr "구성을 성공적으로 내보냈습니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1797
-msgid "Configuration imported successfully."
-msgstr "구성을 성공적으로 가져왔습니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2043
-msgid "Content Max Width"
-msgstr "콘텐츠 최대 너비"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
-msgid "Control Fill"
-msgstr "컨트롤 채우기"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2032
-msgid "Corner Radius"
-msgstr "모서리 둥글기"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:173
-msgid "Danger"
-msgstr "위험"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:307
-msgid "Danger Surface"
-msgstr "위험 서페이스"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:316
-msgid "Danger Surface Hover"
-msgstr "위험 서페이스 호버"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1987
-msgid "Dark Mode"
-msgstr "다크 모드"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1534
-msgid "Default"
-msgstr "기본값"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:129
-msgid "Default foreground for headings, body text, icons, and form values."
-msgstr "제목, 본문 텍스트, 아이콘 및 폼 값에 대한 기본 전경색."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2503
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2509
-msgid "Delete"
-msgstr "삭제"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2460
-msgid ""
-"Delete '%s' from /www/luci-static/aurora/images/? Theme settings that "
-"reference it may need updating."
-msgstr ""
-"/www/luci-static/aurora/images/에서 '%s'을(를) 삭제하시겠습니까? 이를 참조하"
-"는 테마 설정을 업데이트해야 할 수 있습니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2455
-msgid "Delete Brand Asset"
-msgstr "브랜드 자산 삭제"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2484
-msgid "Deleted: %s"
-msgstr "삭제됨: %s"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2475
-msgid "Deleting…"
-msgstr "삭제 중…"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1050
-msgid "Derived Color Tokens"
-msgstr "파생된 컬러 토큰"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:371
-msgid ""
-"Derived from the brand color: hover states, subtle fills, focus rings, and "
-"progress meters."
-msgstr ""
-"브랜드 색상에서 파생됨: 호버 상태, 은은한 채우기, 포커스 링 및 진행 표시기."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:378
-msgid ""
-"Derived from the canvas, surface, and text colors: muted and subtle text, "
-"borders, overlays, and menu layers."
-msgstr ""
-"캔버스, 서페이스, 텍스트 색상에서 파생됨: 뮤트 및 은은한 텍스트, 테두리, 오버"
-"레이 및 메뉴 레이어."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:385
-msgid "Derived from the status accents: alert, label, and badge backgrounds."
-msgstr "상태 강조색에서 파생됨: 알림, 레이블 및 배지 배경."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:324
-msgid "Dimming backdrop behind modal dialogs."
-msgstr "모달 대화 상자 뒤의 조명 감쇠 백드롭."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:67
-msgid "Downloading update files..."
-msgstr "アップデートファイルをダウンロード中..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2336
-msgid "Drop image asset here, or click to browse"
-msgstr "여기에 이미지 자산을 드롭하거나, 클릭하여 찾아보세요"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2013
-msgid "Dropdown"
-msgstr "드롭다운"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2717
-msgid "Enabled"
-msgstr "활성화됨"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2732
-msgid "Enter a LuCI shortcut URL"
-msgstr "LuCI 바로가기 URL 입력"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2726
-msgid "Enter a shortcut label"
-msgstr "바로가기 레이블 입력"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1879
-msgid "Error: %s"
-msgstr "오류: %s"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1188
-msgid "Expand or collapse this group"
-msgstr "이 그룹 확장 또는 축소"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1731
-msgid "Export"
-msgstr "내보내기"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1678
-msgid "Export Aurora Settings"
-msgstr "Aurora 설정 내보내기"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1683
-msgid "Export failed"
-msgstr "내보내기 실패"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1725
-msgid "Export failed: %s"
-msgstr "내보내기 실패: %s"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:320
-msgid "Failed to check for updates: %s. Check your internet connection."
-msgstr "업데이트 확인 실패: %s. 인터넷 연결을 확인하세요."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2492
-msgid "Failed to delete: %s"
-msgstr "삭제 실패: %s"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:225
-msgid "Faint Hover"
-msgstr "흐릿한 호버"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2576
-msgid "Favicon (ICO / Legacy)"
-msgstr "Favicon (ICO / 레거시)"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2565
-msgid "Favicon (PNG)"
-msgstr "Favicon (PNG)"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:392
-msgid ""
-"Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; "
-"other formats can be typed."
-msgstr ""
-"필드는 #hex, rgb(), hsl(), lab(), oklch()를 지원합니다. 선택기는 hex를 채우"
-"며, 다른 형식은 직접 입력할 수 있습니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:206
-msgid "Fill for form controls: inputs, selects, textareas, and checkboxes."
-msgstr "폼 컨트롤(입력란, 선택 상자, 텍스트 영역, 체크박스)의 채우기 색상."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2688
-msgid "Floating shortcut launcher shown along the right edge of the interface."
-msgstr "인터페이스의 오른쪽 가장자리를 따라 표시되는 플로팅 바로가기 런처."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:261
-msgid "Focus Ring"
-msgstr "포커스 링"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:263
-msgid "Focus outline for inputs, selects, and keyboard-operated controls."
-msgstr "입력, 선택 및 키보드로 조작하는 제어 요소를 위한 포커스 윤곽선."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2146
-msgid "Font CSS file is empty"
-msgstr "폰트 CSS 파일이 비어 있습니다"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2142
-msgid "Font CSS file is not available"
-msgstr "폰트 CSS 파일을 사용할 수 없습니다"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2091
-msgid "Font for code, command output, and the system log viewer."
-msgstr "코드, 명령 출력 및 시스템 로그 뷰어용 폰트."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:354
-msgid "Foregrounds, hyperlinks, the brand color, and its contrast text."
-msgstr "전경, 하이퍼링크, 브랜드 색상 및 대비 텍스트."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2619
-msgid "Full-screen login page background; use a wide image."
-msgstr "전체 화면 로그인 페이지 배경. 와이드 이미지를 사용하세요."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2034
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2871
 msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
 msgstr "버튼, 입력, 카드 및 서페이스에 적용되는 기본 모서리 둥글기 값입니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2023
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2858
 msgid "Base spacing unit that scales padding and gaps across the interface."
 msgstr "인터페이스 전반의 패딩과 간격을 조절하는 기본 공백 단위입니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:183
+msgid "Base surface for panels, cards, forms, tables, and neutral controls."
+msgstr "패널, 카드, 폼, 테이블 및 중립적 제어 요소를 위한 기본 서페이스."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:196
+msgid "Brand"
+msgstr "브랜드"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3250
+msgid "Brand Asset Library"
+msgstr "브랜드 자산 라이브러리"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:283
+msgid "Brand Hover"
+msgstr "브랜드 호버"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:391
+msgid "Brand Interaction Details"
+msgstr "브랜드 상호작용 세부 정보"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:291
+msgid "Brand-tinted surface for active navigation and selected states."
+msgstr "활성화된 탐색 및 선택된 상태를 위한 브랜드 색조 서페이스."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2804
+msgid "Branding & Shortcuts"
+msgstr "브랜딩 및 바로가기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4059
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2371
+msgid "Built-in"
+msgstr "내장형"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:969
+msgid "Bundled content"
+msgstr "포함된 콘텐츠"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:274
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1166
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2563
+msgid "Cancel"
+msgstr "취소"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:370
+msgid "Canvas and panel surfaces that frame the interface."
+msgstr "인터페이스의 틀을 형성하는 캔버스 및 패널 서페이스."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3814
+msgid "Change your name"
+msgstr "이름 변경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:451
+msgid "Changes preview here instantly; Save or Save & Apply persists them."
+msgstr "변경 사항이 여기에서 즉시 미리보기 됩니다. 저장 또는 저장 후 적용으로 반영됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2458
+msgid "Checking file…"
+msgstr "파일 확인 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1326
+msgid "Choose a literal color for this token"
+msgstr "이 토큰에 사용할 정확한 색상을 선택하세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3941
+msgid "Choose an uploaded icon for this shortcut"
+msgstr "이 바로가기에 사용할 업로드된 아이콘을 선택하세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3272
+msgid "Choose backup file…"
+msgstr "백업 파일 선택…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3701
+msgid "Choose the name to publish under."
+msgstr "게시할 이름을 정하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1870
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1979
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3099
+msgid "Close"
+msgstr "닫기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1905
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1963
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2802
+msgid "Colors"
+msgstr "색상"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:456
+msgid "Colors only"
+msgstr "색상만"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Community"
+msgstr "커뮤니티"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1932
+msgid "Computed from the source colors; leave a field empty to keep its automatic value."
+msgstr "소스 색상에서 계산됩니다. 비워 두면 자동 값이 유지됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2716
+msgid "Config"
+msgstr "구성"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2426
+msgid "Configuration exported successfully."
+msgstr "구성을 성공적으로 내보냈습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2505
+msgid "Configuration imported successfully."
+msgstr "구성을 성공적으로 가져왔습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:308
+msgid "Confirm Upload"
+msgstr "업로드 확인"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3569
+msgid "Content"
+msgstr "항목"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2885
+msgid "Content Max Width"
+msgstr "콘텐츠 최대 너비"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3448
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:913
+msgid "Content Width"
+msgstr "콘텐츠 너비"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:264
+msgid "Control Fill"
+msgstr "컨트롤 채우기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3046
+msgid "Copied"
+msgstr "복사됨"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3041
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3048
+msgid "Copy"
+msgstr "복사"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:909
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2869
+msgid "Corner Radius"
+msgstr "모서리 둥글기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2435
+msgid "Could not add the update source: %s"
+msgstr "업데이트 소스를 추가하지 못했습니다: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3059
+msgid "Couldn't copy. The identity is shown above — select it and copy it manually."
+msgstr "복사하지 못했습니다. 신원을 위에 표시했으니 직접 선택해 복사하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1074
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1097
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1123
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1131
+msgid "Couldn't reach the theme store. Please try again."
+msgstr "테마 스토어에 연결할 수 없습니다. 다시 시도해 주세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1108
+msgid "Couldn't read one of the assets from this router. Try reloading the page."
+msgstr "공유기에서 자산 하나를 읽지 못했습니다. 페이지를 새로 고친 뒤 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2996
+msgid "Couldn't read your identity. Please try again."
+msgstr "신원을 읽지 못했습니다. 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3286
+msgid "Couldn't restore that identity. Check it and try again."
+msgstr "그 신원을 복원하지 못했습니다. 확인 후 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1117
+msgid "Couldn't save that name. Try again."
+msgstr "이름을 저장하지 못했습니다. 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3235
+msgid "Created automatically the first time you publish — no sign-up, no password. It decides which configurations in the store are yours, and who can change or remove them. Backing it up saves an identity backup file; import that file after a reflash, or on a new router, and your work comes back to you."
+msgstr "처음 게시할 때 자동으로 만들어집니다. 가입도 비밀번호도 없습니다. 스토어의 어떤 설정이 내 것인지, 누가 그것을 바꾸거나 내릴 수 있는지를 정합니다. 백업하면 신원 백업 파일이 저장되며, 펌웨어를 다시 올린 뒤나 새 공유기에서 그 파일을 가져오면 작업물이 다시 내 것이 됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3137
+msgid "Created the first time you publish — or restore one you backed up."
+msgstr "처음 공개할 때 만들어집니다 — 백업해 둔 것을 복원할 수도 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2344
+msgid "Custom"
+msgstr "사용자 지정"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2917
+msgid "Custom Fonts"
+msgstr "사용자 지정 글꼴"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:560
+msgid "Custom admin interface background"
+msgstr "사용자 지정 관리 화면 배경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:578
+msgid "Custom app icons"
+msgstr "앱 사용자 지정 아이콘"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:551
+msgid "Custom login page background"
+msgstr "로그인 페이지의 사용자 지정 배경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:542
+msgid "Custom logo"
+msgstr "사용자 지정 로고"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:569
+msgid "Custom site icons"
+msgstr "사이트 사용자 지정 아이콘"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:635
+msgid "Custom toolbar icons"
+msgstr "도구 모음 사용자 지정 아이콘"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:228
+msgid "Danger"
+msgstr "위험"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:338
+msgid "Danger Surface"
+msgstr "위험 서페이스"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:345
+msgid "Danger Surface Hover"
+msgstr "위험 서페이스 호버"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:357
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:890
+msgid "Dark"
+msgstr "다크"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2816
+msgid "Dark Mode"
+msgstr "다크 모드"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:166
+msgid "Default"
+msgstr "기본값"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:190
+msgid "Default foreground for headings, body text, icons, and form values."
+msgstr "제목, 본문 텍스트, 아이콘 및 폼 값에 대한 기본 전경색."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:395
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2833
+msgid "Delete"
+msgstr "삭제"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3309
+msgid "Delete '%s' from /www/luci-static/aurora/images/? Theme settings that reference it may need updating."
+msgstr "/www/luci-static/aurora/images/에서 '%s'을(를) 삭제하시겠습니까? 이를 참조하는 테마 설정을 업데이트해야 할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2953
+msgid "Delete '%s'? The interface will fall back to the default typeface."
+msgstr "'%s'을(를) 삭제할까요? 인터페이스는 기본 글꼴로 되돌아갑니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3308
+msgid "Delete Brand Asset"
+msgstr "브랜드 자산 삭제"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2952
+msgid "Delete Custom Font"
+msgstr "사용자 지정 글꼴 삭제"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2756
+msgid "Delete Share"
+msgstr "공유 삭제"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+msgid "Delete failed: %s"
+msgstr "삭제 실패: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2757
+msgid "Delete this shared configuration from the theme store?"
+msgstr "이 공유 구성을 테마 스토어에서 삭제할까요?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2765
+msgid "Deleted."
+msgstr "삭제되었습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3322
+msgid "Deleted: %s"
+msgstr "삭제됨: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3314
+msgid "Deleting…"
+msgstr "삭제 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1928
+msgid "Derived Colors"
+msgstr "파생 색상"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:392
+msgid "Derived from the brand color: hover states, subtle fills, focus rings, and progress meters."
+msgstr "브랜드 색상에서 파생됨: 호버 상태, 은은한 채우기, 포커스 링 및 진행 표시기."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:399
+msgid "Derived from the canvas, surface, and text colors: muted and subtle text, borders, overlays, and menu layers."
+msgstr "캔버스, 서페이스, 텍스트 색상에서 파생됨: 뮤트 및 은은한 텍스트, 테두리, 오버레이 및 메뉴 레이어."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:406
+msgid "Derived from the status accents: alert, label, and badge backgrounds."
+msgstr "상태 강조색에서 파생됨: 알림, 레이블 및 배지 배경."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4009
+msgid "Description"
+msgstr "설명"
+
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
+msgid "Design Studio"
+msgstr "디자인 스튜디오"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2205
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2221
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3570
+msgid "Details"
+msgstr "세부 정보"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:351
+msgid "Dimming backdrop behind modal dialogs."
+msgstr "모달 대화 상자 뒤의 조명 감쇠 백드롭."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2574
+msgid "Done"
+msgstr "완료"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3093
+msgid "Download backup file"
+msgstr "백업 파일 내려받기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3408
+msgid "Downloads"
+msgstr "다운로드"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2999
+msgid "Drop a .woff2 font here, or click to browse"
+msgstr ".woff2 글꼴을 여기에 끌어다 놓거나 클릭하여 선택하세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3351
+msgid "Drop image asset here, or click to browse"
+msgstr "여기에 이미지 자산을 드롭하거나, 클릭하여 찾아보세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:158
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2843
+msgid "Dropdown"
+msgstr "드롭다운"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3918
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3957
+msgid "Enabled"
+msgstr "활성화됨"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3933
+msgid "Enter a LuCI shortcut URL"
+msgstr "LuCI 바로가기 URL 입력"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3556
+msgid "Enter a number between %d and %d"
+msgstr "%d에서 %d 사이의 숫자를 입력하세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3927
+msgid "Enter a shortcut label"
+msgstr "바로가기 레이블 입력"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2588
+msgid "Error: %s"
+msgstr "오류: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1858
+msgid "Expand or collapse this group"
+msgstr "이 그룹 확장 또는 축소"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2439
+msgid "Export configuration"
+msgstr "구성 내보내기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2391
+msgid "Export failed"
+msgstr "내보내기 실패"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2433
+msgid "Export failed: %s"
+msgstr "내보내기 실패: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3330
+msgid "Failed to delete: %s"
+msgstr "삭제 실패: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:276
+msgid "Faint Hover"
+msgstr "흐릿한 호버"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3842
+msgid "Favicon (ICO / Legacy)"
+msgstr "Favicon (ICO / 레거시)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3831
+msgid "Favicon (PNG)"
+msgstr "Favicon (PNG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:441
+msgid "Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; other formats can be typed."
+msgstr "필드는 #hex, rgb(), hsl(), lab(), oklch()를 지원합니다. 선택기는 hex를 채우며, 다른 형식은 직접 입력할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:42
+msgid "File is %s, exceeding the 8MB limit."
+msgstr "파일 크기가 %s로 8MB 제한을 초과합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3402
+msgid "Filename (with extension)"
+msgstr "파일 이름(확장자 포함)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:265
+msgid "Fill for form controls: inputs, selects, textareas, and checkboxes."
+msgstr "폼 컨트롤(입력란, 선택 상자, 텍스트 영역, 체크박스)의 채우기 색상."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3674
+msgid "Finishing…"
+msgstr "마무리 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3888
+msgid "Floating shortcut launcher shown along the right edge of the interface."
+msgstr "인터페이스의 오른쪽 가장자리를 따라 표시되는 플로팅 바로가기 런처."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:587
+msgid "Floating toolbar shortcuts"
+msgstr "플로팅 도구 모음의 바로가기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:304
+msgid "Focus Ring"
+msgstr "포커스 링"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:305
+msgid "Focus outline for inputs, selects, and keyboard-operated controls."
+msgstr "입력, 선택 및 키보드로 조작하는 제어 요소를 위한 포커스 윤곽선."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3009
+msgid "Font family name, e.g. MiSans"
+msgstr "글꼴 이름(예: MiSans)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3087
+msgid "Font for code, command output, and the system log viewer."
+msgstr "코드, 명령 출력 및 시스템 로그 뷰어용 폰트."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3454
+msgid "Fonts"
+msgstr "글꼴"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:375
+msgid "Foregrounds, hyperlinks, the brand color, and its contrast text."
+msgstr "전경, 하이퍼링크, 브랜드 색상 및 대비 텍스트."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2325
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2479
+msgid "From openwrt.eamonxg.fun; the signing key ships with this package."
+msgstr "openwrt.eamonxg.fun에서 가져옵니다. 서명 키는 이 패키지에 포함되어 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3787
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3801
+msgid "Frosted Blur"
+msgstr "블러"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3614
+msgid "Give it a name"
+msgstr "이름을 입력하세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2456
+msgid "Go to Software"
+msgstr "소프트웨어로 이동"
 
 #: applications/luci-app-aurora-config/root/usr/share/rpcd/acl.d/luci-app-aurora.json:3
 msgid "Grant access to Aurora theme configuration"
 msgstr "Aurora 테마 구성에 대한 액세스 권한 부여"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:218
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:271
 msgid "Hairline"
 msgstr "헤어라인"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2588
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Hidden"
+msgstr "숨김"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3026
+msgid "Hide"
+msgstr "숨기기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3854
 msgid "Home Screen icon for iOS and iPadOS."
 msgstr "iOS 및 iPadOS용 홈 화면 아이콘."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:227
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4060
+msgid "Hot"
+msgstr "인기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:277
 msgid "Hover fill for menu items, table rows, and neutral controls."
 msgstr "메뉴 항목, 테이블 행 및 중립적 제어 요소의 호버 채우기 색상."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:317
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:346
 msgid "Hover fill for quiet destructive and delete controls."
 msgstr "디자인이 강조되지 않은 파괴 및 삭제 제어 요소의 호버 채우기 색상."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:254
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:298
 msgid "Hover fill for subtle primary buttons and selected surfaces."
 msgstr "은은한 기본 버튼 및 선택된 서페이스의 호버 채우기 색상."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:236
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:284
 msgid "Hover state for filled primary buttons and high-emphasis controls."
 msgstr "채워진 기본 버튼 및 고강조 제어 요소의 호버 상태."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:150
-msgid "Hyperlinks in page content, help text, and status output."
-msgstr ""
-"ページコンテンツ、ヘルプテキスト、およびステータス出力内のハイパーリンク。"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4004
+msgid "How it looks in the store"
+msgstr "스토어에서 보이는 모습"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2734
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2234
+msgid "How this router looked before you applied a theme from the store."
+msgstr "스토어의 테마를 적용하기 전 이 공유기의 모습입니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:209
+msgid "Hyperlinks in page content, help text, and status output."
+msgstr "ページコンテンツ、ヘルプテキスト、およびステータス出力内のハイパーリンク。"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3935
 msgid "Icon"
 msgstr "아이콘"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1816
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1836
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:983
+msgid "Images: %s in total."
+msgstr "이미지: 총 %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2524
 msgid "Import"
 msgstr "가져오기"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1758
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2466
 msgid "Import Aurora Configuration?"
 msgstr "Aurora 구성을 가져오시겠습니까?"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1738
-msgid "Import Aurora Settings"
-msgstr "Aurora 설정 가져오기"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2544
+msgid "Import configuration"
+msgstr "구성 가져오기"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1808
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1825
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2516
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2533
 msgid "Import failed: %s"
 msgstr "가져오기 실패: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1763
-msgid ""
-"Importing replaces /etc/config/aurora, applies all settings, and reloads the "
-"page. Uploaded images stay on disk."
-msgstr ""
-"가져오기를 하면 /etc/config/aurora가 교체되고, 모든 설정이 적용되며 페이지가 "
-"새로고침됩니다. 업로드된 이미지는 디스크에 유지됩니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2470
+msgid "Importing replaces /etc/config/aurora, applies all settings, and reloads the page. Uploaded images stay on disk."
+msgstr "가져오기를 하면 /etc/config/aurora가 교체되고, 모든 설정이 적용되며 페이지가 새로고침됩니다. 업로드된 이미지는 디스크에 유지됩니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1784
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2492
 msgid "Importing..."
 msgstr "가져오는 중..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:155
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2788
+msgid "In review — appears in the store once its assets are approved."
+msgstr "검토 중 — 자산이 승인되면 스토어에 표시됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1875
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:829
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:832
+msgid "In use"
+msgstr "사용 중"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/preload/aurora-notices.js:91
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4053
+msgid "Inbox"
+msgstr "받은 알림"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3511
+msgid "Included, %s"
+msgstr "포함됨, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1001
+msgid "Includes %s of font files. They are stored in the router's writable partition, which is shared with installed packages — on devices with little flash, check the free space first. Fonts are not kept across a firmware upgrade and have to be applied again."
+msgstr "%s의 글꼴 파일이 포함됩니다. 공유기의 쓰기 가능 파티션에 저장되며, 이 공간은 설치된 패키지와 함께 씁니다 — 플래시가 작은 기기에서는 남은 공간을 먼저 확인하세요. 글꼴은 펌웨어 업그레이드 후에는 남지 않으므로 다시 적용해야 합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2091
+msgid "Includes assets"
+msgstr "자산 포함"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:471
+msgid "Includes custom content"
+msgstr "맞춤 콘텐츠 포함"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:213
 msgid "Info"
 msgstr "정보"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:284
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:321
 msgid "Info Surface"
 msgstr "정보 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:253
 msgid "Inset layer for inputs, code blocks, table headers, and badges."
 msgstr "입력창, 코드 블록, 테이블 헤더 및 배지를 위한 인셋 레이어."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:111
-msgid "Installation Details"
-msgstr "설치 세부 정보"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2328
+msgid "Installed now: theme %s, configuration app %s."
+msgstr "현재 설치됨: 테마 %s, 구성 앱 %s."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:395
-msgid "Installed Version"
-msgstr "설치된 버전"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:78
-msgid "Installing update packages..."
-msgstr "업데이트 패키지 설치 중..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:376
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:398
 msgid "Interface Hierarchy"
 msgstr "인터페이스 계층 구조"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2060
-msgid ""
-"Sans-serif and monospace typefaces used across the theme. Save or Save & "
-"Apply downloads and caches the selected fonts."
-msgstr ""
-"테마 전반에 사용되는 고딕체 및 고정폭 서체입니다. '저장' 또는 '저장 및 적용' "
-"시 선택한 폰트를 다운로드하고 캐시합니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:888
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:977
 msgid "Invalid color expression."
 msgstr "유효하지 않은 색상 표현식입니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:531
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:598
 msgid "Invalid, missing, or cyclic color expression."
 msgstr "유효하지 않거나, 누락되었거나, 순환 참조되는 색상 표현식입니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2344
-msgid "JPG · PNG · WebP · AVIF · SVG · GIF"
-msgstr "JPG · PNG · WebP · AVIF · SVG · GIF"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3077
+msgid "It exists only on this router. Reflashing without keeping settings erases it."
+msgstr "이 공유기에만 있습니다. 설정을 유지하지 않고 다시 플래시하면 사라집니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:396
-msgid "Latest Version"
-msgstr "최신 버전"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3352
+msgid "JPG · PNG · WebP · SVG · ICO · up to 8 MB each"
+msgstr "JPG · PNG · WebP · SVG · ICO · 각 8 MB 이하"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1999
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3054
+msgid "Keep custom font files as small as possible, as they are stored in the router's limited flash storage."
+msgstr "사용자 지정 글꼴 파일은 라우터의 제한된 플래시 저장소에 저장되므로 가능한 한 작게 유지하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:403
+msgid "Large corners"
+msgstr "많이 둥근 모서리"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2828
 msgid "Layout"
 msgstr "레이아웃"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1974
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1907
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:961
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2803
 msgid "Layout & Typography"
 msgstr "레이아웃 및 타이포그래피"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:271
-msgid "Leading color for progress meters."
-msgstr "진행 표시기의 앞쪽(시작) 색상."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2578
-msgid "Legacy ICO favicon fallback."
-msgstr "레거시 ICO 파비콘 폴백."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1986
-msgid "Light Mode"
-msgstr "라이트 모드"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:338
-msgid "Light backdrop behind the expanded mega menu."
-msgstr "확장된 메가 메뉴 뒤의 밝은 백드롭."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:149
-msgid "Link"
-msgstr "링크"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2617
-msgid "Login Background"
-msgstr "로그인 배경"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2556
-msgid "Logo (SVG)"
-msgstr "로고 (SVG)"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:195
-msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
-msgstr ""
-"작은 레이블, 자리 표시자 및 비활성화된 힌트를 위한 낮은 강조도의 텍스트."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2045
-msgid "Maximum width of the centered content area."
-msgstr "중앙 정렬된 콘텐츠 영역의 최대 너비입니다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:186
-msgid "Medium-emphasis text for helper copy, metadata, and summaries."
-msgstr "도움말 텍스트, 메타데이터 및 요약을 위한 중간 강조도의 텍스트."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2012
-msgid "Mega Menu"
-msgstr "메가 메뉴"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:330
-msgid "Mega Menu Background"
-msgstr "메가 메뉴 배경"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:337
-msgid "Mega Menu Scrim"
-msgstr "메가 메뉴 스크림"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1535
-msgid "Monochrome"
-msgstr "모노크롬"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
-msgid "Monospace Typeface"
-msgstr "고정폭 서체"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:184
-msgid "Muted Text"
-msgstr "뮤트 텍스트"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2009
-msgid "Navigation Style"
-msgstr "탐색 스타일"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2011
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2840
 msgid "Layout pattern for the primary navigation menu."
 msgstr "기본 탐색 메뉴의 레이아웃 패턴입니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2001
-msgid ""
-"Navigation, spacing, corner radius, and content width. Takes effect after "
-"Save & Apply."
-msgstr ""
-"탐색, 공백, 모서리 둥글기 및 콘텐츠 너비 설정입니다. '저장 및 적용' 후 반영됩"
-"니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:312
+msgid "Leading color for progress meters."
+msgstr "진행 표시기의 앞쪽(시작) 색상."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2522
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2540
+msgid "Learn more"
+msgstr "자세히 보기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3844
+msgid "Legacy ICO favicon fallback."
+msgstr "레거시 ICO 파비콘 폴백."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:356
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:889
+msgid "Light"
+msgstr "라이트"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2815
+msgid "Light Mode"
+msgstr "라이트 모드"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+msgid "Light and dark, 62 values"
+msgstr "라이트・다크, 62개 값"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:361
+msgid "Light backdrop behind the expanded mega menu."
+msgstr "확장된 메가 메뉴 뒤의 밝은 백드롭."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:208
+msgid "Link"
+msgstr "링크"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:799
+msgid "Links marked ↗ open sites outside your router. You'll be asked to confirm before applying."
+msgstr "↗ 표시가 있는 링크는 라우터 외부 사이트를 엽니다. 적용하기 전에 확인을 요청합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2811
+msgid "Listed until %s. Publish it again from this router to keep it listed."
+msgstr "%s까지 표시됩니다. 계속 표시하려면 이 라우터에서 다시 게시하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1799
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1987
+msgid "Loading theme details…"
+msgstr "테마 세부 정보를 불러오는 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4184
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:384
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3783
+msgid "Login Background"
+msgstr "로그인 배경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:381
+msgid "Logo"
+msgstr "로고"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3822
+msgid "Logo (SVG)"
+msgstr "로고 (SVG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:246
+msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
+msgstr "작은 레이블, 자리 표시자 및 비활성화된 힌트를 위한 낮은 강조도의 텍스트."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3796
+msgid "Main Background"
+msgstr "메인 배경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2623
+msgid "Mark all read"
+msgstr "모두 읽음으로 표시"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2573
+msgid "Mark unread"
+msgstr "읽지 않음으로 표시"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2291
+msgid "Marketplace"
+msgstr "마켓플레이스"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2887
+msgid "Maximum width of the centered content area."
+msgstr "중앙 정렬된 콘텐츠 영역의 최대 너비입니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:239
+msgid "Medium-emphasis text for helper copy, metadata, and summaries."
+msgstr "도움말 텍스트, 메타데이터 및 요약을 위한 중간 강조도의 텍스트."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:157
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2842
+msgid "Mega Menu"
+msgstr "메가 메뉴"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:355
+msgid "Mega Menu Background"
+msgstr "메가 메뉴 배경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:360
+msgid "Mega Menu Scrim"
+msgstr "메가 메뉴 스크림"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4066
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "Mine"
+msgstr "내 것"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:917
+msgid "Mono Font"
+msgstr "고정폭 글꼴"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Mono Font File"
+msgstr "고정폭 글꼴 파일"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:167
+msgid "Monochrome"
+msgstr "모노크롬"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3017
+msgid "Monospace"
+msgstr "고정폭"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
+msgid "Monospace Typeface"
+msgstr "고정폭 서체"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2644
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2645
+msgid "More"
+msgstr "더 보기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:238
+msgid "Muted Text"
+msgstr "뮤트 텍스트"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4276
+msgid "My Shares"
+msgstr "내 공유"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1952
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2177
+msgid "My configuration"
+msgstr "내 설정"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3407
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4008
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3022
+msgid "Name"
+msgstr "이름"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3395
+msgid "Name it login-bg.* to use it as the login page background."
+msgstr "login-bg.*로 이름을 지정하면 로그인 페이지 배경으로 사용됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3427
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:907
+msgid "Navigation"
+msgstr "탐색"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2838
+msgid "Navigation Style"
+msgstr "탐색 스타일"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2829
+msgid "Navigation, spacing, corner radius, and content width. Takes effect after Save & Apply."
+msgstr "탐색, 공백, 모서리 둥글기 및 콘텐츠 너비 설정입니다. '저장 및 적용' 후 반영됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2591
+msgid "Needs action"
+msgstr "조치 필요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2872
+msgid "Needs update"
+msgstr "업데이트 필요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4061
+msgid "New"
+msgstr "최신"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3461
+msgid "No background selected"
+msgstr "선택된 배경 없음"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3342
 msgid "No brand assets uploaded yet."
 msgstr "아직 업로드된 브랜드 자산이 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1748
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4205
+msgid "No configs here yet — go share the first one."
+msgstr "아직 구성이 없습니다. 첫 번째로 공유해 보세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3134
+msgid "No creator identity yet"
+msgstr "아직 제작자 ID가 없습니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2977
+msgid "No custom fonts uploaded."
+msgstr "업로드된 사용자 지정 글꼴이 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2456
 msgid "No file selected or upload failed"
 msgstr "선택된 파일이 없거나 업로드에 실패했습니다"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:273
-msgid "No packages found. Please check your installation."
-msgstr "패키지를 찾을 수 없습니다. 설치 상태를 확인하세요."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4204
+msgid "No themes match your search."
+msgstr "검색과 일치하는 테마가 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2624
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3579
 msgid "None"
 msgstr "없음"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:212
-msgid "Not installed"
-msgstr "설치되지 않음"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Not backed up"
+msgstr "백업 안 됨"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:143
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+msgid "Not in use"
+msgstr "사용 안 함"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2871
+msgid "Not listed for updated routers"
+msgstr "업데이트된 라우터에 표시 안 됨"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3159
+msgid "Not named yet"
+msgstr "이름 없음"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3399
+msgid "Nothing shared yet. Publish the configuration above and it shows up here."
+msgstr "아직 공유한 것이 없습니다. 위의 구성을 게시하면 여기에 표시됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2138
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "On this router only"
+msgstr "이 공유기에만 있음"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:203
 msgid "On-Brand Text"
 msgstr "브랜드 배경 위 텍스트"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3959
+msgid "Once published, anyone can find it and apply it in one click. You can update or remove it later."
+msgstr "게시하면 누구나 찾아서 한 번의 클릭으로 적용할 수 있습니다. 나중에 수정하거나 삭제할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3620
+msgid "One line about where this configuration fits."
+msgstr "이 구성이 어울리는 상황을 한 줄로."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "One more piece in the store"
+msgstr "스토어에 작품 하나 더"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1105
+msgid "One of your assets is too large to share. Replace it, then share again."
+msgstr "자산 중 하나가 공유하기에 너무 큽니다. 교체한 뒤 다시 공유하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3000
+msgid "Only .woff2 files up to 8MB are accepted."
+msgstr "8MB 이하의 .woff2 파일만 사용할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:356
 msgid "Opaque surface for the expanded mega menu and its header."
 msgstr "확장된 메가 메뉴 및 해당 헤더를 위한 불투명 서페이스."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:359
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2376
+msgid "Open %s"
+msgstr "%s 열기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:472
+msgid "Open this configuration to see everything it carries."
+msgstr "이 구성을 열면 포함된 모든 항목을 볼 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:764
+msgid "Opens an external site"
+msgstr "외부 사이트를 엽니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:381
 msgid "Operational Status Accents"
 msgstr "작업 상태 강조색"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:211
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:259
 msgid "Overlay Surface"
 msgstr "오버레이 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3833
 msgid "PNG fallback when SVG favicons are unsupported."
 msgstr "SVG 파비콘을 지원하지 않을 때 대체할 PNG 파일입니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:394
-msgid "Package Name"
-msgstr "패키지명"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3619
+msgid "PNG · JPG · WebP · up to 8 MB"
+msgstr "PNG · JPG · WebP · 8 MB 이하"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:113
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3772
+msgid "Page Backgrounds"
+msgstr "페이지 배경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:176
 msgid "Page canvas behind the header, navigation, content, and login screen."
 msgstr "헤더, 탐색, 콘텐츠 및 로그인 화면 뒤의 페이지 캔버스."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2476
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3319
+msgid "Paste the identity you backed up, or pick the backup file you downloaded. What you shared before comes back under this router."
+msgstr "백업해 둔 신원을 붙여넣거나, 내려받은 백업 파일을 고르세요. 예전에 공유한 것들이 이 공유기로 돌아옵니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3951
+msgid "Periodically check Aurora Hub for announcements and share review status updates."
+msgstr "공지 사항 및 공유 테마 검토 상태 업데이트를 위해 Aurora Hub를 주기적으로 확인합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1094
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3825
+msgid "Pick a name between 1 and 40 characters."
+msgstr "1자에서 40자 사이의 이름을 정하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3773
+msgid "Pick wallpapers for the login page and the admin interface. Drag the sliders and watch the live preview; Save & Apply makes it real."
+msgstr "로그인 페이지와 관리 화면의 배경 화면을 고르세요. 슬라이더를 움직이면 실시간 미리보기에 반영되고, 저장 후 적용하면 실제로 적용됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3694
+msgid "Please enter a name."
+msgstr "이름을 입력해 주세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3315
 msgid "Please wait…"
 msgstr "잠시만 기다려 주세요…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2199
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3207
 msgid "Preparing Typography"
 msgstr "타이포그래피 준비 중"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2196
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3204
 msgid "Preparing selected typefaces..."
 msgstr "선택한 서체 준비 중..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1906
-msgid "Preset"
-msgstr "프리셋"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3670
+msgid "Preparing…"
+msgstr "준비 중…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1645
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1838
 msgid "Preset applied successfully."
 msgstr "프리셋이 성공적으로 적용되었습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2526
-msgid "Preview"
-msgstr "미리보기"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3084
+msgid "Primary font for all interface text — headings, body, menus, forms, and tables."
+msgstr "모든 인터페이스 텍스트(제목, 본문, 메뉴, 폼, 테이블)에 사용할 기본 폰트입니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2089
-msgid ""
-"Primary font for all interface text — headings, body, menus, forms, and "
-"tables."
-msgstr ""
-"모든 인터페이스 텍스트(제목, 본문, 메뉴, 폼, 테이블)에 사용할 기본 폰트입니"
-"다."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:277
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:316
 msgid "Progress End"
 msgstr "진행 종료 지점"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:270
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:311
 msgid "Progress Start"
 msgstr "진행 시작 지점"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:212
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3688
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Publish"
+msgstr "게시"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3857
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3860
+msgid "Publish as"
+msgstr "게시 이름"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "Publish as a new one"
+msgstr "새 항목으로 게시"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2812
+msgid "Publish it again from this router to keep it listed."
+msgstr "계속 표시하려면 이 라우터에서 다시 게시하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2337
+msgid "Published with an older configuration format: %s."
+msgstr "이전 구성 형식으로 게시됨: %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3759
+msgid "Published."
+msgstr "게시되었습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3758
+msgid "Published. Its assets are queued for review — it appears in the store once they are approved."
+msgstr "게시했습니다. 자산은 검토 대기 중입니다 — 승인되면 스토어에 표시됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:260
 msgid "Raised layer for dropdowns, modals, and tooltips."
 msgstr "드롭다운, 모달 및 툴팁을 위한 돌출된 레이어."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:355
-msgid "Releases:"
-msgstr "릴리스:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+msgid "Re-apply"
+msgstr "다시 적용"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:140
-msgid "Reload"
-msgstr "새로고침"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3950
+msgid "Remote Announcements"
+msgstr "원격 공지"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1888
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3211
+msgid "Rename"
+msgstr "이름 변경"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3911
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Replace “%s”"
+msgstr "“%s” 교체"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:457
+msgid "Replaces the light and dark colors; everything else stays as it is."
+msgstr "라이트・다크 색상만 바꿉니다. 나머지는 그대로 유지됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2599
 msgid "Reset"
 msgstr "초기화"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1850
-msgid ""
-"Reset /etc/config/aurora to the packaged Default preset — colors, layout, "
-"typography, branding, navigation, and toolbar. Uploaded images stay on disk; "
-"custom selections not in the Default preset are cleared."
-msgstr ""
-"/etc/config/aurora를 패키지에 포함된 '기본값' 프리셋으로 초기화합니다 (색상, "
-"레이아웃, 타이포그래피, 브랜딩, 탐색, 툴바 포함). 업로드된 이미지는 디스크에 "
-"유지되지만, 기본 프리셋에 없는 사용자 지정 선택 사항은 지워집니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2558
+msgid "Reset /etc/config/aurora to the packaged Default preset — colors, layout, typography, branding, navigation, and toolbar. Uploaded images stay on disk; custom selections not in the Default preset are cleared."
+msgstr "/etc/config/aurora를 패키지에 포함된 '기본값' 프리셋으로 초기화합니다 (색상, 레이아웃, 타이포그래피, 브랜딩, 탐색, 툴바 포함). 업로드된 이미지는 디스크에 유지되지만, 기본 프리셋에 없는 사용자 지정 선택 사항은 지워집니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1843
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1845
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2554
 msgid "Reset All Aurora Settings"
 msgstr "모든 Aurora 설정 초기화"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1861
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2605
+msgid "Reset everything to defaults"
+msgstr "모두 기본값으로 재설정"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2570
 msgid "Resetting..."
 msgstr "초기화 중..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:744
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:829
 msgid "Resolved color"
 msgstr "해석된 색상"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:754
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:839
 msgid "Resolved color cannot be shown by the picker."
 msgstr "해석된 색상은 색상 선택기에서 표시할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1333
 msgid "Resolved preview color - click to pick"
 msgstr "해석된 미리보기 색상 - 클릭하여 선택"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1862
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3344
+msgid "Restore"
+msgstr "복원"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3345
+msgid "Restore your creator identity"
+msgstr "제작자 신원 복원"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3306
+msgid "Restored."
+msgstr "복구했습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3305
+msgid "Restored. What you shared before is back under this identity."
+msgstr "복원했습니다. 예전에 공유한 것들이 이 신원으로 돌아왔습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3147
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3217
+msgid "Restore…"
+msgstr "복원…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2571
 msgid "Restoring..."
 msgstr "복원 중..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2557
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3377
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4168
+msgid "Retry"
+msgstr "다시 시도"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2334
+msgid "Review my shares"
+msgstr "내 공유 확인"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2373
+msgid "Reviewer’s note: %s"
+msgstr "검토자 메모: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:402
+msgid "Rounded corners"
+msgstr "둥근 모서리"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3823
 msgid "SVG mark for the browser tab and login page."
 msgstr "브라우저 탭 및 로그인 페이지용 SVG 마크."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1536
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:168
 msgid "Sage Green"
 msgstr "세이지 그린"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:916
+msgid "Sans Font"
+msgstr "산세리프 글꼴"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Sans Font File"
+msgstr "산세리프 글꼴 파일"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3016
+msgid "Sans-Serif"
+msgstr "산세리프"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
 msgid "Sans-Serif Typeface"
 msgstr "고딕체 서체"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2908
+msgid "Sans-serif and monospace typefaces used across the theme. Pick a curated webfont — downloaded once after saving, from pinned, checksum-verified sources, then served locally — or upload your own .woff2 files."
+msgstr "테마 전체에서 사용하는 산세리프 및 고정폭 글꼴입니다. 엄선된 웹 글꼴(저장 후 버전이 고정되고 체크섬이 검증된 소스에서 한 번만 내려받아 이후 로컬에서 제공)을 선택하거나 자신의 .woff2 파일을 업로드할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3841
+msgid "Save"
+msgstr "저장"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1319
 msgid "Saved or preset value"
 msgstr "저장된 값 또는 프리셋 값"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:323
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:350
 msgid "Scrim"
 msgstr "스크림"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:219
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4101
+msgid "Search themes or authors…"
+msgstr "테마 또는 작성자 검색…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2636
+msgid "Select a notification"
+msgstr "알림을 선택하세요"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:272
 msgid "Separators, dividers, and input or card borders."
 msgstr "구분선, 분할선, 입력창 또는 카드 테두리."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1871
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2580
 msgid "Settings reset successfully."
 msgstr "설정이 성공적으로 초기화되었습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2722
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3440
+msgid "Shape"
+msgstr "모양"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2200
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3955
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2621
+msgid "Share to the store"
+msgstr "스토어에 공유"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Shared by other people"
+msgstr "다른 사용자가 공유한 것"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1903
+msgid "Ships with the theme and works offline."
+msgstr "테마에 기본 포함되어 오프라인에서도 사용할 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+msgid "Ships with the theme, works offline"
+msgstr "테마에 포함되어 있으며 오프라인에서도 작동합니다"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3543
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3553
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3662
+msgid "Shortcut Icons"
+msgstr "바로가기 아이콘"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3923
 msgid "Shortcut Label"
 msgstr "바로가기 레이블"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2686
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3887
 msgid "Shortcut Toolbar"
 msgstr "바로가기 툴바"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2728
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3929
 msgid "Shortcut URL"
 msgstr "바로가기 URL"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2696
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:775
+msgid "Shortcuts %d"
+msgstr "바로 가기 %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3032
+msgid "Show"
+msgstr "표시"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3897
 msgid "Show Shortcut Toolbar"
 msgstr "바로가기 툴바 표시"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2698
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3899
 msgid "Show the floating launcher on all pages."
 msgstr "모든 페이지에서 플로팅 런처를 표시합니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2014
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4223
+msgid "Showing a saved copy — reconnecting…"
+msgstr "저장된 사본을 표시하는 중 — 다시 연결 중…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Shown"
+msgstr "표시"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:159
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2841
 msgid "Sidebar"
 msgstr "사이드바"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2549
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3173
+msgid "Signs everything you share. It lives only on this router."
+msgstr "공유하는 모든 것에 서명합니다. 이 공유기에만 존재합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3815
 msgid "Site Branding"
 msgstr "사이트 브랜딩"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1538
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:382
+msgid "Site Icon"
+msgstr "사이트 아이콘"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:122
+msgid "Size"
+msgstr "크기"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:170
 msgid "Sky Blue"
 msgstr "스카이 블루"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1036
-msgid "Source Color Tokens"
-msgstr "소스 컬러 토큰"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2976
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3023
+msgid "Slot"
+msgstr "용도"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:401
+msgid "Small corners"
+msgstr "약간 둥근 모서리"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:908
+msgid "Spacing"
+msgstr "간격"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2856
 msgid "Spacing Scale"
 msgstr "공백 스케일"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:400
-msgid "Status"
-msgstr "상태"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:400
+msgid "Square corners"
+msgstr "각진 모서리"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:405
 msgid "Status Message Surfaces"
 msgstr "상태 메시지 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:243
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:290
 msgid "Subtle Brand"
 msgstr "은은한 브랜드 색상"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:252
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:297
 msgid "Subtle Brand Hover"
 msgstr "은은한 브랜드 색상 호버"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:193
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:245
 msgid "Subtle Text"
 msgstr "은은한 텍스트"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:167
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:223
 msgid "Success"
 msgstr "성공"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:300
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:333
 msgid "Success Surface"
 msgstr "성공 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:202
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:252
 msgid "Sunken Surface"
 msgstr "음각 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:119
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:182
 msgid "Surface"
 msgstr "서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1572
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3786
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3800
+msgid "Surface Opacity"
+msgstr "불투명도"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
 msgid "System Mono"
 msgstr "시스템 고정폭"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:347
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:369
 msgid "System Surfaces"
 msgstr "시스템 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:127
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
+msgid "System UI"
+msgstr "시스템 UI"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2382
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2893
+msgid "Taken down — no longer in the store. Nothing you can do from here."
+msgstr "게시가 중단되었습니다. 스토어에 더 이상 없으며, 여기서 할 수 있는 일은 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2380
+msgid "Taken down: %s"
+msgstr "게시 중단됨: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:189
 msgid "Text"
 msgstr "텍스트"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:144
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:204
 msgid "Text and icons shown on filled brand backgrounds."
 msgstr "채워진 브랜드 배경 위에 표시되는 텍스트 및 아이콘."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:352
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:374
 msgid "Text, Links & Brand"
 msgstr "텍스트, 링크 및 브랜드"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1038
-msgid ""
-"The 10 source tokens that drive the theme. Changes preview here instantly; "
-"Save or Save & Apply persists them."
-msgstr ""
-"테마를 구동하는 10개의 소스 토큰입니다. 변경 사항은 여기에 즉시 미리보기로 반"
-"영되며, '저장' 또는 '저장 및 적용'을 통해 영구 저장됩니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1092
+msgid "That description is too long."
+msgstr "설명이 너무 깁니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:363
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3280
+msgid "That doesn't look like a creator identity."
+msgstr "제작자 신원처럼 보이지 않습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1093
+msgid "That name is already taken. Try another."
+msgstr "이미 사용 중인 이름입니다. 다른 이름을 사용하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2374
+msgid "The colours and layout of this theme are live. Only the assets are held back."
+msgstr "이 테마의 색상과 레이아웃은 공개되어 있습니다. 보류된 것은 에셋뿐입니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1013
+msgid "The font file comes from whoever shared this theme; the store does not verify its licence."
+msgstr "글꼴 파일은 이 테마를 공유한 사람이 올린 것으로, 스토어는 라이선스를 확인하지 않습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2233
+msgid "The look this router is wearing right now."
+msgstr "이 공유기가 지금 입고 있는 모습입니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3629
+msgid "The name your shares are signed with"
+msgstr "공유에 표시되는 이름"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3214
+msgid "The router did not respond. Please try again."
+msgstr "공유기가 응답하지 않았습니다. 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1101
+msgid "The theme store refused this configuration. Nothing was published."
+msgstr "스토어가 이 구성을 거부했습니다. 아무것도 게시되지 않았습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:790
+msgid "The toolbar itself is turned off in this configuration."
+msgstr "이 구성에서는 툴바 자체가 꺼져 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2453
+msgid "The update source was written, but refreshing the index failed. Hit Refresh on the Software page later."
+msgstr "업데이트 소스는 기록되었지만 색인 새로 고침에 실패했습니다. 나중에 소프트웨어 페이지에서 새로 고침을 누르세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2715
 msgid "Theme"
 msgstr "테마"
 
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
-msgid "Theme Settings"
-msgstr "테마 설정"
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
+msgid "Theme Marketplace"
+msgstr "테마 마켓플레이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:453
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:513
 msgid "Theme stylesheet resolver timed out."
 msgstr "테마 스타일시트 해석기 시간 초과."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1941
-msgid "Theme:"
-msgstr "테마:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1083
+msgid "There's nothing to restore yet."
+msgstr "아직 복원할 항목이 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1052
-msgid ""
-"Tokens computed from the source colors. Leave a field empty to keep its "
-"automatic value; enter a color only to override it. Changes preview here "
-"instantly; Save or Save & Apply persists them."
-msgstr ""
-"소스 색상에서 자동 계산된 토큰입니다. 필드를 비워두면 자동 값을 유지하며, 값"
-"을 직접 입력하여 덮어쓸 수도 있습니다. 변경 사항은 여기에 즉시 미리보기로 반"
-"영되며, '저장' 또는 '저장 및 적용'을 통해 영구 저장됩니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2362
+msgid "They stay listed for routers that have not upgraded. From %s, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "업그레이드하지 않은 라우터에는 계속 표시됩니다. %s부터 업데이트된 라우터에서는 이 라우터에서 다시 게시할 때까지 보이지 않습니다 — 링크, 다운로드 수, 이름은 그대로 유지됩니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2707
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2363
+msgid "They stay listed for routers that have not upgraded. Later, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "업그레이드하지 않은 라우터에는 계속 표시됩니다. 이후 업데이트된 라우터에서는 이 라우터에서 다시 게시할 때까지 보이지 않게 됩니다 — 링크, 다운로드 수, 이름은 그대로 유지됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1075
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1080
+msgid "This configuration can't be applied."
+msgstr "이 구성은 적용할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1199
+msgid "This configuration links to these external sites:"
+msgstr "이 구성은 다음 외부 사이트로 연결됩니다:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3818
+msgid "This name signs everything you have published, including what is already in the store."
+msgstr "이 이름은 이미 스토어에 올라간 것까지 포함해, 게시한 모든 것에 표시됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1923
+msgid "This preset uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "이 프리셋은 내려받아야 하는 글꼴을 사용합니다. 적용 후 공유기가 한 번 내려받으며, 그전까지는 내장 글꼴로 표시됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1700
+msgid "This puts back the look you had before applying a theme from the store."
+msgstr "스토어의 테마를 적용하기 전 모습으로 되돌립니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2290
+msgid "This router"
+msgstr "이 라우터"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3339
+msgid "This router already has shared configurations of its own. Switching to another identity gives them up for good — back up the current identity first if you still want them."
+msgstr "이 공유기에는 이미 직접 공유한 설정이 있습니다. 다른 신원으로 바꾸면 그것들을 영영 포기하게 됩니다. 계속 갖고 싶다면 먼저 현재 신원을 백업하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1110
+msgid "This share belongs to another identity."
+msgstr "이 공유는 다른 신원의 것입니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4035
+msgid "This share includes your uploaded font file. Please make sure you have the right to redistribute it — most commercial font licences do not allow it. Configurations reported for infringement are taken down."
+msgstr "이 공유에는 업로드한 글꼴 파일이 포함됩니다. 재배포할 권리가 있는지 확인하세요 — 대부분의 상용 글꼴 라이선스는 재배포를 허용하지 않습니다. 침해 신고가 접수된 구성은 내려갑니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1130
+msgid "This share is no longer available."
+msgstr "이 공유는 더 이상 사용할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3071
+msgid "This text is your identity. Anyone who has it can publish under your name and delete what you have shared — don't post it anywhere public."
+msgstr "이 문자열이 곧 당신의 신원입니다. 이것을 가진 사람은 당신 이름으로 게시할 수 있고, 공유한 것을 삭제할 수도 있습니다. 공개된 곳에 올리지 마세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1073
+msgid "This theme is no longer available."
+msgstr "이 테마는 더 이상 사용할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1034
+msgid "This theme uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "이 테마는 내려받아야 하는 글꼴을 사용합니다. 적용 후 공유기가 한 번 내려받으며, 그전까지는 내장 글꼴로 표시됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3507
+msgid "Too large to share (%s; the store's limit is %s)"
+msgstr "너무 커서 공유할 수 없음 (%s, 스토어 제한은 %s)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3524
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:918
+msgid "Toolbar"
+msgstr "도구 모음"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:586
+msgid "Toolbar %d"
+msgstr "도구 모음 %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3908
 msgid "Toolbar Shortcuts"
 msgstr "툴바 바로가기"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:278
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:634
+msgid "Toolbar icons ×%d"
+msgstr "도구 모음 아이콘 ×%d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:317
 msgid "Trailing color for progress meters."
 msgstr "진행 표시기의 뒤쪽(끝) 색상."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2058
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3341
+msgid "Type"
+msgstr "유형"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3183
+msgid "Typeface download failed after retries — the system font stack is in effect. Save again to retry."
+msgstr "글꼴 다운로드가 여러 번 실패하여 시스템 글꼴을 사용 중입니다. 다시 저장하면 재시도합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2907
 msgid "Typography"
 msgstr "타이포그래피"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2220
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3232
 msgid "Typography preparation failed:"
 msgstr "타이포그래피 준비 실패:"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:989
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1350
 msgid "Unable to convert the selected color."
 msgstr "선택한 색상을 변환할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:473
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:540
 msgid "Unable to create the theme color resolver."
 msgstr "테마 컬러 해석기를 생성할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:809
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1135
+msgid "Unable to delete this share right now."
+msgstr "지금은 이 공유를 삭제할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:895
 msgid "Unable to generate the automatic derived value."
 msgstr "자동 파생 값을 생성할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:21
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:62
 msgid "Unable to load %s."
 msgstr "%s을(를) 로드할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:482
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:549
 msgid "Unable to load the Aurora stylesheet."
 msgstr "Aurora 스타일시트를 로드할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:824
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1976
+msgid "Unable to load this theme right now. Please try again."
+msgstr "지금은 이 테마를 불러올 수 없습니다. 다시 시도해 주세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4160
+msgid "Unable to reach the theme store right now."
+msgstr "지금은 테마 스토어에 연결할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:911
 msgid "Unable to resolve color expressions."
 msgstr "색상 표현식을 해석할 수 없습니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:177
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:192
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:193
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:217
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:238
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:243
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:244
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1088
+msgid "Unable to restore the previous configuration."
+msgstr "이전 구성을 복원할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1114
+msgid "Unable to share this configuration right now."
+msgstr "지금은 이 구성을 공유할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1127
+msgid "Unable to update this share right now."
+msgstr "지금은 이 공유를 업데이트할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1848
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2589
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2710
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3045
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3647
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:195
-msgid "Up to date"
-msgstr "최신 상태"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2436
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2511
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3215
+msgid "Unknown error"
+msgstr "알 수 없는 오류"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:59
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:191
-msgid "Update"
-msgstr "업데이트"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2607
+msgid "Unread"
+msgstr "읽지 않음"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:33
-msgid "Update Package"
-msgstr "패키지 업데이트"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:37
+msgid "Unsupported file type. Allowed: %s"
+msgstr "지원하지 않는 파일 형식입니다. 허용: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:124
-msgid ""
-"Update complete. Reload to apply the changes. If the old version persists, "
-"clear your browser cache or use a private window."
-msgstr ""
-"업데이트가 완료되었습니다. 변경 사항을 적용하려면 새로고침하세요. 만약 이전 "
-"버전이 계속 유지된다면 브라우저 캐시를 지우거나 비밀 모드(시크릿 창)를 사용"
-"해 보세요."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2083
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2285
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2863
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:942
+msgid "Untitled theme"
+msgstr "제목 없는 테마"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:151
-msgid "Update failed: %s"
-msgstr "업데이트 실패: %s"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2452
+msgid "Update source added"
+msgstr "업데이트 소스가 추가되었습니다"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:66
-msgid "Updating Package"
-msgstr "패키지 업데이트 중"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2824
+msgid "Update with current configuration"
+msgstr "현재 구성으로 업데이트"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2240
-msgid ""
-"Upload and manage images for icons, favicons, PWA assets, and the login "
-"background. Files are stored in <code>/www/luci-static/aurora/images/</code>."
-msgstr ""
-"아이콘, 파비콘, PWA 자산 및 로그인 배경용 이미지를 업로드하고 관리합니다. 파"
-"일은 <code>/www/luci-static/aurora/images/</code>에 저장됩니다."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2349
+msgid "Updated routers no longer see them. Update each one from this router to relist it — the link, the downloads and the name are kept."
+msgstr "업데이트된 라우터에서는 더 이상 보이지 않습니다. 이 라우터에서 각각 업데이트하면 다시 표시됩니다 — 링크, 다운로드 수, 이름은 그대로 유지됩니다."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2399
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2808
+msgid "Updated routers no longer see this theme. Update it to relist — link and downloads are kept."
+msgstr "업데이트된 라우터에서는 이 테마가 더 이상 보이지 않습니다. 업데이트하면 다시 표시됩니다 — 링크와 다운로드 수는 그대로 유지됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2592
+msgid "Updates"
+msgstr "새 소식"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2324
+msgid "Upgrading Aurora needs its update source. Once added, upgrades happen in System → Software like any other OpenWrt package."
+msgstr "Aurora를 업그레이드하려면 업데이트 소스가 필요합니다. 추가하고 나면 다른 OpenWrt 패키지처럼 시스템 → 소프트웨어에서 업그레이드합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3251
+msgid "Upload and manage images for icons, favicons, PWA assets, and page backgrounds. Files are stored in <code>/www/luci-static/aurora/images/</code>."
+msgstr "아이콘, 파비콘, PWA 자산, 페이지 배경용 이미지를 업로드하고 관리합니다. 파일은 <code>/www/luci-static/aurora/images/</code>에 저장됩니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:67
 msgid "Upload failed"
 msgstr "업로드 실패"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2371
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:64
 msgid "Upload failed (HTTP %s)"
 msgstr "업로드 실패 (HTTP %s)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2388
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:342
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3653
 msgid "Upload failed: %s"
 msgstr "업로드 실패: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:347
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
-msgid "Version Management"
-msgstr "버전 관리"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3465
+msgid "Uploaded with the theme, %s"
+msgstr "테마와 함께 업로드됨, %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3682
+msgid "Uploading %s… %d%%"
+msgstr "%s 업로드 중… %d%%"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3681
+msgid "Uploading %s… %d%% (%d/%d)"
+msgstr "%s 업로드 중… %d%% (%d/%d)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1109
+msgid "Uploading the assets failed. Check this computer's internet connection and try again."
+msgstr "자산 업로드에 실패했습니다. 이 컴퓨터의 인터넷 연결을 확인한 뒤 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:218
 msgid "Warning"
 msgstr "경고"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:293
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:328
 msgid "Warning Surface"
 msgstr "경고 서페이스"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2724
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4018
+msgid "What gets shared"
+msgstr "공유되는 항목"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3232
+msgid "What is this? Where did it come from?"
+msgstr "이게 뭔가요? 어디서 온 건가요?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3920
+msgid "Where this configuration goes"
+msgstr "이 구성이 올라갈 곳"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3378
+msgid "Will replace the existing '%s'."
+msgstr "기존 '%s'을(를) 대체합니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2072
+msgid "Works offline"
+msgstr "오프라인 사용 가능"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1100
+msgid "You've published as much as one router may publish today. Try again tomorrow."
+msgstr "이 공유기가 오늘 게시할 수 있는 양을 다 썼습니다. 내일 다시 시도하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3763
+msgid "Your creator identity lives only on this router — back it up so a reflash can't take it."
+msgstr "제작자 신원은 이 공유기에만 존재합니다. 펌웨어를 다시 올려도 잃지 않도록 백업하세요."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1095
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1096
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1121
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1122
+msgid "Your current configuration can't be shared right now."
+msgstr "현재 구성은 지금 공유할 수 없습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1044
+msgid "Your current settings are backed up before applying, and you can roll back with one click afterwards."
+msgstr "적용 전에 현재 설정이 백업되며, 적용 후 클릭 한 번으로 되돌릴 수 있습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2292
+msgid "Your shares"
+msgstr "내 공유"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2628
+msgid "You’re all caught up."
+msgstr "모두 확인했습니다."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3925
 msgid "e.g., Network Interfaces"
 msgstr "예: 네트워크 인터페이스"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2204
-msgid "unknown error"
-msgstr "알 수 없는 오류"

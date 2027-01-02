@@ -1,1116 +1,2073 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2737
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3914
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "%d downloads"
+msgstr "%d downloads"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3544
+msgid "%d included, %s"
+msgstr "%d inbegrepen, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3183
+msgid "%d need an update"
+msgstr "%d moeten worden bijgewerkt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3180
+msgid "%d need an update before %s"
+msgstr "%d moeten vóór %s worden bijgewerkt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3188
+msgid "%d not listed for updated routers"
+msgstr "%d niet getoond op bijgewerkte routers"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3554
+msgid "%d not shared — only PNG and SVG under %s travel with a theme"
+msgstr "%d worden niet gedeeld — alleen PNG en SVG onder %s reizen met een thema mee"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2345
+msgid "%d of your shared themes are not listed for updated routers"
+msgstr "%d van je gedeelde thema's worden niet getoond op bijgewerkte routers"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2357
+msgid "%d of your shared themes need an update"
+msgstr "%d van je gedeelde thema's moeten worden bijgewerkt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3528
+msgid "%d shortcuts"
+msgstr "%d snelkoppelingen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2788
+msgid "%s available"
+msgstr "%s beschikbaar"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3938
 msgid "(No icons uploaded)"
 msgstr "(Geen iconen geüpload)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2570
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3836
 msgid "(None)"
 msgstr "(Geen)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2594
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:753
+msgid "(disabled)"
+msgstr "(uitgeschakeld)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3913
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:810
+msgid "1 download"
+msgstr "1 download"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3182
+msgid "1 needs an update"
+msgstr "1 moet worden bijgewerkt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3179
+msgid "1 needs an update before %s"
+msgstr "1 moet vóór %s worden bijgewerkt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3187
+msgid "1 not listed for updated routers"
+msgstr "1 niet getoond op bijgewerkte routers"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2344
+msgid "1 of your shared themes is not listed for updated routers"
+msgstr "1 van je gedeelde thema's wordt niet getoond op bijgewerkte routers"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2356
+msgid "1 of your shared themes needs an update"
+msgstr "1 van je gedeelde thema's moet worden bijgewerkt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3527
+msgid "1 shortcut"
+msgstr "1 snelkoppeling"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3860
 msgid "192×192 icon for the installable web app manifest."
 msgstr "192×192 icoon voor het manifest van de installeerbare web-app."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2600
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3866
 msgid "512×512 icon for the installable web app manifest."
 msgstr "512×512 icoon voor het manifest van de installeerbare web-app."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:175
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:229
 msgid "Accent for errors, destructive controls, and critical states."
 msgstr "Accent voor fouten, destructieve elementen en kritieke toestanden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:156
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:214
 msgid "Accent for informational alerts, labels, and tooltips."
 msgstr "Accent voor informatieve meldingen, labels en tooltips."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:197
 msgid "Accent for primary buttons, active navigation, and selected states."
-msgstr ""
-"Accent voor primaire knoppen, actieve navigatie en geselecteerde toestanden."
+msgstr "Accent voor primaire knoppen, actieve navigatie en geselecteerde toestanden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:168
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:224
 msgid "Accent for successful operations and healthy status."
 msgstr "Accent voor succesvolle bewerkingen en gezonde status."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:219
 msgid "Accent for warnings, notices, and validation messages."
 msgstr "Accent voor waarschuwingen, opmerkingen en validatieberichten."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:361
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:382
 msgid "Accents for notifications, validation, and status feedback."
 msgstr "Accenten voor meldingen, validatie en statusfeedback."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2528
-msgid "Actions"
-msgstr "Acties"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2481
+msgid "Add"
+msgstr "Toevoegen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2708
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3909
 msgid "Add shortcuts, assign icons, and drag rows to reorder them."
-msgstr ""
-"Snelkoppelingen toevoegen, iconen toewijzen en rijen slepen om ze te ordenen."
+msgstr "Snelkoppelingen toevoegen, iconen toewijzen en rijen slepen om ze te ordenen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1537
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2321
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2422
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2470
+msgid "Add the Aurora update source"
+msgstr "Aurora-updatebron toevoegen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2331
+msgid "Add update source"
+msgstr "Updatebron toevoegen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2423
+msgid "Adding the update source…"
+msgstr "Updatebron wordt toegevoegd…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2474
+msgid "Afterwards you can upgrade Aurora in System → Software, like any other OpenWrt package."
+msgstr "Daarna kunt u Aurora bijwerken via Systeem → Software, net als elk ander OpenWrt-pakket."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2606
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4058
+msgid "All"
+msgstr "Alle"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:169
 msgid "Amber Sand"
 msgstr "Amberzand"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2592
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:946
+msgid "Anonymous"
+msgstr "Anoniem"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4023
+msgid "Anyone who applies this gets all of it. You can update or remove it later."
+msgstr "Iedereen die dit toepast, krijgt dit allemaal. U kunt het later bijwerken of verwijderen."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:383
+msgid "App Icon"
+msgstr "App-pictogram"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3858
 msgid "App Icon 192×192"
 msgstr "App-icoon 192×192"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2598
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3864
 msgid "App Icon 512×512"
 msgstr "App-icoon 512×512"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2586
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3852
 msgid "Apple Touch Icon"
 msgstr "Apple Touch-icoon"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1665
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1671
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1742
+msgid "Applied."
+msgstr "Toegepast."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1195
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1210
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1720
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1855
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1942
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2001
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2216
 msgid "Apply"
 msgstr "Toepassen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1614
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1618
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1788
+msgid "Apply Configuration"
+msgstr "Configuratie toepassen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1696
+msgid "Apply My Configuration"
+msgstr "Mijn configuratie toepassen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1821
 msgid "Apply Preset"
 msgstr "Preset toepassen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1655
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1847
 msgid "Apply failed: %s"
 msgstr "Toepassen mislukt: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1623
-msgid ""
-"Apply the '%s' preset now? It is saved immediately and the page reloads. "
-"Presets set the light and dark colors only — layout, typography, branding, "
-"navigation, and toolbar are left unchanged."
-msgstr ""
-"De '%s' preset nu toepassen? Deze wordt direct opgeslagen en de pagina wordt "
-"herladen. Presets stellen alleen de lichte en donkere kleuren in — lay-out, "
-"typografie, branding, navigatie en werkbalk blijven ongewijzigd."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1208
+msgid "Apply it anyway? Your current settings are backed up first."
+msgstr "Toch toepassen? Uw huidige instellingen worden eerst geback-upt."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1635
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1825
+msgid "Apply the '%s' preset now? It is saved immediately and the page reloads. A preset carries a whole look — colors, navigation, spacing, corner radius, content width, fonts and shortcuts. Whatever the theme you are wearing now brought with it is replaced; images you uploaded yourself stay as they are."
+msgstr "Preset '%s' nu toepassen? Het wordt meteen opgeslagen en de pagina wordt herladen. Een preset brengt een compleet uiterlijk mee: kleuren, navigatie, tussenruimte, hoekradius, contentbreedte, lettertypen en snelkoppelingen. Alles wat het thema dat u nu draagt heeft meegebracht wordt vervangen; afbeeldingen die u zelf hebt geüpload blijven zoals ze zijn."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1191
+msgid "Apply this configuration now? Your current settings are backed up first."
+msgstr "Deze configuratie nu toepassen? Uw huidige instellingen worden eerst geback-upt."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1705
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1766
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1798
+msgid "Applying"
+msgstr "Toepassen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1831
 msgid "Applying preset..."
 msgstr "Preset toepassen..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1634
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1785
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1933
+msgid "Applying replaces the shortcuts above and removes the logo, icons and backgrounds the current theme brought with it. Images you uploaded yourself stay as they are."
+msgstr "Toepassen vervangt de snelkoppelingen hierboven en verwijdert het logo, de pictogrammen en de achtergronden die het huidige thema heeft meegebracht. Afbeeldingen die u zelf hebt geüpload blijven zoals ze zijn."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1767
+msgid "Applying this configuration…"
+msgstr "Configuratie wordt toegepast…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1076
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1732
+msgid "Applying timed out. Please try again."
+msgstr "Toepassen duurde te lang. Probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1830
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2493
 msgid "Applying..."
 msgstr "Toepassen..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:38
-msgid ""
-"Are you sure you want to update <strong>%h</strong> to version <strong>%h</"
-"strong>?"
-msgstr ""
-"Weet u zeker dat u <strong>%h</strong> wilt bijwerken naar versie "
-"<strong>%h</strong>?"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1706
+msgid "Applying…"
+msgstr "Bezig met toepassen…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2527
-msgid "Asset Filename"
-msgstr "Bestandsnaam van asset"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2796
+msgid "Assets not approved"
+msgstr "Bestanden niet goedgekeurd"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2551
-msgid ""
-"Assign uploaded images to icons, favicons, PWA metadata, and the login "
-"background. Saved on Save or Save & Apply."
-msgstr ""
-"Wijs geüploade afbeeldingen toe aan iconen, favicons, PWA-metadata en de "
-"login-achtergrond. Wordt opgeslagen bij Opslaan of Opslaan & Toepassen."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2371
+msgid "Assets not approved: %s"
+msgstr "Assets niet goedgekeurd: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3816
+msgid "Assign uploaded images to icons, favicons, and PWA metadata. Saved on Save or Save & Apply."
+msgstr "Wijs geüploade afbeeldingen toe aan iconen, favicons en PWA-metadata. Opgeslagen met Opslaan of Opslaan & toepassen."
 
 #: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:3
-msgid "Aurora Settings"
-msgstr "Aurora-instellingen"
+msgid "Aurora Theme Design"
+msgstr "Aurora-themaontwerp"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1520
-msgid "Aurora Theme Settings"
-msgstr "Aurora-thema-instellingen"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:957
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1318
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:111
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3205
+msgid "Back up identity"
+msgstr "Identiteit back-uppen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3067
+msgid "Back up your creator identity"
+msgstr "Back-up van je makersidentiteit"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3788
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3802
+msgid "Backdrop Scrim"
+msgstr "Achtergrondsluier"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Backed up"
+msgstr "Back-up gemaakt"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:175
 msgid "Background"
 msgstr "Achtergrond"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:309
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:339
 msgid "Background for error alerts and destructive-action messages."
 msgstr "Achtergrond voor foutmeldingen och berichten over destructieve acties."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:286
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:322
 msgid "Background for informational alerts, labels, and tooltips."
 msgstr "Achtergrond voor informatieve meldingen, labels en tooltips."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:301
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:334
 msgid "Background for success alerts and healthy-state labels."
 msgstr "Achtergrond voor succesmeldingen en labels voor een gezonde status."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:294
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:329
 msgid "Background for warning alerts, notices, and labels."
 msgstr "Achtergrond for waarschuwingsmeldingen, opmerkingen en labels."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:121
-msgid "Base surface for panels, cards, forms, tables, and neutral controls."
-msgstr ""
-"Basisoppervlak voor panelen, kaarten, formulieren, tabellen en neutrale "
-"elementen."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2871
+msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
+msgstr "Basis hoekstraal toegepast op knoppen, invoervelden, kaarten en oppervlakken."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:135
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2858
+msgid "Base spacing unit that scales padding and gaps across the interface."
+msgstr "Basisafstandseenheid die padding en gaten over de interface schaalt."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:183
+msgid "Base surface for panels, cards, forms, tables, and neutral controls."
+msgstr "Basisoppervlak voor panelen, kaarten, formulieren, tabellen en neutrale elementen."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:196
 msgid "Brand"
 msgstr "Brand"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2238
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3250
 msgid "Brand Asset Library"
 msgstr "Merk-assetbibliotheek"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:234
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:283
 msgid "Brand Hover"
 msgstr "Brand Hover"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:391
 msgid "Brand Interaction Details"
 msgstr "Details brand-interactie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:245
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:291
 msgid "Brand-tinted surface for active navigation and selected states."
-msgstr ""
-"In brand-kleur getint oppervlak voor actieve navigatie en geselecteerde "
-"toestanden."
+msgstr "In brand-kleur getint oppervlak voor actieve navigatie en geselecteerde toestanden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1975
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2804
 msgid "Branding & Shortcuts"
-msgstr "Branding & Snelkoppelingen"
+msgstr "Huisstijl en snelkoppelingen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1573
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4059
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2371
 msgid "Built-in"
 msgstr "Ingebouwd"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1627
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1776
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1854
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2467
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:48
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:969
+msgid "Bundled content"
+msgstr "Meegeleverde inhoud"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:274
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1166
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2563
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:348
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:370
 msgid "Canvas and panel surfaces that frame the interface."
 msgstr "Canvas- en paneeloppervlakken die de interface omlijsten."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:388
-msgid "Check for Updates"
-msgstr "Controleren op updates"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3814
+msgid "Change your name"
+msgstr "Je naam wijzigen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:351
-msgid ""
-"Check for and install updates to the Aurora theme and configuration "
-"packages, pulled from their latest GitHub releases."
-msgstr ""
-"Controleer op updates en installeer updates voor het Aurora-thema en de "
-"configuratiepakketten, opgehaald van hun nieuwste GitHub-releases."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:451
+msgid "Changes preview here instantly; Save or Save & Apply persists them."
+msgstr "Wijzigingen worden hier direct getoond; Opslaan of Opslaan en toepassen maakt ze definitief."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1750
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2458
 msgid "Checking file…"
 msgstr "Bestand controleren…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:239
-msgid "Checking for updates..."
-msgstr "Controleren op updates..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:227
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:264
-msgid "Checking..."
-msgstr "Controleren..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1326
 msgid "Choose a literal color for this token"
 msgstr "Kies een exacte kleur voor dit token"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2740
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3941
 msgid "Choose an uploaded icon for this shortcut"
 msgstr "Kies een geüpload icoon voor deze snelkoppeling"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:162
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3272
+msgid "Choose backup file…"
+msgstr "Back-upbestand kiezen…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3701
+msgid "Choose the name to publish under."
+msgstr "Kies de naam waaronder je publiceert."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1870
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1979
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3099
 msgid "Close"
 msgstr "Sluiten"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1973
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1905
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1963
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2802
 msgid "Colors"
 msgstr "Kleuren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:373
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:456
+msgid "Colors only"
+msgstr "Alleen kleuren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Community"
+msgstr "Community"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1932
+msgid "Computed from the source colors; leave a field empty to keep its automatic value."
+msgstr "Berekend uit de bronkleuren; laat een veld leeg om de automatische waarde te behouden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2716
 msgid "Config"
 msgstr "Configuratie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1953
-msgid "Config:"
-msgstr "Configuratie:"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1718
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2426
 msgid "Configuration exported successfully."
 msgstr "Configuratie succesvol geëxporteerd."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1797
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2505
 msgid "Configuration imported successfully."
 msgstr "Configuratie succesvol geïmporteerd."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2043
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:308
+msgid "Confirm Upload"
+msgstr "Upload bevestigen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3569
+msgid "Content"
+msgstr "Inhoud"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2885
 msgid "Content Max Width"
 msgstr "Maximale breedte inhoud"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3448
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:913
+msgid "Content Width"
+msgstr "Inhoudsbreedte"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:264
 msgid "Control Fill"
 msgstr "Veldvulling"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2032
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3046
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3041
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3048
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:909
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2869
 msgid "Corner Radius"
 msgstr "Hoekstraal"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:173
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2435
+msgid "Could not add the update source: %s"
+msgstr "Kan de updatebron niet toevoegen: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3059
+msgid "Couldn't copy. The identity is shown above — select it and copy it manually."
+msgstr "Kopiëren lukte niet. De identiteit staat hierboven — selecteer en kopieer haar handmatig."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1074
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1097
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1123
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1131
+msgid "Couldn't reach the theme store. Please try again."
+msgstr "Themawinkel is niet bereikbaar. Probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1108
+msgid "Couldn't read one of the assets from this router. Try reloading the page."
+msgstr "Een van de bestanden kon niet van de router worden gelezen. Herlaad de pagina en probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2996
+msgid "Couldn't read your identity. Please try again."
+msgstr "Je identiteit kon niet worden gelezen. Probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3286
+msgid "Couldn't restore that identity. Check it and try again."
+msgstr "Die identiteit kon niet worden hersteld. Controleer haar en probeer opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1117
+msgid "Couldn't save that name. Try again."
+msgstr "Kan die naam niet opslaan. Probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3235
+msgid "Created automatically the first time you publish — no sign-up, no password. It decides which configurations in the store are yours, and who can change or remove them. Backing it up saves an identity backup file; import that file after a reflash, or on a new router, and your work comes back to you."
+msgstr "Wordt automatisch aangemaakt zodra je voor het eerst publiceert — geen registratie, geen wachtwoord. Ze bepaalt welke configuraties in de winkel van jou zijn en wie ze mag wijzigen of verwijderen. Een back-up slaat een identiteitsback-upbestand op; importeer dat na een herinstallatie of op een nieuwe router en je werk komt weer bij je terug."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3137
+msgid "Created the first time you publish — or restore one you backed up."
+msgstr "Wordt aangemaakt bij je eerste publicatie — of herstel er een uit een back-up."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2344
+msgid "Custom"
+msgstr "Aangepast"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2917
+msgid "Custom Fonts"
+msgstr "Aangepaste lettertypen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:560
+msgid "Custom admin interface background"
+msgstr "Aangepaste achtergrond van de beheerinterface"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:578
+msgid "Custom app icons"
+msgstr "Aangepaste app-pictogrammen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:551
+msgid "Custom login page background"
+msgstr "Aangepaste achtergrond voor de inlogpagina"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:542
+msgid "Custom logo"
+msgstr "Aangepast logo"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:569
+msgid "Custom site icons"
+msgstr "Aangepaste sitepictogrammen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:635
+msgid "Custom toolbar icons"
+msgstr "Aangepaste werkbalkpictogrammen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:228
 msgid "Danger"
 msgstr "Gevaar"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:307
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:338
 msgid "Danger Surface"
 msgstr "Gevaar-oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:316
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:345
 msgid "Danger Surface Hover"
 msgstr "Gevaar-oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1987
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:357
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:890
+msgid "Dark"
+msgstr "Donker"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2816
 msgid "Dark Mode"
 msgstr "Donkere modus"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1534
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:166
 msgid "Default"
 msgstr "Standaard"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:129
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:190
 msgid "Default foreground for headings, body text, icons, and form values."
-msgstr ""
-"Domyślny kolor pierwszego planu dla nagłówków, tekstu głównego, ikon i "
-"wartości formularzy."
+msgstr "Domyślny kolor pierwszego planu dla nagłówków, tekstu głównego, ikon i wartości formularzy."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2503
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2509
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:395
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2833
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2460
-msgid ""
-"Delete '%s' from /www/luci-static/aurora/images/? Theme settings that "
-"reference it may need updating."
-msgstr ""
-"'%s' verwijderen uit /www/luci-static/aurora/images/? Thema-instellingen die "
-"hiernaar verwijzen moeten mogelijk worden bijgewerkt."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3309
+msgid "Delete '%s' from /www/luci-static/aurora/images/? Theme settings that reference it may need updating."
+msgstr "'%s' verwijderen uit /www/luci-static/aurora/images/? Thema-instellingen die hiernaar verwijzen moeten mogelijk worden bijgewerkt."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2455
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2953
+msgid "Delete '%s'? The interface will fall back to the default typeface."
+msgstr "'%s' verwijderen? De interface valt terug op het standaardlettertype."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3308
 msgid "Delete Brand Asset"
 msgstr "Merk-asset verwijderen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2484
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2952
+msgid "Delete Custom Font"
+msgstr "Aangepast lettertype verwijderen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2756
+msgid "Delete Share"
+msgstr "Deling verwijderen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+msgid "Delete failed: %s"
+msgstr "Verwijderen mislukt: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2757
+msgid "Delete this shared configuration from the theme store?"
+msgstr "Deze gedeelde configuratie uit de themawinkel verwijderen?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2765
+msgid "Deleted."
+msgstr "Verwijderd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3322
 msgid "Deleted: %s"
 msgstr "Verwijderd: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2475
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3314
 msgid "Deleting…"
 msgstr "Verwijderen…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1050
-msgid "Derived Color Tokens"
-msgstr "Pochodne tokeny kolorów"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1928
+msgid "Derived Colors"
+msgstr "Afgeleide kleuren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:371
-msgid ""
-"Derived from the brand color: hover states, subtle fills, focus rings, and "
-"progress meters."
-msgstr ""
-"Afgeleid van de brand-kleur: hover-staten, subtiele invullingen, focusringen "
-"en voortgangsmeters."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:392
+msgid "Derived from the brand color: hover states, subtle fills, focus rings, and progress meters."
+msgstr "Afgeleid van de brand-kleur: hover-staten, subtiele invullingen, focusringen en voortgangsmeters."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:378
-msgid ""
-"Derived from the canvas, surface, and text colors: muted and subtle text, "
-"borders, overlays, and menu layers."
-msgstr ""
-"Afgeleid van de canvas-, oppervlakte- och tekstkleuren: gedempte en subtiele "
-"tekst, randen, overlays och menulagen."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:399
+msgid "Derived from the canvas, surface, and text colors: muted and subtle text, borders, overlays, and menu layers."
+msgstr "Afgeleid van de canvas-, oppervlakte- och tekstkleuren: gedempte en subtiele tekst, randen, overlays och menulagen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:406
 msgid "Derived from the status accents: alert, label, and badge backgrounds."
-msgstr ""
-"Afgeleid van de statusaccenten: achtergronden voor meldingen, labels en "
-"badges."
+msgstr "Afgeleid van de statusaccenten: achtergronden voor meldingen, labels en badges."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:324
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4009
+msgid "Description"
+msgstr "Beschrijving"
+
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
+msgid "Design Studio"
+msgstr "Ontwerpstudio"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2205
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2221
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3570
+msgid "Details"
+msgstr "Details"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:351
 msgid "Dimming backdrop behind modal dialogs."
 msgstr "Dimmen van de backdrop achter modale dialoogvensters."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:67
-msgid "Downloading update files..."
-msgstr "Updatebestanden downloaden..."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2574
+msgid "Done"
+msgstr "Klaar"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2336
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3093
+msgid "Download backup file"
+msgstr "Back-upbestand downloaden"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3408
+msgid "Downloads"
+msgstr "Downloads"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2999
+msgid "Drop a .woff2 font here, or click to browse"
+msgstr "Sleep een .woff2-lettertype hierheen of klik om te bladeren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3351
 msgid "Drop image asset here, or click to browse"
 msgstr "Sleep afbeelding hiernaartoe, of klik om te bladeren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2013
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:158
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2843
 msgid "Dropdown"
 msgstr "Dropdown"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2717
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3918
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3957
 msgid "Enabled"
 msgstr "Ingeschakeld"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2732
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3933
 msgid "Enter a LuCI shortcut URL"
 msgstr "Voer een LuCI-snelkoppeling-URL in"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2726
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3556
+msgid "Enter a number between %d and %d"
+msgstr "Voer een getal in tussen %d en %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3927
 msgid "Enter a shortcut label"
 msgstr "Voer een label voor de snelkoppeling in"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1879
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2588
 msgid "Error: %s"
 msgstr "Fout: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1188
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1858
 msgid "Expand or collapse this group"
 msgstr "Klap deze groep uit of in"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1731
-msgid "Export"
-msgstr "Exporteren"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2439
+msgid "Export configuration"
+msgstr "Configuratie exporteren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1678
-msgid "Export Aurora Settings"
-msgstr "Aurora-instellingen exporteren"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1683
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2391
 msgid "Export failed"
 msgstr "Exporteren mislukt"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1725
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2433
 msgid "Export failed: %s"
 msgstr "Exporteren mislukt: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:320
-msgid "Failed to check for updates: %s. Check your internet connection."
-msgstr "Controleren op updates mislukt: %s. Controleer uw internetverbinding."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2492
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3330
 msgid "Failed to delete: %s"
 msgstr "Verwijderen mislukt: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:225
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:276
 msgid "Faint Hover"
 msgstr "Lichte hover"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2576
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3842
 msgid "Favicon (ICO / Legacy)"
 msgstr "Favicon (ICO / Legacy)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2565
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3831
 msgid "Favicon (PNG)"
 msgstr "Favicon (PNG)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:392
-msgid ""
-"Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; "
-"other formats can be typed."
-msgstr ""
-"Velden accepteren #hex, rgb(), hsl(), lab() en oklch(). De kiezer vult hex "
-"in; andere formaten kunnen worden getypt."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:441
+msgid "Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; other formats can be typed."
+msgstr "Velden accepteren #hex, rgb(), hsl(), lab() en oklch(). De kiezer vult hex in; andere formaten kunnen worden getypt."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:206
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:42
+msgid "File is %s, exceeding the 8MB limit."
+msgstr "Bestand is %s en overschrijdt de limiet van 8 MB."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3402
+msgid "Filename (with extension)"
+msgstr "Bestandsnaam (met extensie)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:265
 msgid "Fill for form controls: inputs, selects, textareas, and checkboxes."
 msgstr "Vulkleur voor formuliervelden: invoervelden, keuzelijsten, tekstvakken en selectievakjes."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2688
-msgid "Floating shortcut launcher shown along the right edge of the interface."
-msgstr ""
-"Zwevende snelkoppeling-launcher weergegeven aan de rechterkant van de "
-"interface."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3674
+msgid "Finishing…"
+msgstr "Afronden…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:261
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3888
+msgid "Floating shortcut launcher shown along the right edge of the interface."
+msgstr "Zwevende snelkoppeling-launcher weergegeven aan de rechterkant van de interface."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:587
+msgid "Floating toolbar shortcuts"
+msgstr "Snelkoppelingen van de zwevende werkbalk"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:304
 msgid "Focus Ring"
 msgstr "Focusring"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:263
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:305
 msgid "Focus outline for inputs, selects, and keyboard-operated controls."
-msgstr ""
-"Focus-omlijning voor invoervelden, selecties en via het toetsenbord bediende "
-"elementen."
+msgstr "Focus-omlijning voor invoervelden, selecties en via het toetsenbord bediende elementen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2146
-msgid "Font CSS file is empty"
-msgstr "Lettertype CSS-bestand is leeg"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3009
+msgid "Font family name, e.g. MiSans"
+msgstr "Lettertypenaam, bijv. MiSans"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2142
-msgid "Font CSS file is not available"
-msgstr "Lettertype CSS-bestand is niet beschikbaar"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3087
 msgid "Font for code, command output, and the system log viewer."
 msgstr "Lettertype voor code, opdrachtuitvoer en de systeemlogboekviewer."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:354
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3454
+msgid "Fonts"
+msgstr "Lettertypen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:375
 msgid "Foregrounds, hyperlinks, the brand color, and its contrast text."
-msgstr ""
-"Voorgronden, hyperlinks, de brand-kleur en de bijbehorende contrasttekst."
+msgstr "Voorgronden, hyperlinks, de brand-kleur en de bijbehorende contrasttekst."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2619
-msgid "Full-screen login page background; use a wide image."
-msgstr ""
-"Volledig scherm achtergrond voor inlogpagina; gebruik een brede afbeelding."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2325
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2479
+msgid "From openwrt.eamonxg.fun; the signing key ships with this package."
+msgstr "Van openwrt.eamonxg.fun; de ondertekeningssleutel zit in dit pakket."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2034
-msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
-msgstr ""
-"Basis hoekstraal toegepast op knoppen, invoervelden, kaarten en oppervlakken."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3787
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3801
+msgid "Frosted Blur"
+msgstr "Matglasvervaging"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2023
-msgid "Base spacing unit that scales padding and gaps across the interface."
-msgstr "Basisafstandseenheid die padding en gaten over de interface schaalt."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3614
+msgid "Give it a name"
+msgstr "Geef het een naam"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2456
+msgid "Go to Software"
+msgstr "Naar Software"
 
 #: applications/luci-app-aurora-config/root/usr/share/rpcd/acl.d/luci-app-aurora.json:3
 msgid "Grant access to Aurora theme configuration"
 msgstr "Toegang verlenen tot de Aurora-thema-configuratie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:218
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:271
 msgid "Hairline"
 msgstr "Haarlijn"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2588
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Hidden"
+msgstr "Verborgen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3026
+msgid "Hide"
+msgstr "Verbergen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3854
 msgid "Home Screen icon for iOS and iPadOS."
 msgstr "Beginscherm-icoon voor iOS en iPadOS."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:227
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4060
+msgid "Hot"
+msgstr "Populair"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:277
 msgid "Hover fill for menu items, table rows, and neutral controls."
 msgstr "Hover-invulling voor menu-items, tabelrijen en neutrale elementen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:317
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:346
 msgid "Hover fill for quiet destructive and delete controls."
 msgstr "Hover-invulling voor subtiele destructieve en verwijderknoppen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:254
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:298
 msgid "Hover fill for subtle primary buttons and selected surfaces."
-msgstr ""
-"Hover-invulling voor subtiele primaire knoppen en geselecteerde oppervlakken."
+msgstr "Hover-invulling voor subtiele primaire knoppen en geselecteerde oppervlakken."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:236
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:284
 msgid "Hover state for filled primary buttons and high-emphasis controls."
-msgstr ""
-"Hover-status voor gevulde primaire knoppen en elementen met hoge nadruk."
+msgstr "Hover-status voor gevulde primaire knoppen en elementen met hoge nadruk."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:150
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4004
+msgid "How it looks in the store"
+msgstr "Hoe het eruitziet in de winkel"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1959
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2234
+msgid "How this router looked before you applied a theme from the store."
+msgstr "Zo zag deze router eruit voordat je een thema uit de store toepaste."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:209
 msgid "Hyperlinks in page content, help text, and status output."
 msgstr "Hyperlinks in pagina-inhoud, helptekst och statusuitvoer."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2734
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3935
 msgid "Icon"
 msgstr "Icoon"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1816
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1836
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:983
+msgid "Images: %s in total."
+msgstr "Afbeeldingen: %s in totaal."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2524
 msgid "Import"
 msgstr "Importeren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1758
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2466
 msgid "Import Aurora Configuration?"
 msgstr "Aurora-configuratie importeren?"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1738
-msgid "Import Aurora Settings"
-msgstr "Aurora-instellingen importeren"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2544
+msgid "Import configuration"
+msgstr "Configuratie importeren"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1808
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1825
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2516
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2533
 msgid "Import failed: %s"
 msgstr "Importeren mislukt: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1763
-msgid ""
-"Importing replaces /etc/config/aurora, applies all settings, and reloads the "
-"page. Uploaded images stay on disk."
-msgstr ""
-"Importeren vervangt /etc/config/aurora, past alle instellingen toe en "
-"herlaadt de pagina. Geüploade afbeeldingen blijven op de schijf staan."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2470
+msgid "Importing replaces /etc/config/aurora, applies all settings, and reloads the page. Uploaded images stay on disk."
+msgstr "Importeren vervangt /etc/config/aurora, past alle instellingen toe en herlaadt de pagina. Geüploade afbeeldingen blijven op de schijf staan."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1784
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2492
 msgid "Importing..."
 msgstr "Importeren..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:155
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2788
+msgid "In review — appears in the store once its assets are approved."
+msgstr "In beoordeling — verschijnt in de store zodra de bestanden zijn goedgekeurd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1875
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:829
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:832
+msgid "In use"
+msgstr "In gebruik"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/preload/aurora-notices.js:91
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4053
+msgid "Inbox"
+msgstr "Inbox"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3511
+msgid "Included, %s"
+msgstr "Inbegrepen, %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1001
+msgid "Includes %s of font files. They are stored in the router's writable partition, which is shared with installed packages — on devices with little flash, check the free space first. Fonts are not kept across a firmware upgrade and have to be applied again."
+msgstr "Bevat %s aan lettertypebestanden. Ze staan op de beschrijfbare partitie van de router, die gedeeld wordt met geïnstalleerde pakketten — controleer op apparaten met weinig flash eerst de vrije ruimte. Lettertypen blijven niet behouden bij een firmware-update en moeten opnieuw worden toegepast."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2091
+msgid "Includes assets"
+msgstr "Met bestanden"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:471
+msgid "Includes custom content"
+msgstr "Bevat aangepaste inhoud"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:213
 msgid "Info"
 msgstr "Info"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:284
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:321
 msgid "Info Surface"
 msgstr "Info-oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:253
 msgid "Inset layer for inputs, code blocks, table headers, and badges."
 msgstr "Ingevoegde laag voor invoervelden, codeblokken, tabelkoppen en badges."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:111
-msgid "Installation Details"
-msgstr "Installatiedetails"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2328
+msgid "Installed now: theme %s, configuration app %s."
+msgstr "Nu geïnstalleerd: thema %s, configuratie-app %s."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:395
-msgid "Installed Version"
-msgstr "Geïnstalleerde versie"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:78
-msgid "Installing update packages..."
-msgstr "Updatepakketten installeren..."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:376
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:398
 msgid "Interface Hierarchy"
 msgstr "Interface-hiërarchie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2060
-msgid ""
-"Sans-serif and monospace typefaces used across the theme. Save or Save & "
-"Apply downloads and caches the selected fonts."
-msgstr ""
-"Sans-serif en monospace lettertypen gebruikt in het thema. Opslaan of "
-"Opslaan & Toepassen downloadt en cachet de geselecteerde lettertypen."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:888
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:977
 msgid "Invalid color expression."
 msgstr "Ongeldige kleuruitdrukking."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:531
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:598
 msgid "Invalid, missing, or cyclic color expression."
 msgstr "Ongeldige, ontbrekende of cyclische kleuruitdrukking."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2344
-msgid "JPG · PNG · WebP · AVIF · SVG · GIF"
-msgstr "JPG · PNG · WebP · AVIF · SVG · GIF"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3077
+msgid "It exists only on this router. Reflashing without keeping settings erases it."
+msgstr "Hij bestaat alleen op deze router. Opnieuw flashen zonder instellingen te behouden wist hem."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:396
-msgid "Latest Version"
-msgstr "Nieuwste versie"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3352
+msgid "JPG · PNG · WebP · SVG · ICO · up to 8 MB each"
+msgstr "JPG · PNG · WebP · SVG · ICO · max. 8 MB per bestand"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1999
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3054
+msgid "Keep custom font files as small as possible, as they are stored in the router's limited flash storage."
+msgstr "Houd aangepaste lettertypebestanden zo klein mogelijk, omdat ze worden opgeslagen in de beperkte flash-opslag van de router."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:403
+msgid "Large corners"
+msgstr "Sterk afgeronde hoeken"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2828
 msgid "Layout"
 msgstr "Lay-out"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1974
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1907
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1965
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:961
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2803
 msgid "Layout & Typography"
-msgstr "Lay-out & Typografie"
+msgstr "Lay-out en typografie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:271
-msgid "Leading color for progress meters."
-msgstr "Primaire kleur voor voortgangsmeters."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2578
-msgid "Legacy ICO favicon fallback."
-msgstr "Fallback voor verouderde ICO-favicons."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1986
-msgid "Light Mode"
-msgstr "Lichte modus"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:338
-msgid "Light backdrop behind the expanded mega menu."
-msgstr "Lichte backdrop achter het uitgeklapte megamenu."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:149
-msgid "Link"
-msgstr "Link"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2617
-msgid "Login Background"
-msgstr "Inlogachtergrond"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2556
-msgid "Logo (SVG)"
-msgstr "Logo (SVG)"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:195
-msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
-msgstr ""
-"Tekst met lage nadruk voor kleine labels, placeholders en uitgeschakelde "
-"tips."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2045
-msgid "Maximum width of the centered content area."
-msgstr "Maximale breedte van het gecentreerde inhoudsgebied."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:186
-msgid "Medium-emphasis text for helper copy, metadata, and summaries."
-msgstr ""
-"Tekst met gemiddelde nadruk voor helpteksten, metadata en samenvattingen."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2012
-msgid "Mega Menu"
-msgstr "Megamenu"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:330
-msgid "Mega Menu Background"
-msgstr "Megamenu-achtergrond"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:337
-msgid "Mega Menu Scrim"
-msgstr "Megamenu Scrim"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1535
-msgid "Monochrome"
-msgstr "Monochroom"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
-msgid "Monospace Typeface"
-msgstr "Monospace lettertype"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:184
-msgid "Muted Text"
-msgstr "Gedempte tekst"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2009
-msgid "Navigation Style"
-msgstr "Navigatiestijl"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2011
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2840
 msgid "Layout pattern for the primary navigation menu."
 msgstr "Lay-outpatroon voor het primaire navigatiemenu."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2001
-msgid ""
-"Navigation, spacing, corner radius, and content width. Takes effect after "
-"Save & Apply."
-msgstr ""
-"Navigatie, afstand, hoekstraal en inhoudsbreedte. Wordt van kracht na "
-"Opslaan & Toepassen."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:312
+msgid "Leading color for progress meters."
+msgstr "Primaire kleur voor voortgangsmeters."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2522
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2540
+msgid "Learn more"
+msgstr "Meer informatie"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3844
+msgid "Legacy ICO favicon fallback."
+msgstr "Fallback voor verouderde ICO-favicons."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:356
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:889
+msgid "Light"
+msgstr "Licht"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2815
+msgid "Light Mode"
+msgstr "Lichte modus"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3425
+msgid "Light and dark, 62 values"
+msgstr "Licht en donker, 62 waarden"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:361
+msgid "Light backdrop behind the expanded mega menu."
+msgstr "Lichte backdrop achter het uitgeklapte megamenu."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:208
+msgid "Link"
+msgstr "Link"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:799
+msgid "Links marked ↗ open sites outside your router. You'll be asked to confirm before applying."
+msgstr "Links met ↗ openen sites buiten uw router. U wordt om bevestiging gevraagd voordat er wordt toegepast."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2811
+msgid "Listed until %s. Publish it again from this router to keep it listed."
+msgstr "Getoond tot %s. Publiceer het opnieuw vanaf deze router om het getoond te houden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1799
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1987
+msgid "Loading theme details…"
+msgstr "Themadetails worden geladen…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4184
+msgid "Loading…"
+msgstr "Laden…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:384
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3783
+msgid "Login Background"
+msgstr "Inlogachtergrond"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:381
+msgid "Logo"
+msgstr "Logo"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3822
+msgid "Logo (SVG)"
+msgstr "Logo (SVG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:246
+msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
+msgstr "Tekst met lage nadruk voor kleine labels, placeholders en uitgeschakelde tips."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:385
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3796
+msgid "Main Background"
+msgstr "Hoofdachtergrond"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2623
+msgid "Mark all read"
+msgstr "Alles als gelezen markeren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2573
+msgid "Mark unread"
+msgstr "Als ongelezen markeren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2291
+msgid "Marketplace"
+msgstr "Marktplaats"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2887
+msgid "Maximum width of the centered content area."
+msgstr "Maximale breedte van het gecentreerde inhoudsgebied."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:239
+msgid "Medium-emphasis text for helper copy, metadata, and summaries."
+msgstr "Tekst met gemiddelde nadruk voor helpteksten, metadata en samenvattingen."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:157
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2842
+msgid "Mega Menu"
+msgstr "Megamenu"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:355
+msgid "Mega Menu Background"
+msgstr "Megamenu-achtergrond"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:360
+msgid "Mega Menu Scrim"
+msgstr "Megamenu Scrim"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4066
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "Mine"
+msgstr "Mijn"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:917
+msgid "Mono Font"
+msgstr "Monospace-lettertype"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Mono Font File"
+msgstr "Monospace-lettertypebestand"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:167
+msgid "Monochrome"
+msgstr "Monochroom"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3017
+msgid "Monospace"
+msgstr "Monospace"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
+msgid "Monospace Typeface"
+msgstr "Monospace lettertype"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2644
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2645
+msgid "More"
+msgstr "Meer"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:238
+msgid "Muted Text"
+msgstr "Gedempte tekst"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4276
+msgid "My Shares"
+msgstr "Mijn delingen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1952
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2137
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2177
+msgid "My configuration"
+msgstr "Mijn configuratie"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3407
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4008
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3022
+msgid "Name"
+msgstr "Naam"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3395
+msgid "Name it login-bg.* to use it as the login page background."
+msgstr "Geef het de naam login-bg.* om het als achtergrond van de inlogpagina te gebruiken."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3427
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:907
+msgid "Navigation"
+msgstr "Navigatie"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2838
+msgid "Navigation Style"
+msgstr "Navigatiestijl"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2829
+msgid "Navigation, spacing, corner radius, and content width. Takes effect after Save & Apply."
+msgstr "Navigatie, afstand, hoekstraal en inhoudsbreedte. Wordt van kracht na Opslaan & Toepassen."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2591
+msgid "Needs action"
+msgstr "Actie nodig"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2872
+msgid "Needs update"
+msgstr "Bijwerken nodig"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4061
+msgid "New"
+msgstr "Nieuw"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3461
+msgid "No background selected"
+msgstr "Geen achtergrond geselecteerd"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3342
 msgid "No brand assets uploaded yet."
 msgstr "Nog geen merk-assets geüpload."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1748
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4205
+msgid "No configs here yet — go share the first one."
+msgstr "Nog geen configuraties — deel de eerste!"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3134
+msgid "No creator identity yet"
+msgstr "Nog geen makersidentiteit"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2977
+msgid "No custom fonts uploaded."
+msgstr "Geen aangepaste lettertypen geüpload."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2456
 msgid "No file selected or upload failed"
 msgstr "Geen bestand geselecteerd of uploaden mislukt"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:273
-msgid "No packages found. Please check your installation."
-msgstr "Geen pakketten gevonden. Controleer uw installatie."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4204
+msgid "No themes match your search."
+msgstr "Geen thema's gevonden voor uw zoekopdracht."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2624
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3579
 msgid "None"
 msgstr "Geen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:212
-msgid "Not installed"
-msgstr "Niet geïnstalleerd"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3168
+msgid "Not backed up"
+msgstr "Geen back-up"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:143
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2139
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2181
+msgid "Not in use"
+msgstr "Niet in gebruik"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2871
+msgid "Not listed for updated routers"
+msgstr "Niet getoond op bijgewerkte routers"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3159
+msgid "Not named yet"
+msgstr "Nog geen naam"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3399
+msgid "Nothing shared yet. Publish the configuration above and it shows up here."
+msgstr "Nog niets gedeeld. Publiceer de configuratie hierboven en die verschijnt hier."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2138
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4239
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4273
+msgid "On this router only"
+msgstr "Alleen op deze router"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:203
 msgid "On-Brand Text"
 msgstr "Tekst in merk-kleur"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:331
-msgid "Opaque surface for the expanded mega menu and its header."
-msgstr ""
-"Ondoorzichtig oppervlak voor het uitgeklapte megamenu och de bijbehorende "
-"koptekst."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3959
+msgid "Once published, anyone can find it and apply it in one click. You can update or remove it later."
+msgstr "Eenmaal gepubliceerd kan iedereen hem vinden en met één klik toepassen. Je kunt hem later bijwerken of verwijderen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:359
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3620
+msgid "One line about where this configuration fits."
+msgstr "Eén regel over waar deze configuratie voor past."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "One more piece in the store"
+msgstr "Nog een stuk in de store"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1105
+msgid "One of your assets is too large to share. Replace it, then share again."
+msgstr "Een van je bestanden is te groot om te delen. Vervang die en deel opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3000
+msgid "Only .woff2 files up to 8MB are accepted."
+msgstr "Alleen .woff2-bestanden tot 8 MB worden geaccepteerd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:356
+msgid "Opaque surface for the expanded mega menu and its header."
+msgstr "Ondoorzichtig oppervlak voor het uitgeklapte megamenu och de bijbehorende koptekst."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2376
+msgid "Open %s"
+msgstr "%s openen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:472
+msgid "Open this configuration to see everything it carries."
+msgstr "Open deze configuratie om alles te zien wat erin zit."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:764
+msgid "Opens an external site"
+msgstr "Opent een externe site"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:381
 msgid "Operational Status Accents"
 msgstr "Operationele statusaccenten"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:211
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:259
 msgid "Overlay Surface"
 msgstr "Overlay-oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2567
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3833
 msgid "PNG fallback when SVG favicons are unsupported."
 msgstr "PNG-fallback wanneer SVG-favicons niet worden ondersteund."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:394
-msgid "Package Name"
-msgstr "Pakketnaam"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3619
+msgid "PNG · JPG · WebP · up to 8 MB"
+msgstr "PNG · JPG · WebP · max. 8 MB"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:113
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3772
+msgid "Page Backgrounds"
+msgstr "Pagina-achtergronden"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:176
 msgid "Page canvas behind the header, navigation, content, and login screen."
-msgstr ""
-"Pagina-canvas achter de koptekst, navigatie, inhoud en het inlogscherm."
+msgstr "Pagina-canvas achter de koptekst, navigatie, inhoud en het inlogscherm."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2476
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3319
+msgid "Paste the identity you backed up, or pick the backup file you downloaded. What you shared before comes back under this router."
+msgstr "Plak de identiteit waarvan je een back-up hebt gemaakt, of kies het gedownloade back-upbestand. Wat je eerder deelde, komt terug op deze router."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3951
+msgid "Periodically check Aurora Hub for announcements and share review status updates."
+msgstr "Controleer Aurora Hub regelmatig op aankondigingen en beoordelingsupdates van gedeelde thema's."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1094
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3825
+msgid "Pick a name between 1 and 40 characters."
+msgstr "Kies een naam van 1 tot 40 tekens."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3773
+msgid "Pick wallpapers for the login page and the admin interface. Drag the sliders and watch the live preview; Save & Apply makes it real."
+msgstr "Kies achtergronden voor de inlogpagina en de beheerinterface. Versleep de schuifregelaars en bekijk het live voorbeeld; Opslaan & toepassen maakt het definitief."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1091
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3694
+msgid "Please enter a name."
+msgstr "Voer een naam in."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3315
 msgid "Please wait…"
 msgstr "Even geduld…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2199
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3207
 msgid "Preparing Typography"
 msgstr "Typografie voorbereiden"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2196
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3204
 msgid "Preparing selected typefaces..."
 msgstr "Geselecteerde lettertypen voorbereiden..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1906
-msgid "Preset"
-msgstr "Preset"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3670
+msgid "Preparing…"
+msgstr "Voorbereiden…"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1645
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1838
 msgid "Preset applied successfully."
 msgstr "Preset succesvol toegepast."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2526
-msgid "Preview"
-msgstr "Voorbeeld"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3084
+msgid "Primary font for all interface text — headings, body, menus, forms, and tables."
+msgstr "Primair lettertype voor alle interfacetekst — koppen, hoofdtekst, menu's, formulieren en tabellen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2089
-msgid ""
-"Primary font for all interface text — headings, body, menus, forms, and "
-"tables."
-msgstr ""
-"Primair lettertype voor alle interfacetekst — koppen, hoofdtekst, menu's, "
-"formulieren en tabellen."
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:277
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:316
 msgid "Progress End"
 msgstr "Einde voortgang"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:270
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:311
 msgid "Progress Start"
 msgstr "Start voortgang"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:212
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3688
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Publish"
+msgstr "Publiceren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3857
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3860
+msgid "Publish as"
+msgstr "Publiceren als"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3904
+msgid "Publish as a new one"
+msgstr "Als nieuwe publiceren"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2812
+msgid "Publish it again from this router to keep it listed."
+msgstr "Publiceer het opnieuw vanaf deze router om het getoond te houden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2337
+msgid "Published with an older configuration format: %s."
+msgstr "Gepubliceerd met een ouder configuratieformaat: %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3759
+msgid "Published."
+msgstr "Gepubliceerd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3758
+msgid "Published. Its assets are queued for review — it appears in the store once they are approved."
+msgstr "Gepubliceerd. De bestanden wachten op beoordeling — het verschijnt in de store zodra ze zijn goedgekeurd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:260
 msgid "Raised layer for dropdowns, modals, and tooltips."
 msgstr "Verhoogde laag voor dropdowns, modale vensters en tooltips."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:355
-msgid "Releases:"
-msgstr "Releases:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2030
+msgid "Re-apply"
+msgstr "Opnieuw toepassen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:140
-msgid "Reload"
-msgstr "Herladen"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3950
+msgid "Remote Announcements"
+msgstr "Externe aankondigingen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1888
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1894
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3211
+msgid "Rename"
+msgstr "Naam wijzigen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3911
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3940
+msgid "Replace “%s”"
+msgstr "“%s” vervangen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:457
+msgid "Replaces the light and dark colors; everything else stays as it is."
+msgstr "Vervangt alleen de lichte en donkere kleuren; al het andere blijft ongewijzigd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2599
 msgid "Reset"
 msgstr "Resetten"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1850
-msgid ""
-"Reset /etc/config/aurora to the packaged Default preset — colors, layout, "
-"typography, branding, navigation, and toolbar. Uploaded images stay on disk; "
-"custom selections not in the Default preset are cleared."
-msgstr ""
-"Herstel /etc/config/aurora naar de meegeleverde standaardpreset — kleuren, "
-"lay-out, typografie, branding, navigatie en werkbalk. Geüploade afbeeldingen "
-"blijven op de schijf staan; aangepaste selecties die niet in de "
-"standaardpreset zitten, worden gewist."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2558
+msgid "Reset /etc/config/aurora to the packaged Default preset — colors, layout, typography, branding, navigation, and toolbar. Uploaded images stay on disk; custom selections not in the Default preset are cleared."
+msgstr "Herstel /etc/config/aurora naar de meegeleverde standaardpreset — kleuren, lay-out, typografie, branding, navigatie en werkbalk. Geüploade afbeeldingen blijven op de schijf staan; aangepaste selecties die niet in de standaardpreset zitten, worden gewist."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1843
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1845
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2554
 msgid "Reset All Aurora Settings"
 msgstr "Alle Aurora-instellingen resetten"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1861
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2605
+msgid "Reset everything to defaults"
+msgstr "Alles terugzetten naar standaard"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2570
 msgid "Resetting..."
 msgstr "Resetten..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:744
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:829
 msgid "Resolved color"
 msgstr "Berekende kleur"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:754
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:839
 msgid "Resolved color cannot be shown by the picker."
 msgstr "Berekende kleur can niet worden weergegeven door de kiezer."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:972
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1333
 msgid "Resolved preview color - click to pick"
 msgstr "Berekende voorbeeldkleur - klik om te kiezen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1862
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3344
+msgid "Restore"
+msgstr "Herstellen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3345
+msgid "Restore your creator identity"
+msgstr "Je makersidentiteit herstellen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3306
+msgid "Restored."
+msgstr "Hersteld."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3305
+msgid "Restored. What you shared before is back under this identity."
+msgstr "Hersteld. Wat je eerder deelde, staat weer onder deze identiteit."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3147
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3217
+msgid "Restore…"
+msgstr "Herstellen…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2571
 msgid "Restoring..."
 msgstr "Herstellen..."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2557
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3377
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4168
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2334
+msgid "Review my shares"
+msgstr "Mijn deelacties bekijken"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2373
+msgid "Reviewer’s note: %s"
+msgstr "Opmerking van de beoordelaar: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:402
+msgid "Rounded corners"
+msgstr "Afgeronde hoeken"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3823
 msgid "SVG mark for the browser tab and login page."
 msgstr "SVG-teken voor het browsertabblad och de inlogpagina."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1536
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:168
 msgid "Sage Green"
 msgstr "Saliegroen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:916
+msgid "Sans Font"
+msgstr "Sans-lettertype"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3464
+msgid "Sans Font File"
+msgstr "Sans-lettertypebestand"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2994
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3016
+msgid "Sans-Serif"
+msgstr "Schreefloos"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3080
 msgid "Sans-Serif Typeface"
 msgstr "Sans-serif lettertype"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2908
+msgid "Sans-serif and monospace typefaces used across the theme. Pick a curated webfont — downloaded once after saving, from pinned, checksum-verified sources, then served locally — or upload your own .woff2 files."
+msgstr "Schreefloze en monospace-lettertypen voor het hele thema. Kies een geselecteerd webfont — na het opslaan eenmalig gedownload van bronnen met vaste versie en checksumverificatie, daarna lokaal geserveerd — of upload uw eigen .woff2-bestanden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3841
+msgid "Save"
+msgstr "Opslaan"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1319
 msgid "Saved or preset value"
 msgstr "Opgeslagen of preset-waarde"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:323
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:350
 msgid "Scrim"
 msgstr "Scrim"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:219
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4101
+msgid "Search themes or authors…"
+msgstr "Zoek thema's of auteurs…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2636
+msgid "Select a notification"
+msgstr "Selecteer een melding"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:272
 msgid "Separators, dividers, and input or card borders."
 msgstr "Scheidingslijnen, verdelers en randen van invoervelden of kaarten."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1871
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2580
 msgid "Settings reset successfully."
 msgstr "Instellingen succesvol gereset."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2722
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3440
+msgid "Shape"
+msgstr "Vorm"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2200
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3955
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2621
+msgid "Share to the store"
+msgstr "Delen in de store"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4253
+msgid "Shared by other people"
+msgstr "Gedeeld door anderen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1903
+msgid "Ships with the theme and works offline."
+msgstr "Wordt met het thema meegeleverd en werkt offline."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4247
+msgid "Ships with the theme, works offline"
+msgstr "Meegeleverd met het thema, werkt offline"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3543
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3553
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3662
+msgid "Shortcut Icons"
+msgstr "Snelkoppelingspictogrammen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3923
 msgid "Shortcut Label"
 msgstr "Label van snelkoppeling"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2686
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3887
 msgid "Shortcut Toolbar"
 msgstr "Werkbalk voor snelkoppelingen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2728
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3929
 msgid "Shortcut URL"
 msgstr "URL van snelkoppeling"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2696
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:775
+msgid "Shortcuts %d"
+msgstr "Snelkoppelingen %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3032
+msgid "Show"
+msgstr "Tonen"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3897
 msgid "Show Shortcut Toolbar"
 msgstr "Snelkoppeling-werkbalk weergeven"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2698
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3899
 msgid "Show the floating launcher on all pages."
 msgstr "De zwevende launcher op alle pagina's weergeven."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2014
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4223
+msgid "Showing a saved copy — reconnecting…"
+msgstr "Opgeslagen kopie wordt getoond — opnieuw verbinden…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:900
+msgid "Shown"
+msgstr "Zichtbaar"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:159
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2841
 msgid "Sidebar"
 msgstr "Zijbalk"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2549
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3173
+msgid "Signs everything you share. It lives only on this router."
+msgstr "Ondertekent alles wat je deelt. Bestaat alleen op deze router."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3815
 msgid "Site Branding"
 msgstr "Site-branding"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1538
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:382
+msgid "Site Icon"
+msgstr "Sitepictogram"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:122
+msgid "Size"
+msgstr "Grootte"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:170
 msgid "Sky Blue"
 msgstr "Hemelsblauw"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1036
-msgid "Source Color Tokens"
-msgstr "Bronkleurtokens"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2976
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3023
+msgid "Slot"
+msgstr "Gebruik"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2021
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:401
+msgid "Small corners"
+msgstr "Licht afgeronde hoeken"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:908
+msgid "Spacing"
+msgstr "Ruimte"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2856
 msgid "Spacing Scale"
 msgstr "Afstandsschaal"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:400
-msgid "Status"
-msgstr "Status"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:400
+msgid "Square corners"
+msgstr "Rechte hoeken"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:383
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:405
 msgid "Status Message Surfaces"
 msgstr "Statusberichtoppervlakken"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:243
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:290
 msgid "Subtle Brand"
 msgstr "Subtiel merk"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:252
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:297
 msgid "Subtle Brand Hover"
 msgstr "Subtiel merk"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:193
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:245
 msgid "Subtle Text"
 msgstr "Subtiele tekst"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:167
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:223
 msgid "Success"
 msgstr "Succes"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:300
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:333
 msgid "Success Surface"
 msgstr "Succes-oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:202
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:252
 msgid "Sunken Surface"
 msgstr "Verzonken oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:119
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:182
 msgid "Surface"
 msgstr "Oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1572
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3786
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3800
+msgid "Surface Opacity"
+msgstr "Dekking"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
 msgid "System Mono"
 msgstr "Systeem Mono"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:347
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:369
 msgid "System Surfaces"
 msgstr "Systeemoppervlakken"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:127
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2370
+msgid "System UI"
+msgstr "Systeeminterface"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2382
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2893
+msgid "Taken down — no longer in the store. Nothing you can do from here."
+msgstr "Verwijderd — staat niet meer in de store. Hiervandaan kun je niets doen."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2380
+msgid "Taken down: %s"
+msgstr "Verwijderd: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:189
 msgid "Text"
 msgstr "Tekst"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:144
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:204
 msgid "Text and icons shown on filled brand backgrounds."
 msgstr "Tekst en iconen weergegeven op gevulde merk-achtergronden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:352
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:374
 msgid "Text, Links & Brand"
 msgstr "Tekst, links & merk"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1038
-msgid ""
-"The 10 source tokens that drive the theme. Changes preview here instantly; "
-"Save or Save & Apply persists them."
-msgstr ""
-"De 10 bron-tokens die het thema aansturen. Wijzigingen worden hier direct in "
-"het voorbeeld weergegeven; Opslaan of Opslaan & Toepassen maakt ze permanent."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1092
+msgid "That description is too long."
+msgstr "De beschrijving is te lang."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:363
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3280
+msgid "That doesn't look like a creator identity."
+msgstr "Dat lijkt geen makersidentiteit."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1093
+msgid "That name is already taken. Try another."
+msgstr "Die naam is al bezet. Probeer een andere."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2374
+msgid "The colours and layout of this theme are live. Only the assets are held back."
+msgstr "De kleuren en lay-out van dit thema staan online. Alleen de assets worden achtergehouden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1013
+msgid "The font file comes from whoever shared this theme; the store does not verify its licence."
+msgstr "Het lettertypebestand komt van degene die dit thema heeft gedeeld; de store controleert de licentie niet."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1958
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2233
+msgid "The look this router is wearing right now."
+msgstr "Het uiterlijk dat deze router nu draagt."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3629
+msgid "The name your shares are signed with"
+msgstr "De naam waarmee je gedeelde configuraties zijn ondertekend"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3214
+msgid "The router did not respond. Please try again."
+msgstr "De router reageerde niet. Probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1101
+msgid "The theme store refused this configuration. Nothing was published."
+msgstr "De store heeft deze configuratie geweigerd. Er is niets gepubliceerd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:790
+msgid "The toolbar itself is turned off in this configuration."
+msgstr "De werkbalk zelf staat uit in deze configuratie."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2453
+msgid "The update source was written, but refreshing the index failed. Hit Refresh on the Software page later."
+msgstr "De updatebron is weggeschreven, maar het vernieuwen van de index is mislukt. Klik later op Vernieuwen op de Software-pagina."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2715
 msgid "Theme"
 msgstr "Thema"
 
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
-msgid "Theme Settings"
-msgstr "Thema-instellingen"
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
+msgid "Theme Marketplace"
+msgstr "Themamarktplaats"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:453
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:513
 msgid "Theme stylesheet resolver timed out."
 msgstr "Time-out bij het ophalen van het themastijlblad."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1941
-msgid "Theme:"
-msgstr "Thema:"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1083
+msgid "There's nothing to restore yet."
+msgstr "Er is nog niets om te herstellen."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1052
-msgid ""
-"Tokens computed from the source colors. Leave a field empty to keep its "
-"automatic value; enter a color only to override it. Changes preview here "
-"instantly; Save or Save & Apply persists them."
-msgstr ""
-"Tokens berekend op basis van de bronkleuren. Laat een veld leeg om de "
-"automatische waarde te behouden; voer alleen een kleur in om deze te "
-"overschrijven. Wijzigingen worden hier direct in het voorbeeld weergegeven; "
-"Opslaan of Opslaan & Toepassen maakt ze permanent."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2362
+msgid "They stay listed for routers that have not upgraded. From %s, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "Ze blijven getoond op routers die niet zijn geüpgraded. Vanaf %s zien bijgewerkte routers ze niet meer totdat je ze opnieuw publiceert vanaf deze router — de link, de downloads en de naam blijven behouden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2707
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2363
+msgid "They stay listed for routers that have not upgraded. Later, updated routers stop seeing them until you publish them again from this router — the link, the downloads and the name are kept."
+msgstr "Ze blijven getoond op routers die niet zijn geüpgraded. Later zien bijgewerkte routers ze niet meer totdat je ze opnieuw publiceert vanaf deze router — de link, de downloads en de naam blijven behouden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1075
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1080
+msgid "This configuration can't be applied."
+msgstr "Deze configuratie kan niet worden toegepast."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1199
+msgid "This configuration links to these external sites:"
+msgstr "Deze configuratie verwijst naar deze externe sites:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3818
+msgid "This name signs everything you have published, including what is already in the store."
+msgstr "Deze naam ondertekent alles wat je hebt gepubliceerd, ook wat al in de winkel staat."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1923
+msgid "This preset uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "Deze preset gebruikt een lettertype dat gedownload moet worden. De router haalt het na het toepassen eenmalig op; tot die tijd wordt het ingebouwde lettertype getoond."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1700
+msgid "This puts back the look you had before applying a theme from the store."
+msgstr "Hiermee komt het uiterlijk terug dat je had voordat je een thema uit de store toepaste."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2290
+msgid "This router"
+msgstr "Deze router"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3339
+msgid "This router already has shared configurations of its own. Switching to another identity gives them up for good — back up the current identity first if you still want them."
+msgstr "Deze router heeft al eigen gedeelde configuraties. Overschakelen naar een andere identiteit geeft ze definitief op — maak eerst een back-up van de huidige identiteit als je ze wilt houden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1110
+msgid "This share belongs to another identity."
+msgstr "Deze publicatie hoort bij een andere identiteit."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4035
+msgid "This share includes your uploaded font file. Please make sure you have the right to redistribute it — most commercial font licences do not allow it. Configurations reported for infringement are taken down."
+msgstr "Deze deling bevat het lettertypebestand dat je hebt geüpload. Zorg dat je het mag verspreiden — de meeste commerciële lettertypelicenties staan dat niet toe. Configuraties waarover een inbreukmelding binnenkomt worden verwijderd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1120
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1130
+msgid "This share is no longer available."
+msgstr "Deze deling is niet meer beschikbaar."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3071
+msgid "This text is your identity. Anyone who has it can publish under your name and delete what you have shared — don't post it anywhere public."
+msgstr "Deze tekst is je identiteit. Wie hem heeft, kan onder jouw naam publiceren en verwijderen wat je hebt gedeeld — plaats hem nergens openbaar."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1073
+msgid "This theme is no longer available."
+msgstr "Dit thema is niet meer beschikbaar."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1034
+msgid "This theme uses a downloaded typeface. The router fetches it once after applying; until then the text falls back to the built-in font."
+msgstr "Dit thema gebruikt een lettertype dat gedownload moet worden. De router haalt het na het toepassen eenmalig op; tot die tijd wordt het ingebouwde lettertype getoond."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3507
+msgid "Too large to share (%s; the store's limit is %s)"
+msgstr "Te groot om te delen (%s; de limiet van de winkel is %s)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3524
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:918
+msgid "Toolbar"
+msgstr "Werkbalk"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:586
+msgid "Toolbar %d"
+msgstr "Werkbalk %d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3908
 msgid "Toolbar Shortcuts"
 msgstr "Werkbalksnelkoppelingen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:278
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:634
+msgid "Toolbar icons ×%d"
+msgstr "Werkbalkpictogrammen ×%d"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:317
 msgid "Trailing color for progress meters."
 msgstr "Secundaire kleur voor voortgangsmeters."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2058
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:93
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3341
+msgid "Type"
+msgstr "Type"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3183
+msgid "Typeface download failed after retries — the system font stack is in effect. Save again to retry."
+msgstr "Downloaden van het lettertype is na meerdere pogingen mislukt — het systeemlettertype wordt gebruikt. Sla opnieuw op om het nogmaals te proberen."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2907
 msgid "Typography"
 msgstr "Typografie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2220
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3232
 msgid "Typography preparation failed:"
 msgstr "Voorbereiding van typografie mislukt:"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:989
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:1350
 msgid "Unable to convert the selected color."
 msgstr "Kan de geselecteerde kleur niet converteren."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:473
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:540
 msgid "Unable to create the theme color resolver."
 msgstr "Kan de themakleur-resolver niet aanmaken."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:809
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1135
+msgid "Unable to delete this share right now."
+msgstr "Deze deling kan nu niet worden verwijderd."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:895
 msgid "Unable to generate the automatic derived value."
 msgstr "Kan de automatische afgeleide waarde niet genereren."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:21
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:62
 msgid "Unable to load %s."
 msgstr "Kan %s niet laden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:482
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:549
 msgid "Unable to load the Aurora stylesheet."
 msgstr "Kan het Aurora-stijlblad niet laden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:824
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1976
+msgid "Unable to load this theme right now. Please try again."
+msgstr "Dit thema kan nu niet worden geladen. Probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3369
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4160
+msgid "Unable to reach the theme store right now."
+msgstr "De themawinkel is momenteel niet bereikbaar."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:911
 msgid "Unable to resolve color expressions."
 msgstr "Kan kleuruitdrukkingen niet verwerken."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:177
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:192
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:193
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:217
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:238
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:243
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:244
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:247
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1088
+msgid "Unable to restore the previous configuration."
+msgstr "De vorige configuratie kan niet worden hersteld."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1114
+msgid "Unable to share this configuration right now."
+msgstr "Deze configuratie kan nu niet worden gedeeld."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1127
+msgid "Unable to update this share right now."
+msgstr "Deze deling kan nu niet worden bijgewerkt."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1848
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2589
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2710
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2968
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3045
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3331
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3437
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3647
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:195
-msgid "Up to date"
-msgstr "Up-to-date"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2436
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:2511
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3215
+msgid "Unknown error"
+msgstr "Onbekende fout"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:59
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:191
-msgid "Update"
-msgstr "Bijwerken"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2607
+msgid "Unread"
+msgstr "Ongelezen"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:33
-msgid "Update Package"
-msgstr "Pakket bijwerken"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:37
+msgid "Unsupported file type. Allowed: %s"
+msgstr "Niet-ondersteund bestandstype. Toegestaan: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:124
-msgid ""
-"Update complete. Reload to apply the changes. If the old version persists, "
-"clear your browser cache or use a private window."
-msgstr ""
-"Bijwerking voltooid. Herlaad om de wijzigingen toe te passen. Als de oude "
-"versie blijft bestaan, wis dan uw browsercache of gebruik een privévenster."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2083
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2285
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2863
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:942
+msgid "Untitled theme"
+msgstr "Naamloos thema"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:151
-msgid "Update failed: %s"
-msgstr "Bijwerken mislukt: %s"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2452
+msgid "Update source added"
+msgstr "Updatebron toegevoegd"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:66
-msgid "Updating Package"
-msgstr "Pakket bijwerken..."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2824
+msgid "Update with current configuration"
+msgstr "Bijwerken met huidige configuratie"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2240
-msgid ""
-"Upload and manage images for icons, favicons, PWA assets, and the login "
-"background. Files are stored in <code>/www/luci-static/aurora/images/</code>."
-msgstr ""
-"Upload en beheer afbeeldingen voor iconen, favicons, PWA-assets och de login-"
-"achtergrond. Bestanden worden opgeslagen in <code>/www/luci-static/aurora/"
-"images/</code>."
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2349
+msgid "Updated routers no longer see them. Update each one from this router to relist it — the link, the downloads and the name are kept."
+msgstr "Bijgewerkte routers zien ze niet meer. Werk elk thema bij vanaf deze router om het weer te tonen — de link, de downloads en de naam blijven behouden."
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2399
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2808
+msgid "Updated routers no longer see this theme. Update it to relist — link and downloads are kept."
+msgstr "Bijgewerkte routers zien dit thema niet meer. Werk het bij om het weer te tonen — de link en de downloads blijven behouden."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2592
+msgid "Updates"
+msgstr "Nieuws"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2324
+msgid "Upgrading Aurora needs its update source. Once added, upgrades happen in System → Software like any other OpenWrt package."
+msgstr "Voor het bijwerken van Aurora is de updatebron nodig. Eenmaal toegevoegd verlopen updates via Systeem → Software, net als bij elk OpenWrt-pakket."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3251
+msgid "Upload and manage images for icons, favicons, PWA assets, and page backgrounds. Files are stored in <code>/www/luci-static/aurora/images/</code>."
+msgstr "Upload en beheer afbeeldingen voor iconen, favicons, PWA-assets en pagina-achtergronden. Bestanden staan in <code>/www/luci-static/aurora/images/</code>."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:67
 msgid "Upload failed"
 msgstr "Uploaden mislukt"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2371
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:64
 msgid "Upload failed (HTTP %s)"
 msgstr "Uploaden mislukt (HTTP %s)"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2388
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/utils/asset-upload.js:342
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3653
 msgid "Upload failed: %s"
 msgstr "Uploaden mislukt: %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:347
-#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
-msgid "Version Management"
-msgstr "Versiebeheer"
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3465
+msgid "Uploaded with the theme, %s"
+msgstr "Wordt met het thema geüpload, %s"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:161
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3682
+msgid "Uploading %s… %d%%"
+msgstr "%s uploaden… %d%%"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3681
+msgid "Uploading %s… %d%% (%d/%d)"
+msgstr "%s uploaden… %d%% (%d/%d)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1109
+msgid "Uploading the assets failed. Check this computer's internet connection and try again."
+msgstr "Het uploaden van de bestanden is mislukt. Controleer de internetverbinding van deze computer en probeer het opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:218
 msgid "Warning"
 msgstr "Waarschuwing"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:293
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:328
 msgid "Warning Surface"
 msgstr "Waarschuwing-oppervlak"
 
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2724
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:4018
+msgid "What gets shared"
+msgstr "Wat er wordt gedeeld"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3232
+msgid "What is this? Where did it come from?"
+msgstr "Wat is dit? Waar komt het vandaan?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3920
+msgid "Where this configuration goes"
+msgstr "Waar deze configuratie heen gaat"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3378
+msgid "Will replace the existing '%s'."
+msgstr "Vervangt het bestaande bestand '%s'."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2072
+msgid "Works offline"
+msgstr "Werkt offline"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1100
+msgid "You've published as much as one router may publish today. Try again tomorrow."
+msgstr "Deze router heeft vandaag alles gepubliceerd wat mag. Probeer het morgen opnieuw."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:3763
+msgid "Your creator identity lives only on this router — back it up so a reflash can't take it."
+msgstr "Je makersidentiteit bestaat alleen op deze router — maak een back-up, dan neemt een herinstallatie haar niet mee."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1095
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1096
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1121
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1122
+msgid "Your current configuration can't be shared right now."
+msgstr "Uw huidige configuratie kan nu niet worden gedeeld."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:1044
+msgid "Your current settings are backed up before applying, and you can roll back with one click afterwards."
+msgstr "Uw huidige instellingen worden vóór het toepassen geback-upt; daarna kunt u met één klik terug."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2292
+msgid "Your shares"
+msgstr "Je deelacties"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/marketplace.js:2628
+msgid "You’re all caught up."
+msgstr "Je bent helemaal bij."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/studio.js:3925
 msgid "e.g., Network Interfaces"
 msgstr "bijv. Netwerkinterfaces"
-
-#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2204
-msgid "unknown error"
-msgstr "onbekende fout"

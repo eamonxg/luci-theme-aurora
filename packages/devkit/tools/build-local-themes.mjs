@@ -7,12 +7,13 @@ import { lstat, readFile, readlink, symlink, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const packageDir = resolve(import.meta.dirname, "..");
-const workspace = resolve(packageDir, "../../..");
+const workspace = resolve(packageDir, "../..");
 const themes = process.argv.slice(2);
 if (!themes.length) themes.push("aurora", "shadcn");
 for (const theme of themes) {
   if (!/^[a-z0-9-]+$/.test(theme)) throw new Error(`Invalid theme: ${theme}`);
-  const dev = resolve(workspace, `luci-theme-${theme}/.dev`);
+  const inMono = resolve(workspace, `themes/luci-theme-${theme}/.dev`);
+  const dev = inMono;
   const manifest = JSON.parse(await readFile(resolve(dev, "package.json"), "utf8"));
   const dependency = "@eamonxg/luci-theme-devkit";
   if (!manifest.devDependencies?.[dependency])

@@ -1,15 +1,46 @@
 .cbi-progressbar {
-  @apply bg-surface-sunken relative h-3.5 w-full cursor-help overflow-hidden rounded-full max-md:h-4;
-  &::before {
-    @apply text-text absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl text-xs whitespace-nowrap content-[attr(title)] max-md:text-xs max-md:leading-normal;
+  position: relative;
+  width: 100%;
+  height: var(--_au-s35);
+  overflow: hidden;
+  cursor: help;
+  background-color: var(--surface-sunken);
+  border-radius: var(--_au-pill);
+
+  @media (--max-md) {
+    height: var(--_au-s4);
   }
-  [data-page="admin-system-package-manager"] & {
-    &::before {
-      @apply max-sm:text-[10px];
+
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+    color: var(--text);
+    white-space: nowrap;
+    content: attr(title);
+    border-radius: var(--radius-2xl);
+    translate: -50% -50%;
+
+    @media (--max-md) {
+      line-height: 1.5;
+    }
+  }
+
+  [data-page="admin-system-package-manager"] &::before {
+    @media (--max-sm) {
+      font-size: 10px;
     }
   }
 
   & > div {
-    @apply from-progress-start to-progress-end h-full bg-linear-to-r transition-[width] duration-[250ms];
+    height: 100%;
+    background-image: linear-gradient(
+      to right,
+      var(--progress-start),
+      var(--progress-end)
+    );
+    transition: width 250ms var(--_au-ease-io);
   }
 }

@@ -1,123 +1,239 @@
 table.table,
 .table {
-  @apply border-border mb-4 w-full border-separate border-spacing-0 overflow-visible rounded-lg border text-sm max-md:block max-md:rounded-none max-md:border-0 max-md:shadow-none;
+  width: 100%;
+  margin-bottom: 1rem;
+  overflow: visible;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  border-spacing: 0;
+  border-collapse: separate;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  @media (--max-md) {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 
   &[width="100%"] {
-    @apply w-full;
+    width: 100%;
   }
+
   &[width="33%"] {
-    @apply w-1/3;
+    width: 33.333333%;
   }
 
   .cbi-section-table-titles {
-    @apply font-semibold;
+    font-weight: 600;
   }
 
   .cbi-section-table-titles.named,
   .cbi-section-table-descr.named,
   .cbi-section-table-row[data-title] {
-    @apply before:border-border before:table-cell before:border-b before:px-3 before:py-2.5 before:align-middle before:text-sm before:font-semibold before:content-[attr(data-title)];
-    &:not([data-title]),
-    &:has(td.cbi-section-table-titles) {
-      @apply before:content-none;
+    &::before {
+      display: table-cell;
+      padding: 0.625rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: calc(1.25 / 0.875);
+      vertical-align: middle;
+      content: attr(data-title);
+      border-bottom: 1px solid var(--border);
+    }
+
+    &:not([data-title])::before,
+    &:has(td.cbi-section-table-titles)::before {
+      content: none;
     }
   }
 
-  .cbi-section-table-titles.named {
-    @apply before:bg-label-surface before:rounded-tl-lg;
+  .cbi-section-table-titles.named::before {
+    background-color: var(--label-surface);
+    border-top-left-radius: var(--radius-lg);
   }
 
   tbody,
   .tbody {
-    @apply max-md:block;
+    @media (--max-md) {
+      display: block;
+    }
   }
 
   tr,
   .tr {
-    @apply hover:bg-label-surface max-md:border-border [transition:background-color_.2s] max-md:flex max-md:flex-wrap max-md:border-b max-md:px-2 max-md:py-2;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--label-surface);
+    }
+
+    @media (--max-md) {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
 
     &:first-child {
       &:not([data-title]) {
-        .th,
-        .td {
-          @apply md:first:rounded-tl-lg;
+        .th:first-child,
+        .td:first-child {
+          @media (--md) {
+            border-top-left-radius: var(--radius-lg);
+          }
         }
       }
-      .th,
-      .td {
-        @apply md:last:rounded-tr-lg;
+
+      .th:last-child,
+      .td:last-child {
+        @media (--md) {
+          border-top-right-radius: var(--radius-lg);
+        }
       }
     }
 
     &:last-child {
-      &[data-title] {
-        @apply before:border-b-0 md:before:rounded-bl-lg;
+      &[data-title]::before {
+        border-bottom: 0;
+
+        @media (--md) {
+          border-bottom-left-radius: var(--radius-lg);
+        }
       }
+
       .td {
-        @apply border-b-0 md:first:rounded-bl-lg md:last:rounded-br-lg;
+        border-bottom: 0;
+
+        @media (--md) {
+          &:first-child {
+            border-bottom-left-radius: var(--radius-lg);
+          }
+
+          &:last-child {
+            border-bottom-right-radius: var(--radius-lg);
+          }
+        }
       }
     }
 
     &.table-titles,
     &.cbi-section-table-titles,
     &.cbi-section-table-descr {
-      @apply max-md:hidden;
+      @media (--max-md) {
+        display: none;
+      }
     }
 
     &.cbi-rowstyle-1 {
-      @apply bg-panel-bg;
+      background-color: var(--panel-bg);
     }
+
     &.cbi-rowstyle-2 {
-      @apply bg-label-surface-a50;
+      background-color: var(--label-surface-a50);
     }
   }
 
   th,
   .th {
-    @apply border-border bg-label-surface border-b px-3 py-2.5 text-left text-sm font-medium max-md:hidden;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: calc(1.25 / 0.875);
+    text-align: left;
+    background-color: var(--label-surface);
+    border-bottom: 1px solid var(--border);
+
+    @media (--max-md) {
+      display: none;
+    }
 
     &[width="100%"] {
-      @apply w-full;
+      width: 100%;
     }
+
     &[width="33%"] {
-      @apply w-1/3;
+      width: 33.333333%;
     }
 
     &[data-sortable-row="true"] {
-      @apply hover:bg-label-surface cursor-pointer select-none after:ml-0.5 after:text-xs;
-      &[data-sort-direction="asc"] {
-        @apply after:content-['▲'];
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        background-color: var(--label-surface);
       }
-      &[data-sort-direction="desc"] {
-        @apply after:content-['▼'];
+
+      &::after {
+        margin-left: 0.125rem;
+        font-size: 0.75rem;
+        line-height: calc(1 / 0.75);
+      }
+
+      &[data-sort-direction="asc"]::after {
+        content: "▲";
+      }
+
+      &[data-sort-direction="desc"]::after {
+        content: "▼";
       }
     }
   }
 
   td,
   .td {
-    @apply border-border table-cell border-b px-3 py-2.5 align-middle break-words whitespace-normal max-md:flex-[1_1_50%] max-md:border-0 max-md:px-1 max-md:py-1;
-    @apply before:hidden before:content-[attr(data-title)] before:max-md:mb-1 before:max-md:block before:max-md:text-xs before:max-md:font-semibold;
+    display: table-cell;
+    padding: 0.625rem 0.75rem;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+    white-space: normal;
+    border-bottom: 1px solid var(--border);
+
+    @media (--max-md) {
+      flex: 1 1 50%;
+      padding: 0.25rem;
+      border: 0;
+    }
+
+    &::before {
+      display: none;
+      content: attr(data-title);
+
+      @media (--max-md) {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: calc(1 / 0.75);
+      }
+    }
 
     > input[type="text"],
     > input[type="password"],
     select,
     .cbi-dropdown:not(.btn):not(.cbi-button) {
-      @apply w-full;
+      width: 100%;
     }
 
-    /* Widgets are nested (td > div > div > widget), so the fixed/min widths
-       from _select.css/_dropdown.css must yield to the column width here. */
     select,
     .cbi-dropdown:not(.btn):not(.cbi-button) {
-      @apply min-w-fit;
+      min-width: fit-content;
     }
 
     &.cbi-value-field {
-      /* Mobile cards: value fields stack one per row —
-         the row title and long match-rule cells get the full width — while
-         display-only widgets below pair up two per row. */
-      @apply wrap-anywhere max-md:mb-1 max-md:basis-full max-md:self-start max-md:text-left md:max-w-prose;
+      overflow-wrap: anywhere;
+
+      @media (--md) {
+        max-width: 65ch;
+      }
+
+      @media (--max-md) {
+        flex-basis: 100%;
+        align-self: flex-start;
+        margin-bottom: 0.25rem;
+        text-align: left;
+      }
 
       &[data-widget="CBI.DummyValue"],
       &[data-widget="CBI.Button"],
@@ -125,31 +241,50 @@ table.table,
       &[data-widget="dvalue"],
       &[data-widget="button"],
       &[data-widget="fvalue"] {
-        @apply max-md:basis-1/2;
+        @media (--max-md) {
+          flex-basis: 50%;
+        }
       }
     }
 
     &.cbi-section-actions {
-      @apply max-md:flex-[0_0_100%];
-    }
+      @media (--max-md) {
+        flex: 0 0 100%;
+      }
 
-    &.cbi-section-actions > div > .cbi-button {
-      @apply flex-1;
+      > div > .cbi-button {
+        flex: 1 1 0%;
+      }
     }
 
     > .cbi-button {
-      @apply max-md:w-full;
+      @media (--max-md) {
+        width: 100%;
+      }
     }
 
     &[width="100%"] {
-      @apply w-full max-md:flex-[0_0_100%];
+      width: 100%;
+
+      @media (--max-md) {
+        flex: 0 0 100%;
+      }
     }
+
     &[width="33%"] {
-      @apply w-1/3 max-md:flex-[0_0_33.333%];
+      width: 33.333333%;
+
+      @media (--max-md) {
+        flex: 0 0 33.333%;
+      }
     }
   }
 }
 
 .cbi-section-table .cbi-section-table-titles .cbi-section-table-cell {
-  @apply !w-auto;
+  width: auto !important;
+}
+
+[data-name="bridge-vlan"] > div {
+  overflow: visible !important;
 }

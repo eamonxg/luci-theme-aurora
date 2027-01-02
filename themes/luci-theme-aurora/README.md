@@ -1,159 +1,90 @@
-<h4 align="right"><strong>English</strong> | <a href="README_zh.md">简体中文</a></h4>
+<p align="right"><a href="../../README.md">← openwrt-aurora</a> &nbsp;·&nbsp; <strong>English</strong> · <a href="README_zh.md">简体中文</a></p>
+
+<br>
+
 <p align="center">
-    <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/logo/logo-lockup.png" width="360" alt="Aurora Theme"/>
+  <img src="../../docs/assets/aurora/logo/logo-lockup.png" width="280" alt="Aurora Theme">
 </p>
-<p align="center"><strong>A modern OpenWrt LuCI theme built with Vite and Tailwind CSS.</strong></p>
-<h4 align="center">🏔️ Pure | 🦢 Elegant | 📱 Responsive | 🌗 Dark/Light Mode | ⚙️ Settable </h4>
+
+<p align="center">
+  <strong>Customizable flagship OpenWrt LuCI theme built with native CSS and OKLCH tokens.</strong><br>
+  Multi-layout navigation, zero-reload page switching, frosted-glass surfaces, and full studio control.
+</p>
+
 <div align="center">
-  <a href="https://openwrt.org"><img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-%E2%89%A523.05-00B5E2?logo=openwrt&logoColor=white"></a>
-  <a href="https://www.google.com/chrome/"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-%E2%89%A5111-4285F4?logo=googlechrome&logoColor=white"></a>
-  <a href="https://www.apple.com/safari/"><img alt="Safari" src="https://img.shields.io/badge/Safari-%E2%89%A516.4-000000?logo=safari&logoColor=white"></a>
+  <a href="https://github.com/eamonxg/openwrt-aurora/releases"><img alt="Version" src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Feamonxg%2Fopenwrt-aurora%2Fmain%2Fthemes%2Fluci-theme-aurora%2FMakefile&search=PKG_VERSION%3A%3D(%5B0-9.%5D%2B)&replace=v%241&label=version&color=0EA5E9"></a>
+  <a href="https://github.com/eamonxg/openwrt-aurora/releases"><img alt="APK Size" src="https://img.shields.io/badge/apk-60.7%20KiB-10B981"></a>
+  <a href="https://www.google.com/chrome/"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-%E2%89%A5120-4285F4?logo=googlechrome&logoColor=white"></a>
+  <a href="https://www.apple.com/safari/"><img alt="Safari" src="https://img.shields.io/badge/Safari-%E2%89%A517.2-000000?logo=safari&logoColor=white"></a>
   <a href="https://www.mozilla.org/firefox/"><img alt="Firefox" src="https://img.shields.io/badge/Firefox-%E2%89%A5128-FF7139?logo=firefoxbrowser&logoColor=white"></a>
-  <a href="https://github.com/eamonxg/luci-theme-aurora/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/eamonxg/luci-theme-aurora"></a>
-  <a href="https://github.com/eamonxg/luci-theme-aurora/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/eamonxg/luci-theme-aurora/total"></a>
-  <a href="#contributing"><img alt="Contributors" src="https://img.shields.io/github/contributors/eamonxg/luci-theme-aurora?color=orange"></a>
-</div>
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/preview/theme/multi-device-showcase.png" alt="Multi-Device Showcase" width="100%">
-</div>
-
-
-## Features
-
-- **Modern**: Modern, content-first UI design with a clean layout and elegant animations.
-- **Fast, silky navigation**: On supported browsers, switching pages only updates the content instead of reloading the whole page, so moving between pages feels silky and seamless — and loads much faster, about 67% quicker per page switch at the median in our measurements (see the [router doc](.dev/docs/router.md#why-it-pays-measured)). This no-reload page-switching took cues from [luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap).
-- **Mobile-friendly**: Optimized for mobile interactions and display, supporting both smartphones and tablets.
-- **Theme Switcher**: Built-in theme switcher with seamless switching between Auto (system), Light, and Dark modes.
-- **Command Palette (⌘K)**: Search and jump to any page from the header.
-- **Custom Background**: Set your own wallpaper for the login page and the admin interface.
-- **Floating Toolbar**: Clickable button icons for quick access to frequently used pages.
-- **Installable (PWA)**: Ships a web app manifest and app icons, so LuCI can be installed to your home screen and launched like a native app.
-- **Customizable**: The [luci-app-aurora-config](https://github.com/eamonxg/luci-app-aurora-config) plugin ships five built-in theme presets and lets you customize Light/Dark color tokens, the navigation layout (Sidebar, Mega Menu, Dropdown), layout density, typography, branding, page backgrounds, and the floating toolbar — plus a theme store to browse and share complete themes.
-
-## Preview
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/preview/theme/preview-demo.gif" alt="Theme Demo" width="100%">
-  <br>
-  <sub><strong>✨ Overview</strong>— Modern UI & Elegant Animations</sub>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/preview/theme/dark-light-preview.png" alt="Dark and Light Preview" width="49%">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/aurora/preview/theme/mobile-preview.png" alt="Mobile Preview" width="49%">
+  <img src="../../docs/assets/aurora/preview/theme/preview-demo.webp" alt="Aurora Theme Demo" width="100%">
 </div>
 
-## Compatibility
+## Highlights
 
-- **OpenWrt**: Requires OpenWrt 23.05.0 or later, as the theme uses ucode templates and LuCI JavaScript APIs.
-- **Browsers**: Built with **TailwindCSS v4**. Compatible with the following modern browsers:
-  - **Chrome/Edge 111+** _(released March 2023)_
-  - **Safari 16.4+** _(released March 2023)_
-  - **Firefox 128+** _(released July 2024)_
-  - _Optional enhancement, not a requirement:_ same-document navigation (no full page reload between view pages) uses the [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) where available — Chrome/Edge 105+, Safari 26.2+, Firefox 147+. Browsers without it keep classic full-page navigation automatically, with no loss of function.
+| Capability | Overview |
+| :--- | :--- |
+| **3 Navigation Layouts** | Switch between **Sidebar**, **Mega Menu**, and **Dropdown** navigation via [`luci-app-aurora-config`](../../applications/luci-app-aurora-config/README.md). |
+| **Zero-Reload Router** | Native Navigation API content swapping + `65 ms` hover prewarming (~`5×` faster switches on ARMv8, automatic MPA fallback). |
+| **First-Paint Login** | Dedicated `login.css`, silky aurora curtain backdrop, and native HTML form ready on frame 1 (`46 ms` on x86 N100, `127–194 ms` on ARMv8), skipping login i18n CGI. |
+| **Command Palette (`⌘K`)** | Fuzzy search across all LuCI routes, sub-tabs, and theme modes — split into a `7.5 KiB` chunk loaded only on first invocation. |
+| **Auto / Light / Dark** | Perceptual CSS Color 4 OKLCH token architecture with instant flash-free mode switching and custom login/main wallpapers. |
+| **Mobile, Toolbar & PWA** | Responsive touch drawer, full-screen mobile `⌘K`, configurable floating shortcut launcher, and installable Web App Manifest. |
+| **100% Native CSS** | `60.7 KiB` `.apk` (`195.1 KiB` unpacked) — native CSS Nesting & `@custom-media`, zero Tailwind runtime, zero bundled webfonts. |
 
-## Installation
+## Preview
 
-Run these commands on the router itself (e.g. over an SSH session).
+<div align="center">
+  <img src="../../docs/assets/aurora/preview/theme/multi-device-showcase.png" alt="Multi-Device Showcase" width="100%">
+</div>
 
-### Via the eamonxg package feed
+<p align="center">
+  <img src="../../docs/assets/aurora/preview/theme/dark-light-preview.png" alt="Dark and Light Preview" width="49%">
+  <img src="../../docs/assets/aurora/preview/theme/mobile-preview.png" alt="Mobile Preview" width="49%">
+</p>
+
+## Install
+
+Requires **OpenWrt `≥ 23.05`** (`ucode` LuCI) and a modern CSS Color 4 / Nesting browser (`Chrome/Edge ≥ 120`, `Safari ≥ 17.2`, `Firefox ≥ 128`). Pair with [**`luci-app-aurora-config`**](../../applications/luci-app-aurora-config/README.md) for visual customization and the Theme Marketplace.
 
 ```sh
+# Recommended: eamonxg package feed (opkg & apk)
 wget -qO- https://openwrt.eamonxg.fun/install.sh | sh
+
+# Or install a downloaded GitHub Release asset manually
+opkg install /tmp/luci-theme-aurora_*.ipk
+apk add --allow-untrusted /tmp/luci-theme-aurora-*.apk
 ```
 
-That is the whole installation — the script adds the feed and installs whatever you tick from the list it shows. Upgrade later with the usual commands: `apk update && apk upgrade luci-theme-aurora`, or `opkg update && opkg upgrade luci-theme-aurora`. Details: [openwrt.eamonxg.fun](https://openwrt.eamonxg.fun/).
+## Build from Source
 
-> **apk**: if this package was previously installed from a downloaded `.apk` file, that pinned it in `/etc/apk/world` and `apk upgrade` will silently do nothing — success reported, version unchanged. Run `apk add luci-theme-aurora` once (the name, no path) to clear the pin. The script above already does this for you.
-
-### Via a GitHub release
-
-OpenWrt 25.12+ and snapshots use `apk`; other versions use `opkg`:
-
-> **Tip**: You can confirm your package manager by running `opkg --version` or `apk --version`. If it returns output (not "not found"), that's your package manager.
+Pre-minified assets are committed in `htdocs/` and `ucode/` — **no Node.js required** in OpenWrt Buildroot or the [SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk).
 
 ```sh
-cd /tmp
+# From your OpenWrt source tree or SDK root
+echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
+./scripts/feeds update -a && ./scripts/feeds install -a
+./scripts/feeds install -p aurora luci-theme-aurora
 
-# opkg
-uclient-fetch -O luci-theme-aurora.ipk https://github.com/eamonxg/luci-theme-aurora/releases/latest/download/luci-theme-aurora_1.4.0-r20260920_all.ipk
-opkg install luci-theme-aurora.ipk
-
-# apk
-uclient-fetch -O luci-theme-aurora.apk https://github.com/eamonxg/luci-theme-aurora/releases/latest/download/luci-theme-aurora-1.4.0-r20260920.apk
-apk add --allow-untrusted luci-theme-aurora.apk
-```
-
-## Build from source
-
-Build the package yourself with the OpenWrt build system. Host prerequisites: [Build system setup](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem). The build writes the package to `bin/packages/<arch>/base/` (e.g. `bin/packages/x86_64/base/luci-theme-aurora_*_all.ipk`); copy it to your router and install it as above.
-
-### Via the full source tree or SDK
-
-Get set up — clone the full source tree:
-
-```sh
-# Full source tree — the openwrt-24.10 branch builds an .ipk, the main branch builds an .apk
-git clone https://github.com/openwrt/openwrt.git
-cd openwrt
-git checkout openwrt-24.10
-```
-
-Or the [prebuilt SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk) (faster: skips building the toolchain). Grab the archive for your target from [downloads.openwrt.org](https://downloads.openwrt.org), which splits SDKs into Release and Snapshot builds — Release 24.10.x and earlier build `.ipk`; Release 25.12+ and Snapshot build `.apk` (filename, arch and compression vary by target):
-
-```sh
-wget <sdk-archive-url-from-downloads.openwrt.org>
-tar -xf openwrt-sdk-*.tar.*
-cd openwrt-sdk-*/
-```
-
-Then, from that directory:
-
-```sh
-# Add this package and install feeds (provides luci-base)
-git clone https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
-./scripts/feeds update -a
-./scripts/feeds install -a
-
-# Select the theme in menuconfig: LuCI → Themes → luci-theme-aurora
+# Select in menuconfig: LuCI → 4. Themes → luci-theme-aurora
 make menuconfig
-
-# Skip these two lines with the SDK — it already ships a built toolchain
-make tools/install -j$(nproc)
-make toolchain/install -j$(nproc)
-
 make package/luci-theme-aurora/compile -j$(nproc) V=s
 ```
 
-## Contributing
+Or pull only this theme into `package/` via sparse checkout:
 
-Aurora uses **Vite** and a modern front-end toolchain, and is experimenting with end-to-end AI integration across the full development workflow. See [Development Documentation](.dev/docs/DEVELOPMENT.md) to get started. Suggestions and PRs are always welcome.
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eamonxg/openwrt-aurora.git package/aurora
+git -C package/aurora sparse-checkout set themes/luci-theme-aurora
+```
 
-Thanks goes to these wonderful people:
+<br>
 
-<!-- contributors:start -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.29%"><a href="https://github.com/eamonxg"><img src="https://avatars.githubusercontent.com/u/114069097?v=4&s=160" width="80px;" alt="eamonxg"/><br /><sub><b>eamonxg</b></sub></a></td>
-      <td align="center" valign="top" width="14.29%"><a href="https://github.com/cjayacopra"><img src="https://avatars.githubusercontent.com/u/83209495?v=4&s=160" width="80px;" alt="cjayacopra"/><br /><sub><b>cjayacopra</b></sub></a></td>
-      <td align="center" valign="top" width="14.29%"><a href="https://github.com/chillykidd"><img src="https://avatars.githubusercontent.com/u/197483577?v=4&s=160" width="80px;" alt="chillykidd"/><br /><sub><b>chillykidd</b></sub></a></td>
-    </tr>
-  </tbody>
-</table>
-<!-- contributors:end -->
-
-## License & Credits
-
-[Apache 2.0](LICENSE). Thanks to:
-
-- [luci-theme-bootstrap](https://github.com/openwrt/luci/tree/master/themes/luci-theme-bootstrap)
-- [luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap) — a LuCI theme with its own client-side router. Aurora's same-document navigation borrows some of its ideas and implements them on the Navigation API instead — see the [router doc](.dev/docs/router.md)
-- [Vite](https://vitejs.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Tabler Icons](https://tabler.io/icons) — the interface icon set
-- [Claude Code](https://claude.ai/code)
-- [Apple](https://www.apple.com/) and [Vercel](https://vercel.com/) — design inspiration
+<p align="center">
+  <sub><a href="LICENSE">Apache-2.0 License</a> &nbsp;·&nbsp; <a href=".dev/docs/DEVELOPMENT.md">Development Guide</a> &nbsp;·&nbsp; <a href=".dev/docs/router.md">SPA Router</a> &nbsp;·&nbsp; <a href="../../README.md#built-for-speed">Benchmarks</a></sub>
+</p>

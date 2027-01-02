@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadRouter } from "./harness.js";
+import { loadRouter, routerSource } from "./harness.js";
 
 // luci-base's translation helper is a global; titles pass through unchanged.
 globalThis._ ??= (s) => s;
@@ -1007,4 +1007,381 @@ test("theme hooks are document events carrying the resolved route", () => {
   assert.deepEqual(events[0].detail.segs, ["admin", "status", "realtime"]);
   assert.equal(events[0].detail.className, "view.status.logs.syslog");
   assert.equal(events[0].detail.node.title, "status/logs/syslog");
+});
+
+test("poisoned() allows dynamic data-luci-shell styles and #view styles while rejecting unmarked head styles", () => {
+  const makeEl = (attrs = {}, insideView = false) => ({
+    insideView,
+    hasAttribute: (name) => Object.hasOwn(attrs, name),
+  });
+  let headSheets = [];
+  const view = {
+    contains: (el) => el?.insideView === true,
+  };
+  const document = {
+    getElementById: (id) => (id === "view" ? view : null),
+    querySelector: (sel) => (sel === "#view" ? view : null),
+    querySelectorAll: () => headSheets,
+    addEventListener: () => {},
+  };
+  const router = loadRouter({ tree, document });
+  router.knownSheets = new WeakSet();
+
+  // Dynamic preload `<style data-luci-shell>` injected after router boot does NOT poison
+  headSheets = [
+    makeEl({ "data-luci-shell": "" }),
+    makeEl({ "data-luci-patch": "" }),
+    makeEl({ "data-luci-node-css": "view/foo.css" }),
+    makeEl({}, true),
+  ];
+  assert.equal(router.poisoned(), false);
+
+  // Unmarked third-party `<style>` in `<head>` poisons SPA routing
+  headSheets.push(makeEl({}));
+  assert.equal(router.poisoned(), true);
+});
+
+test("view lifecycle hooks clean up single-visit cold view listeners and intervals while preserving module and shell singletons", async () => {
+  const activeListeners = new Set();
+  const activeIntervals = new Set();
+  let nextIntervalId = 1;
+
+  function makeEventTarget(label) {
+    return {
+      label,
+      addEventListener(type, fn, opts) {
+        activeListeners.add({ target: this, type, fn, opts });
+      },
+      removeEventListener(type, fn) {
+        for (const item of [...activeListeners]) {
+          if (item.target === this && item.type === type && item.fn === fn) {
+            activeListeners.delete(item);
+          }
+        }
+      },
+    };
+  }
+
+  const doc = Object.assign(makeEventTarget("document"), {
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  });
+
+  function BaseView() {
+    return this.__init__();
+  }
+  BaseView.prototype.__init__ = function () {
+    return Promise.resolve(this.load?.()).then((data) => this.render?.(data));
+  };
+
+  const router = loadRouter({
+    tree,
+    document: doc,
+    runtime: { view: BaseView },
+  });
+
+  // Wire window event/interval mocks onto the router's own global window
+  const win = makeEventTarget("window");
+  win.setInterval = () => {
+    const id = nextIntervalId++;
+    activeIntervals.add(id);
+    return id;
+  };
+  win.clearInterval = (id) => {
+    activeIntervals.delete(id);
+  };
+
+  // Re-bind hooks against mocked window/document via Function test shim
+  router.captureDepth = 0;
+  router.intervals = new Set();
+  router.pageListeners = [];
+  // Simulate hookListeners & hookIntervals on win/doc
+  const origSet = win.setInterval;
+  const origClear = win.clearInterval;
+  win.setInterval = (...args) => {
+    const id = origSet(...args);
+    if (router.captureDepth > 0) router.intervals.add(id);
+    return id;
+  };
+  win.clearInterval = (id) => {
+    router.intervals.delete(id);
+    return origClear(id);
+  };
+  router.nativeClearInterval = origClear;
+
+  for (const t of [win, doc]) {
+    const add = t.addEventListener;
+    const rem = t.removeEventListener;
+    t.addEventListener = function (type, fn, opts) {
+      if (router.captureDepth > 0) {
+        router.pageListeners.push({
+          target: this,
+          type,
+          fn,
+          opts,
+          capture: Boolean(opts?.capture),
+        });
+      }
+      return add.call(this, type, fn, opts);
+    };
+    t.removeEventListener = function (type, fn, opts) {
+      const cap = Boolean(opts?.capture);
+      router.pageListeners = router.pageListeners.filter(
+        (e) =>
+          e.target !== this ||
+          e.type !== type ||
+          e.fn !== fn ||
+          e.capture !== cap,
+      );
+      return rem.call(this, type, fn, opts);
+    };
+  }
+  router.hookViewLifecycle();
+
+  // 1. Module-level / shell registrations outside view scope (`captureDepth === 0`)
+  const moduleKeyHandler = () => {};
+  doc.addEventListener("keydown", moduleKeyHandler);
+  const shellTimer = win.setInterval(() => {}, 5000);
+
+  // 2. Cold single-visit view instantiates and registers async render listener + interval
+  const viewResizeHandler = () => {};
+  function ColdSingleVisitView() {
+    return BaseView.call(this);
+  }
+  ColdSingleVisitView.prototype = Object.create(BaseView.prototype);
+  ColdSingleVisitView.prototype.constructor = ColdSingleVisitView;
+  ColdSingleVisitView.prototype.load = async () => "ok";
+  ColdSingleVisitView.prototype.render = async () => {
+    await Promise.resolve();
+    win.addEventListener("resize", viewResizeHandler);
+    win.setInterval(() => {}, 1000);
+  };
+
+  await new ColdSingleVisitView();
+  assert.equal(activeListeners.size, 2);
+  assert.equal(activeIntervals.size, 2);
+
+  // 3. Navigating away clears ONLY the view's listener and interval, even on a single visit!
+  router.clearViewIntervals();
+  router.clearViewListeners();
+
+  assert.equal(activeListeners.size, 1);
+  assert.equal([...activeListeners][0].fn, moduleKeyHandler);
+  assert.deepEqual([...activeIntervals], [shellTimer]);
+});
+
+test("stage() wraps template inline scripts in a sloppy block so top-level let/const/class never collide on revisit", () => {
+  const created = [];
+  const main = {
+    firstChild: null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    insertBefore: (node) => node,
+  };
+  const doc = {
+    getElementById: (id) => (id === "maincontent" ? main : null),
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+  };
+  const router = new Function(
+    "window",
+    "document",
+    "L",
+    "E",
+    "baseclass",
+    "ui",
+    "poll",
+    "rpc",
+    "fetch",
+    "navigator",
+    routerSource,
+  )(
+    { location: new URL("https://r/cgi-bin/luci/admin/status/overview"), L: { env: { scriptname: "/cgi-bin/luci" } } },
+    doc,
+    { env: { scriptname: "/cgi-bin/luci" } },
+    (tag, attrs, text) => {
+      const node = {
+        tag,
+        attrs,
+        text,
+        children: [],
+        appendChild(c) {
+          this.children.push(c);
+          return c;
+        },
+        querySelector() {
+          return { id: "view" };
+        },
+      };
+      created.push(node);
+      return node;
+    },
+    { extend: (v) => v },
+    {},
+    {},
+    {},
+    globalThis.fetch,
+    {},
+  );
+
+  router.stage({
+    nodes: [{ cloneNode: () => ({ id: "view" }) }],
+    scripts: ["const helperVal = 42; // trailing line comment"],
+  });
+
+  const scriptEl = created.find((n) => n.tag === "script");
+  assert.ok(scriptEl);
+  assert.equal(scriptEl.text, "{\nconst helperVal = 42; // trailing line comment\n}");
+  // Verify repeated execution in the same global realm throws no SyntaxError
+  const realm = {};
+  const runInSameScope = new Function(
+    "realm",
+    `${scriptEl.text}\n${scriptEl.text}\nrealm.ok = true;`,
+  );
+  runInSameScope(realm);
+  assert.equal(realm.ok, true);
+});
+
+test("teardown() preserves view luci-navigate disposers until emit('luci-navigate') fires and cleans them up (#15)", () => {
+  const prevWin = globalThis.window;
+  const prevDoc = globalThis.document;
+  globalThis.window = new EventTarget();
+  globalThis.window.location = new URL("https://r/cgi-bin/luci/admin/status/overview");
+  globalThis.window.L = { env: { scriptname: "/cgi-bin/luci" } };
+  globalThis.document = new EventTarget();
+  try {
+    const router = new Function(
+      "window",
+      "document",
+      "L",
+      "E",
+      "baseclass",
+      "ui",
+      "poll",
+      "rpc",
+      routerSource,
+    )(
+      globalThis.window,
+      globalThis.document,
+      globalThis.window.L,
+      () => ({}),
+      { extend: (o) => o },
+      { hideModal() {}, hideIndicator() {} },
+      { queue: [], stop() {}, start() {} },
+      {},
+    );
+    router.hookListeners();
+    let calls = 0;
+    let regularCalls = 0;
+    router.runInViewScope(() => {
+      globalThis.document.addEventListener("luci-navigate", () => calls++, {
+        once: true,
+      });
+      globalThis.document.addEventListener("keydown", () => regularCalls++);
+    });
+    router.teardown();
+    globalThis.document.dispatchEvent(new CustomEvent("keydown"));
+    assert.equal(regularCalls, 0, "regular view listener removed during teardown");
+    router.emit("luci-navigate", {});
+    assert.equal(calls, 1, "luci-navigate disposer fires exactly once");
+    router.emit("luci-navigate", {});
+    assert.equal(calls, 1, "luci-navigate disposer does not fire a second time");
+  } finally {
+    globalThis.window = prevWin;
+    globalThis.document = prevDoc;
+  }
+});
+
+test("stage() executes connected template scripts inside view scope and teardown() keeps shell polls (#16)", () => {
+  const prevWin = globalThis.window;
+  const prevDoc = globalThis.document;
+  globalThis.window = new EventTarget();
+  globalThis.window.location = new URL("https://r/cgi-bin/luci/admin/status/overview");
+  globalThis.window.L = { env: { scriptname: "/cgi-bin/luci" } };
+  const docTarget = new EventTarget();
+  let connected = false;
+  const main = {
+    firstChild: null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    insertBefore(node) {
+      connected = true;
+      node.isConnected = true;
+      return node;
+    },
+  };
+  docTarget.getElementById = (id) => (id === "maincontent" ? main : null);
+  docTarget.querySelector = () => null;
+  docTarget.querySelectorAll = () => [];
+  globalThis.document = docTarget;
+
+  const poll = {
+    queue: [],
+    add(fn) {
+      this.queue.push({ fn });
+    },
+    stop() {},
+    start() {},
+  };
+
+  let tplListenerCalls = 0;
+  try {
+    const router = new Function(
+      "window",
+      "document",
+      "L",
+      "E",
+      "baseclass",
+      "ui",
+      "poll",
+      "rpc",
+      routerSource,
+    )(
+      globalThis.window,
+      globalThis.document,
+      globalThis.window.L,
+      (tag, attrs, text) => ({
+        tag,
+        attrs,
+        text,
+        isConnected: false,
+        appendChild(child) {
+          // Per HTML spec, <script> executes only if appended to a connected parent
+          if (this.isConnected && child.tag === "script") {
+            globalThis.window.addEventListener("resize", () => tplListenerCalls++);
+            poll.add(function viewPoll() {});
+          }
+          return child;
+        },
+        querySelector: () => ({ id: "view" }),
+      }),
+      { extend: (v) => v },
+      { hideModal() {}, hideIndicator() {} },
+      poll,
+      {},
+    );
+    router.hookListeners();
+    router.hookPolls();
+
+    const shellPoll = function persistentShellPoll() {};
+    poll.add(shellPoll);
+    assert.equal(poll.queue.length, 1);
+
+    router.stage({
+      nodes: [{ cloneNode: () => ({ id: "view" }) }],
+      scripts: ["window.addEventListener('resize', () => {});"],
+    });
+    assert.equal(connected, true);
+    assert.equal(poll.queue.length, 2);
+
+    router.teardown();
+    globalThis.window.dispatchEvent(new CustomEvent("resize"));
+    assert.equal(tplListenerCalls, 0, "template inline script listener was captured and removed");
+    assert.equal(poll.queue.length, 1, "only persistent shell poll remains after teardown");
+    assert.equal(poll.queue[0].fn, shellPoll);
+  } finally {
+    globalThis.window = prevWin;
+    globalThis.document = prevDoc;
+  }
 });

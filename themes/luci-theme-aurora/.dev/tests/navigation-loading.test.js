@@ -8,7 +8,7 @@ const footer = readFileSync(
 );
 const boot = [...footer.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1])
-  .find((script) => script.includes("L.require('menu-aurora')"));
+  .find((script) => /L\.require\(["']menu-aurora["']\)/.test(script));
 
 for (const navigation of [undefined, {}]) {
   test(`theme modules start without waiting for menu resolution (Navigation API: ${!!navigation})`, () => {

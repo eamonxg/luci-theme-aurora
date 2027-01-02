@@ -1,16 +1,41 @@
 /**
  * Document foundation — shared by main.css and login.css.
- * Solid bg on html/body — one paint path with header (no body::before;
- * fixed pseudo made the same var(--bg) look mismatched).
+ * Private --_au-* spacing & curve tokens scale dynamically off :root --spacing
+ * while AST-mangling to short --_a identifiers at build time.
  */
+:root {
+  --_au-s05: calc(var(--spacing) * 0.5);
+  --_au-s1: var(--spacing);
+  --_au-s15: calc(var(--spacing) * 1.5);
+  --_au-s2: calc(var(--spacing) * 2);
+  --_au-s25: calc(var(--spacing) * 2.5);
+  --_au-s3: calc(var(--spacing) * 3);
+  --_au-s35: calc(var(--spacing) * 3.5);
+  --_au-s4: calc(var(--spacing) * 4);
+  --_au-s5: calc(var(--spacing) * 5);
+  --_au-s6: calc(var(--spacing) * 6);
+  --_au-s7: calc(var(--spacing) * 7);
+  --_au-s8: calc(var(--spacing) * 8);
+  --_au-s10: calc(var(--spacing) * 10);
+  --_au-s14: calc(var(--spacing) * 14);
+  --_au-pill: calc(infinity * 1px);
+  --_au-ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+  --_au-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --_au-tr-c: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
 html {
-  @apply bg-bg min-h-dvh font-sans scheme-light;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color-scheme: light;
+  background-color: var(--bg);
 
   &[data-darkmode="true"] {
-    @apply scheme-dark;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-bg min-h-dvh;
+    min-height: 100dvh;
+    background-color: var(--bg);
   }
 }

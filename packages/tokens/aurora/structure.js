@@ -6,30 +6,17 @@
 /**
  * Structural (non-colour) design tokens: typography, spacing, content widths
  * and the corner-radius base.
- *
- * Colours are derived (spec.js walks DERIVATIONS over defaults.js); these are
- * flat literals a consuming theme emits alongside them. They live here rather
- * than inside a theme's generator so there is one definition to change.
- *
- * Deliberately NOT re-exported from global.js: the browser bundle vendored by
- * luci-app-aurora-config only needs the colour engine, so adding these would
- * grow dist/ for no consumer.
  */
 export const STRUCTURE = {
-  font_sans: '"Lato", ui-sans-serif, system-ui, sans-serif',
+  font_sans:
+    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif',
   font_mono: 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace',
   spacing: "0.25rem",
 
   /**
    * Cap for centred layouts: the content column stops growing here and the
-   * remainder becomes symmetric gutters.
-   *
-   * Named for the shell it governs because it deliberately does NOT apply to
-   * every shell. A sidebar layout is already asymmetric — its first column
-   * acts as the margin — so honouring this there would shrink content twice
-   * (viewport minus the sidebar, then clamped again and re-centred in what is
-   * left) and leave the page visibly right-of-centre on a wide display. Those
-   * shells run full-width instead and read no cap at all.
+   * remainder becomes symmetric gutters. Asymmetric shells (sidebar layouts)
+   * run full-width and read no cap.
    */
   content_width_centered: "80rem",
 
@@ -37,19 +24,12 @@ export const STRUCTURE = {
 };
 
 /**
- * Tailwind `@theme inline` entries derived from the structural tokens above.
- * Keys are emitted as `--<key>`; values reference the flat tokens, so a
- * runtime override of `--radius-base` re-scales the whole radius ramp.
- *
- * Content widths are absent by design — consumers read those variables
- * directly (`max-w-(--content-width-centered)`) instead of going through a
- * generated utility.
+ * Derived `:root` scale variables computed from the flat structural & shadow
+ * tokens above. Runtime overrides of `--radius-base` rescale the full radius
+ * ramp automatically. Self-referential keys (`--spacing: var(--spacing)`) are
+ * strictly excluded to prevent cyclic CSS custom properties on `:root`.
  */
-export const THEME_STRUCTURE = {
-  "font-sans": "var(--font-sans)",
-  "font-mono": "var(--font-mono)",
-  spacing: "var(--spacing)",
-
+export const DERIVED_STRUCTURE = {
   "radius-sm": "calc(var(--radius-base) * 0.25)",
   radius: "calc(var(--radius-base) * 0.5)",
   "radius-md": "calc(var(--radius-base) * 0.75)",
@@ -58,4 +38,12 @@ export const THEME_STRUCTURE = {
   "radius-2xl": "calc(var(--radius-base) * 2)",
   "radius-3xl": "calc(var(--radius-base) * 3)",
   "radius-4xl": "calc(var(--radius-base) * 4)",
+  "shadow-sm": "var(--app-shadow-sm)",
+  "shadow-md": "var(--app-shadow-md)",
+  "shadow-lg": "var(--app-shadow-md)",
+  "shadow-xl": "var(--app-shadow-lg)",
+  "shadow-2xl": "var(--app-shadow-lg)",
 };
+
+// Retained alias for downstream callers inspecting the derived scale map.
+export const THEME_STRUCTURE = DERIVED_STRUCTURE;

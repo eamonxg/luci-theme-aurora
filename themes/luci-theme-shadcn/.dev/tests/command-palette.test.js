@@ -2,35 +2,35 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
+import { inlineResourceImports } from "@eamonxg/luci-theme-devkit/build/js-bundle.js";
 
-const source = readFileSync(
-  resolve(import.meta.dirname, "../src/resource/menu-shadcn.js"),
-  "utf8",
+const resourceDir = resolve(import.meta.dirname, "../src/resource");
+const paletteSource = inlineResourceImports(
+  readFileSync(resolve(resourceDir, "palette-shadcn.js"), "utf8"),
+  resourceDir,
 );
+const menuSource = readFileSync(resolve(resourceDir, "menu-shadcn.js"), "utf8");
 
 const E = (tagName, attributes, children) => ({
   tagName,
   attributes,
   children,
+  hidden: attributes && "hidden" in attributes,
   addEventListener() {},
+  focus() {},
+  select() {},
+  contains: () => false,
 });
 
-// The module's top level only defines constants and returns the extended
-// object, so empty DOM/storage stubs keep the factory inert.
-const loadMenuModule = (
+const loadPaletteModule = (
   localStorage = {},
-  { document = {}, ui = { menu: { getChildren: () => [] } } } = {},
+  { ui = { menu: { getChildren: () => [] } }, lang } = {},
 ) => {
-  const baseclass = {
-    extend(module) {
-      return module;
-    },
-  };
+  const baseclass = { extend: (mod) => mod };
   const L = {
-    env: { dispatchpath: [], requestpath: [] },
+    env: { dispatchpath: [], requestpath: [], ...(lang ? { lang } : {}) },
     url: (...segments) => `/${segments.join("/")}`,
   };
-
   return new Function(
     "baseclass",
     "ui",
@@ -41,19 +41,17 @@ const loadMenuModule = (
     "window",
     "localStorage",
     "sessionStorage",
-    "navigator",
-    source,
+    paletteSource,
   )(
     baseclass,
     ui,
     E,
     L,
-    (value) => value,
-    document,
+    (v) => v,
+    {},
     {},
     localStorage,
     {},
-    { platform: "" },
   );
 };
 
@@ -78,9 +76,9 @@ const navPage = (path, title, group = "Group") => ({
 });
 
 const paletteWith = (storage, index) => {
-  const module = loadMenuModule(storage);
-  module.palIndex = index;
-  return module;
+  const mod = loadPaletteModule(storage);
+  mod.palIndex = index;
+  return mod;
 };
 
 const browseIndex = () => [
@@ -99,7 +97,6 @@ const browseIndex = () => [
 ];
 
 const stored = (recents) => ({ [RECENTS_KEY]: JSON.stringify(recents) });
-
 const paths = (pages) => pages.map((page) => page.path);
 
 test("a recorded pick lands at the head of the stored recents", () => {
@@ -196,10 +193,6 @@ test("the logout leaf stays out of the browse list, stored or not", () => {
   ]);
 });
 
-// ---- Tabs: third-level menu nodes ----
-
-// ui.menu.getChildren() as luci-base ships it, down to handing out alias
-// nodes with their target's children (none, for a tab target).
 const menuUi = {
   menu: {
     getChildren: (node) =>
@@ -258,17 +251,8 @@ const menuBranch = () =>
   );
 
 const initTabbedPalette = (storage = fakeStorage()) => {
-  const trigger = {
-    querySelector: () => null,
-    setAttribute() {},
-    addEventListener() {},
-  };
-  const document = {
-    getElementById: (id) => (id === "cmdk-trigger" ? trigger : null),
-    addEventListener() {},
-  };
-  const palette = loadMenuModule(storage, { document, ui: menuUi });
-  palette.initPalette(menuBranch(), "admin");
+  const palette = loadPaletteModule(storage, { ui: menuUi });
+  palette.initIndex(menuBranch(), "admin");
   return palette;
 };
 
@@ -321,25 +305,25 @@ test("a stored parent path reads as its tab, deduplicated", () => {
   ]);
 });
 
-const menu = loadMenuModule();
+const pal = loadPaletteModule();
 const sliced = (text, ranges) =>
   ranges.map(([from, to]) => text.slice(from, to));
 
 test("a parent-only query ties the tabs and ranks them under title hits", () => {
-  const title = menu._palScore(
+  const title = pal._palScore(
     "firewall",
     "Firewall",
     "admin/status/nftables",
     "Status",
   );
-  const zones = menu._palScore(
+  const zones = pal._palScore(
     "firewall",
     "General Settings",
     "admin/network/firewall/zones",
     "Network",
     "Firewall",
   );
-  const forwards = menu._palScore(
+  const forwards = pal._palScore(
     "firewall",
     "Port Forwards",
     "admin/network/firewall/forwards",
@@ -354,14 +338,14 @@ test("a parent-only query ties the tabs and ranks them under title hits", () => 
 });
 
 test("a parent hit outranks a section-label hit", () => {
-  const parent = menu._palScore(
+  const parent = pal._palScore(
     "sys",
     "Kernel Log",
     "admin/status/logs/dmesg",
     "Status",
     "System Log",
   );
-  const group = menu._palScore(
+  const group = pal._palScore(
     "sys",
     "Startup",
     "admin/system/startup",
@@ -372,7 +356,7 @@ test("a parent hit outranks a section-label hit", () => {
 });
 
 test("a spaced query pairs parent words with title words", () => {
-  const hit = menu._palScore(
+  const hit = pal._palScore(
     "firewall  port",
     "Port Forwards",
     "admin/network/firewall/forwards",
@@ -384,7 +368,7 @@ test("a spaced query pairs parent words with title words", () => {
   assert.deepEqual(sliced("Port Forwards", hit.ranges), ["Port"]);
   assert.deepEqual(sliced("Firewall", hit.parentRanges), ["Firewall"]);
   assert.equal(
-    menu._palScore(
+    pal._palScore(
       "firewall port",
       "Traffic Rules",
       "admin/network/firewall/rules",
@@ -397,7 +381,7 @@ test("a spaced query pairs parent words with title words", () => {
 
 test("a query no longer scatters across path segments", () => {
   assert.equal(
-    menu._palScore(
+    pal._palScore(
       "ssh",
       "Other Settings",
       "admin/services/passwall2/other",
@@ -407,7 +391,7 @@ test("a query no longer scatters across path segments", () => {
     null,
   );
   assert.ok(
-    menu._palScore(
+    pal._palScore(
       "sshkeys",
       "SSH 密钥",
       "admin/system/admin/sshkeys",
@@ -419,12 +403,12 @@ test("a query no longer scatters across path segments", () => {
 
 test("path words land in segments in order, never scattered", () => {
   const score = (q, path, parent) =>
-    menu._palScore(q, "无线", path, "网络", parent);
+    pal._palScore(q, "无线", path, "网络", parent);
 
   assert.ok(score("network wireless", "admin/network/wireless"));
   assert.ok(score("status/overview", "admin/status/overview"));
   assert.ok(
-    menu._palScore(
+    pal._palScore(
       "network firewall",
       "端口转发",
       "admin/network/firewall/forwards",
@@ -438,23 +422,13 @@ test("path words land in segments in order, never scattered", () => {
 });
 
 test("a parent keeps its row unless it redirects to one of its own tabs", () => {
-  const trigger = {
-    querySelector: () => null,
-    setAttribute() {},
-    addEventListener() {},
-  };
-  const document = {
-    getElementById: (id) => (id === "cmdk-trigger" ? trigger : null),
-    addEventListener() {},
-  };
-  const palette = loadMenuModule(fakeStorage(), { document, ui: menuUi });
+  const palette = loadPaletteModule(fakeStorage(), { ui: menuUi });
   const branch = node(
     "Administration",
     1,
     { type: "firstchild" },
     {
       services: node("Services", 1, view, {
-        // Redirects to an untitled page, so no tab stands in for it.
         foo: node(
           "Foo",
           1,
@@ -474,7 +448,7 @@ test("a parent keeps its row unless it redirects to one of its own tabs", () => 
     },
   );
 
-  palette.initPalette(branch, "admin");
+  palette.initIndex(branch, "admin");
 
   assert.deepEqual(paths(palette.palIndex), [
     "admin/services/foo",
@@ -501,7 +475,7 @@ test("recording after a legacy read writes the mapped paths back", () => {
 });
 
 test("a tab row renders its parent before the title unless they share a name", () => {
-  const palette = loadMenuModule();
+  const palette = loadPaletteModule();
   palette._sectionIcon = () => "";
   const tabPage = (title) => ({
     title,
@@ -528,4 +502,86 @@ test("a tab row renders its parent before the title unless they share a name", (
     .children;
   assert.ok(marked(same));
   assert.ok(!same.some((part) => part.attributes?.class === "cmdk-parent"));
+});
+
+test("menu-shadcn lazy loader retries after a failed L.require and cancels stale opens", async () => {
+  let attempts = 0;
+  let shouldFail = true;
+  const fakeEngine = {
+    opened: 0,
+    initIndex() {},
+    attachShell() {},
+    open() {
+      this.opened++;
+    },
+  };
+  const menu = new Function(
+    "baseclass",
+    "ui",
+    "E",
+    "L",
+    "_",
+    "document",
+    "window",
+    "navigator",
+    menuSource,
+  )(
+    { extend: (m) => m },
+    { menu: { getChildren: () => [] } },
+    E,
+    {
+      require(name) {
+        assert.equal(name, "palette-shadcn");
+        attempts++;
+        return shouldFail
+          ? Promise.reject(new Error("offline"))
+          : Promise.resolve(fakeEngine);
+      },
+    },
+    (v) => v,
+    {
+      activeElement: null,
+      body: { appendChild() {} },
+      getElementById: () => null,
+      addEventListener() {},
+    },
+    {},
+    { platform: "MacIntel" },
+  );
+
+  menu.openPalette();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(attempts, 1);
+  assert.equal(fakeEngine.opened, 0);
+
+  // Retry succeeds after recovery
+  shouldFail = false;
+  menu.openPalette();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(attempts, 2);
+  assert.equal(fakeEngine.opened, 1);
+});
+
+test("palette localizes Light/Dark mode labels via L.env.lang without footstrap coupling", () => {
+  assert.ok(!paletteSource.includes("footstrap"), "palette-shadcn.js must not reference footstrap");
+  const zh = loadPaletteModule({}, { lang: "zh-cn" });
+  zh.initIndex({}, "admin");
+  assert.deepEqual(
+    zh.palModes.map((m) => [m.mode, m.title]),
+    [
+      ["light", "浅色"],
+      ["dark", "深色"],
+      ["device", "Automatic"],
+    ],
+  );
+  const en = loadPaletteModule({}, { lang: "en" });
+  en.initIndex({}, "admin");
+  assert.deepEqual(
+    en.palModes.map((m) => [m.mode, m.title]),
+    [
+      ["light", "Light"],
+      ["dark", "Dark"],
+      ["device", "Automatic"],
+    ],
+  );
 });

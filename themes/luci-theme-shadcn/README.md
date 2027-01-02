@@ -1,125 +1,84 @@
-<h4 align="right"><strong>English</strong> | <a href="README_zh.md">简体中文</a></h4>
+<p align="right"><a href="../../README.md">← openwrt-aurora</a> &nbsp;·&nbsp; <strong>English</strong> · <a href="README_zh.md">简体中文</a></p>
+
+<br>
+
 <p align="center">
-    <img src="https://raw.githubusercontent.com/eamonxg/assets/master/shadcn/logo/logo-lockup.png" width="360" alt="Shadcn LuCI Theme"/>
+  <img src="../../docs/assets/shadcn/logo/logo-lockup.png" width="280" alt="Shadcn LuCI Theme">
 </p>
-<p align="center"><strong>A modern sidebar LuCI theme for OpenWrt, built with shadcn/ui design language.</strong></p>
-<div align="center">
-  <a href="https://openwrt.org"><img alt="OpenWrt" src="https://img.shields.io/badge/OpenWrt-%E2%89%A523.05-00B5E2?logo=openwrt&logoColor=white"></a>
-  <a href="https://github.com/eamonxg/luci-theme-shadcn/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/eamonxg/luci-theme-shadcn"></a>
-  <a href="https://github.com/eamonxg/luci-theme-shadcn/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/eamonxg/luci-theme-shadcn/total"></a>
-</div>
+
+<p align="center">
+  <strong>Minimalist sidebar OpenWrt LuCI theme crafted with <code>shadcn/ui</code> design language and native CSS.</strong><br>
+  Collapsible icon-rail sidebar, zero-reload navigation, lazy <code>⌘K</code> search, and a <code>57.4 KiB</code> footprint.
+</p>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/shadcn/preview/login.png" alt="Login Page" width="100%">
-  <p><sub><em>Background: the Norwegian Strait.</em></sub></p>
+  <a href="https://github.com/eamonxg/openwrt-aurora/releases"><img alt="Version" src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Feamonxg%2Fopenwrt-aurora%2Fmain%2Fthemes%2Fluci-theme-shadcn%2FMakefile&search=PKG_VERSION%3A%3D(%5B0-9.%5D%2B)&replace=v%241&label=version&color=52525B"></a>
+  <a href="https://github.com/eamonxg/openwrt-aurora/releases"><img alt="APK Size" src="https://img.shields.io/badge/apk-57.4%20KiB-10B981"></a>
+  <a href="https://www.google.com/chrome/"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-%E2%89%A5120-4285F4?logo=googlechrome&logoColor=white"></a>
+  <a href="https://www.apple.com/safari/"><img alt="Safari" src="https://img.shields.io/badge/Safari-%E2%89%A517.2-000000?logo=safari&logoColor=white"></a>
+  <a href="https://www.mozilla.org/firefox/"><img alt="Firefox" src="https://img.shields.io/badge/Firefox-%E2%89%A5128-FF7139?logo=firefoxbrowser&logoColor=white"></a>
 </div>
 
-## Features
+<br>
 
-- **Sidebar layout**: Collapsible sidebar with accordion sub-menus and mobile drawer.
-- **Fast, silky navigation**: On supported browsers, switching pages only updates the content instead of reloading the whole page, so moving between pages feels seamless and loads much faster (see the [router doc](.dev/docs/router.md)). This no-reload page-switching took cues from [luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap).
-- **Dark / Light mode**: Built-in toggle, preference remembered automatically, flash-free restore on load.
-- **Command palette (⌘K)**: Search and jump to any page from the topbar.
-- **shadcn/ui design**: Clean, modern look, following its dashboard layout.
-- **Modern stack**: Fast to load, smooth to navigate, with carefully chosen typography and icons.
+<div align="center">
+  <img src="../../docs/assets/shadcn/preview/preview-demo.webp" alt="Shadcn Theme Demo" width="100%">
+</div>
+
+## Highlights
+
+| Capability | Overview |
+| :--- | :--- |
+| **Collapsible Sidebar** | Accordion navigation with one-click icon-rail collapse, hover flyout popovers, `0 ms` `sessionStorage` state replay on `F5`, and mobile drawer. |
+| **Zero-Reload Router** | Native Navigation API view swapping + `65 ms` hover prewarming (`5.1×` faster switches on ARMv8, automatic MPA fallback). |
+| **Split-Screen Login** | Frame-1 native HTML login form (`4.7 KiB` `login.css`, 2FA support) paired with a deferred interactive 3D dotted globe. |
+| **Command Palette (`⌘K`)** | Instant keyboard filter across pages, sub-tabs, and theme commands — lazy-loaded on first shortcut press (`8.0 KiB`). |
+| **`shadcn/ui` OKLCH Tokens** | Crisp zinc & neutral surfaces in Light and Dark modes with flash-free theme restoration on load. |
+| **Featherweight Payload** | `57.4 KiB` `.apk` (`162.8 KiB` unpacked, `−88.8%` vs `v0.6.0`) — pure native CSS, system UI typography, zero Tailwind bloat. |
 
 ## Preview
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/eamonxg/assets/master/shadcn/preview/preview.png" alt="Theme Preview" width="100%">
+  <img src="../../docs/assets/shadcn/preview/preview.png" alt="Desktop &amp; Mobile Dashboard" width="100%">
 </div>
 
-## Compatibility
+## Install
 
-- **OpenWrt**: Requires OpenWrt 23.05.0 or later (ucode templates + LuCI JavaScript APIs).
-- **Browsers**: Built with **TailwindCSS v4**. Compatible with the following modern browsers:
-  - **Chrome/Edge 111+** _(released March 2023)_
-  - **Safari 16.4+** _(released March 2023)_
-  - **Firefox 128+** _(released July 2024)_
-  - _Optional enhancement, not a requirement:_ same-document navigation (no full page reload between view pages) uses the [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) where available — Chrome/Edge 105+, Safari 26.2+, Firefox 147+. Browsers without it keep classic full-page navigation automatically, with no loss of function.
-
-## Installation
-
-Run these commands on the router itself (e.g. over an SSH session).
-
-### Via the eamonxg package feed
+Requires **OpenWrt `≥ 23.05`** (`ucode` LuCI) and a modern CSS Color 4 / Nesting browser (`Chrome/Edge ≥ 120`, `Safari ≥ 17.2`, `Firefox ≥ 128`).
 
 ```sh
+# Recommended: eamonxg package feed (opkg & apk)
 wget -qO- https://openwrt.eamonxg.fun/install.sh | sh
+
+# Or install a downloaded GitHub Release asset manually
+opkg install /tmp/luci-theme-shadcn_*.ipk
+apk add --allow-untrusted /tmp/luci-theme-shadcn-*.apk
 ```
 
-That is the whole installation — the script adds the feed and installs whatever you tick from the list it shows. Upgrade later with the usual commands: `apk update && apk upgrade luci-theme-shadcn`, or `opkg update && opkg upgrade luci-theme-shadcn`. Details: [openwrt.eamonxg.fun](https://openwrt.eamonxg.fun/).
+## Build from Source
 
-> **apk**: if this package was previously installed from a downloaded `.apk` file, that pinned it in `/etc/apk/world` and `apk upgrade` will silently do nothing — success reported, version unchanged. Run `apk add luci-theme-shadcn` once (the name, no path) to clear the pin. The script above already does this for you.
-
-### Via a GitHub release
-
-OpenWrt 25.12+ and snapshots use `apk`; older versions use `opkg`.
-
-> **Tip**: Run `opkg --version` or `apk --version` to check which package manager your device has.
+Pre-minified assets are committed in `htdocs/` and `ucode/` — **no Node.js required** in OpenWrt Buildroot or the [SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk).
 
 ```sh
-cd /tmp
+# From your OpenWrt source tree or SDK root
+echo 'src-git aurora https://github.com/eamonxg/openwrt-aurora.git' >> feeds.conf.default
+./scripts/feeds update -a && ./scripts/feeds install -a
+./scripts/feeds install -p aurora luci-theme-shadcn
 
-# opkg
-uclient-fetch -O luci-theme-shadcn.ipk https://github.com/eamonxg/luci-theme-shadcn/releases/latest/download/luci-theme-shadcn_0.6.1-r20261031_all.ipk
-opkg install luci-theme-shadcn.ipk
-
-# apk
-uclient-fetch -O luci-theme-shadcn.apk https://github.com/eamonxg/luci-theme-shadcn/releases/latest/download/luci-theme-shadcn-0.6.1-r20261031.apk
-apk add --allow-untrusted luci-theme-shadcn.apk
-```
-
-## Build from source
-
-Build the package yourself with the OpenWrt build system. Host prerequisites: [Build system setup](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem). The build writes the package to `bin/packages/<arch>/base/` (e.g. `bin/packages/x86_64/base/luci-theme-shadcn_*_all.ipk`); copy it to your router and install it as above.
-
-### Via the full source tree or SDK
-
-Get set up — clone the full source tree:
-
-```sh
-# Full source tree — the openwrt-24.10 branch builds an .ipk, the main branch builds an .apk
-git clone https://github.com/openwrt/openwrt.git
-cd openwrt
-git checkout openwrt-24.10
-```
-
-Or the [prebuilt SDK](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk) (faster: skips building the toolchain). Grab the archive for your target from [downloads.openwrt.org](https://downloads.openwrt.org), which splits SDKs into Release and Snapshot builds — Release 24.10.x and earlier build `.ipk`; Release 25.12+ and Snapshot build `.apk` (filename, arch and compression vary by target):
-
-```sh
-wget <sdk-archive-url-from-downloads.openwrt.org>
-tar -xf openwrt-sdk-*.tar.*
-cd openwrt-sdk-*/
-```
-
-Then, from that directory:
-
-```sh
-# Add this package and install feeds (provides luci-base)
-git clone https://github.com/eamonxg/luci-theme-shadcn.git package/luci-theme-shadcn
-./scripts/feeds update -a
-./scripts/feeds install -a
-
-# Select the theme in menuconfig: LuCI → Themes → luci-theme-shadcn
+# Select in menuconfig: LuCI → 4. Themes → luci-theme-shadcn
 make menuconfig
-
-# Skip these two lines with the SDK — it already ships a built toolchain
-make tools/install -j$(nproc)
-make toolchain/install -j$(nproc)
-
 make package/luci-theme-shadcn/compile -j$(nproc) V=s
 ```
 
-## License & Acknowledgments
+Or pull only this theme into `package/` via sparse checkout:
 
-[Apache 2.0](LICENSE). Thanks to:
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eamonxg/openwrt-aurora.git package/aurora
+git -C package/aurora sparse-checkout set themes/luci-theme-shadcn
+```
 
-- [shadcn/ui](https://github.com/shadcn-ui/ui) — the logo is its mark with a diagonal line added, echoing a Wi-Fi signal
-- [Lucide](https://github.com/lucide-icons/lucide) — icons
-- [Linear](https://linear.app) — color system inspiration
-- [Vite](https://vite.dev/) and [Tailwind CSS](https://tailwindcss.com/)
-- [luci-theme-bootstrap](https://github.com/openwrt/luci/tree/master/themes/luci-theme-bootstrap) — template structure and LuCI integration patterns
-- [luci-theme-material](https://github.com/openwrt/luci/tree/master/themes/luci-theme-material) — sidebar menu rendering approach
-- [luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap) — a LuCI theme with its own client-side router. The same-document navigation borrows some of its ideas and implements them on the Navigation API instead — see the [router doc](.dev/docs/router.md)
-- [Claude Code](https://claude.ai/code)
+<br>
+
+<p align="center">
+  <sub><a href="LICENSE">Apache-2.0 License</a> &nbsp;·&nbsp; <a href=".dev/docs/build.md">Build &amp; Architecture</a> &nbsp;·&nbsp; <a href=".dev/docs/router.md">SPA Router</a> &nbsp;·&nbsp; <a href="../../README.md#built-for-speed">Benchmarks</a></sub>
+</p>

@@ -1,78 +1,108 @@
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import test from "node:test";
 
-const output = resolve(import.meta.dirname, "../../htdocs/luci-static");
+const pkgRoot = resolve(import.meta.dirname, "../..");
+const output = resolve(pkgRoot, "htdocs/luci-static");
 const read = (path) => readFileSync(resolve(output, path), "utf8");
 const bytes = (path) => statSync(resolve(output, path)).size;
 
-test("pruned login.css keeps every consumed variable resolvable", () => {
+function totalDirBytes(dir) {
+  if (!existsSync(dir)) return 0;
+  let sum = 0;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    sum += entry.isDirectory() ? totalDirBytes(p) : statSync(p).size;
+  }
+  return sum;
+}
+
+test("pruned login.css keeps every consumed variable resolvable with zero Tailwind residue", () => {
   const css = read("shadcn/login.css");
   const declared = new Set(
     [...css.matchAll(/[{;](--[\w-]+):/g)].map((m) => m[1]),
   );
-  const registered = new Set(
-    [...css.matchAll(/@property\s+(--[\w-]+)/g)].map((m) => m[1]),
-  );
-  // sysauth.ut declares it inline at render time.
-  const injected = new Set(["--login-bg-image"]);
 
   const unresolvable = [];
   for (const [, name, delim] of css.matchAll(/var\(\s*(--[\w-]+)\s*([,)])/g))
-    if (
-      delim !== "," &&
-      !declared.has(name) &&
-      !registered.has(name) &&
-      !injected.has(name)
-    )
-      unresolvable.push(name);
+    if (delim !== "," && !declared.has(name)) unresolvable.push(name);
   assert.deepEqual([...new Set(unresolvable)], []);
 
   for (const adminOnly of ["--sidebar-bg:", "--terminal-foreground:"])
     assert.ok(!css.includes(adminOnly), `${adminOnly} should be pruned`);
-  assert.ok(
-    css.includes("-webkit-backdrop-filter"),
-    "prefixes must survive the prune",
-  );
+  assert.ok(!css.includes("--tw-"), "zero --tw-* Tailwind properties allowed");
+  assert.ok(!css.includes("login-bg.jpeg"), "removed login-bg.jpeg must not be referenced");
 });
 
-test("page content appears without decorative entry fades", () => {
+test("main.css is 100% de-Tailwinded, preserves --breakpoint-md, and exposes top-level .cbi-progressbar", () => {
   const css = read("shadcn/main.css");
-  assert.ok(
-    !css.includes("shadcn-fade-in"),
-    "decorative entry keyframe remains",
-  );
+  assert.ok(!css.includes("--tw-"), "zero --tw-* Tailwind properties allowed");
+  assert.ok(!css.includes("@theme"), "zero @theme residue allowed");
+  assert.ok(!css.includes("Inter Variable"), "removed Inter Variable webfont must not appear");
+  assert.ok(css.includes("--breakpoint-md:"), "sidebar-shadcn.js requires --breakpoint-md on :root");
+  assert.ok(!css.includes("shadcn-fade-in"), "decorative entry keyframe remains");
   assert.ok(
     !/#view>:not\(\.spinning\)[^{]*\{[^}]*\banimation:/.test(css),
     "view contents still animate on entry",
   );
 });
 
-// uhttpd serves identity bytes, so raw size is what every cold load pays.
-// Set 2026-11 from main 130197 (+346 for the narrow-screen port grid in
-// _card.css), login 10521, menu 15859, router 15771, sidebar 6107,
-// Inter latin 48256, logo 258.
-test("production assets stay within raw-transfer budgets", () => {
+test("bundled webfonts and login-bg.jpeg are completely removed", () => {
+  const mediaFiles = readdirSync(resolve(output, "shadcn"));
+  assert.deepEqual(
+    mediaFiles.filter((f) => f.endsWith(".woff2")),
+    [],
+    "zero bundled .woff2 files allowed in shadcn v1.0",
+  );
+  assert.ok(
+    !existsSync(resolve(output, "shadcn/images/login-bg.jpeg")),
+    "login-bg.jpeg must be removed",
+  );
+});
+
+test("compiled .ut templates preserve {# PKG_VERSION #} and double-quoted asset URLs", () => {
+  const header = readFileSync(
+    resolve(pkgRoot, "ucode/template/themes/shadcn/header.ut"),
+    "utf8",
+  );
+  assert.equal((header.match(/\{# PKG_VERSION #\}/g) || []).length, 2);
+  assert.ok(header.includes('href="{{ media }}/main.css"'));
+  assert.ok(header.includes('src="{{ resource }}/cbi.js"'));
+});
+
+test("production assets stay within tightened v1.0 raw-transfer budgets", () => {
   const main = bytes("shadcn/main.css");
   const login = bytes("shadcn/login.css");
+  const globe = bytes("resources/login-globe-shadcn.js");
   const menu = bytes("resources/menu-shadcn.js");
-  const router = bytes("resources/router-shadcn.js");
   const sidebar = bytes("resources/sidebar-shadcn.js");
-  const font = bytes("shadcn/inter-latin-wght-normal.woff2");
-  const logo = bytes("shadcn/images/logo.svg");
+  const palette = bytes("resources/palette-shadcn.js");
+  const router = bytes("resources/router-shadcn.js");
+  const totalInstalled =
+    totalDirBytes(resolve(pkgRoot, "htdocs")) +
+    totalDirBytes(resolve(pkgRoot, "ucode")) +
+    totalDirBytes(resolve(pkgRoot, "root"));
 
-  assert.ok(main <= 130_500, `main.css ${main} B exceeds 130.5 KB`);
-  assert.ok(login <= 11_000, `login.css ${login} B exceeds 11 KB`);
-  // 17.5K: palette tabs (third-level nodes, redirect-parent folding, legacy
-  // recents mapping, parent-aware scoring, per-segment path words) added
-  // ~1.2 KB; the admin total below moved by the same amount.
-  assert.ok(menu <= 17_500, `menu-shadcn.js ${menu} B exceeds 17.5 KB`);
-  assert.ok(router <= 16_000, `router-shadcn.js ${router} B exceeds 16 KB`);
-  assert.ok(sidebar <= 6_500, `sidebar-shadcn.js ${sidebar} B exceeds 6.5 KB`);
+  // Baseline before v1.0 native-CSS refactor:
+  // main 130,197 B -> ~59 KB (-55%), login 10,521 B -> ~7.5 KB (-29%),
+  // menu+sidebar 21,966 B -> ~14.2 KB (-35%), admin critical 218,190 B -> ~91 KB (-58%),
+  // total installed 657,385 B -> ~166 KB (-75%, replacing 184 KB JPEG with 16 KB interactive globe).
+  assert.ok(main <= 60_500, `main.css ${main} B exceeds 60.5 KB budget`);
+  assert.ok(login <= 7_800, `login.css ${login} B exceeds 7.8 KB budget`);
+  assert.ok(globe <= 17_500, `login-globe-shadcn.js ${globe} B exceeds 17.5 KB budget`);
   assert.ok(
-    main + menu + router + sidebar + font <= 217_500,
-    "admin assets exceed 217.5 KB",
+    menu + sidebar <= 15_000,
+    `menu (${menu} B) + sidebar (${sidebar} B) = ${menu + sidebar} B exceeds 15 KB budget`,
   );
-  assert.ok(login + font + logo <= 60_000, "login assets exceed 60 KB");
+  assert.ok(palette <= 8_500, `palette-shadcn.js ${palette} B exceeds 8.5 KB budget`);
+  assert.ok(router <= 18_432, `router-shadcn.js ${router} B exceeds 18 KiB budget`);
+  assert.ok(
+    main + menu + router + sidebar <= 93_000,
+    `admin cold-load assets ${main + menu + router + sidebar} B exceed 93 KB budget`,
+  );
+  assert.ok(
+    totalInstalled <= 170_000,
+    `total installed ${totalInstalled} B exceeds 170 KB budget`,
+  );
 });

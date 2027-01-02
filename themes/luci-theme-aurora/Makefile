@@ -5,15 +5,16 @@
 
 include $(TOPDIR)/rules.mk
 
-LUCI_TITLE:=Aurora Theme (A modern browser theme built with Vite and Tailwind CSS)
-LUCI_DEPENDS:=+luci-base
+LUCI_TITLE:=Aurora Theme (A modern lightweight LuCI theme)
+LUCI_DEPENDS:=+luci-base +rpcd-mod-ucode
+LUCI_PKGARCH:=all
 
-PKG_VERSION:=1.4.7
-PKG_RELEASE:=20270101
+PKG_VERSION:=1.5.0
+PKG_RELEASE:=20270102
 PKG_LICENSE:=Apache-2.0
 
-LUCI_MINIFY_CSS:=
-CONFIG_LUCI_CSSTIDY:=
+LUCI_MINIFY_CSS:=0
+LUCI_MINIFY_JS:=0
 
 include $(TOPDIR)/feeds/luci/luci.mk
 

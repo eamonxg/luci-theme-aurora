@@ -1,73 +1,79 @@
+@keyframes shadcn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .hidden {
-  @apply hidden!;
+  display: none !important;
 }
 
 .left {
-  @apply text-left!;
-  &:is(td) {
-    @apply md:text-left!;
-  }
+  text-align: left !important;
 }
 
 .right {
-  @apply text-right!;
-  &:is(td) {
-    @apply md:text-right!;
-  }
+  text-align: right !important;
 }
 
 .center {
-  @apply text-center!;
-  &:is(td) {
-    @apply md:text-center!;
-  }
+  text-align: center !important;
 }
 
 .top {
-  @apply align-top!;
-  &:is(td) {
-    @apply md:align-top!;
-  }
+  vertical-align: top !important;
 }
 
 .bottom {
-  @apply align-bottom!;
-  &:is(td) {
-    @apply md:align-bottom!;
-  }
+  vertical-align: bottom !important;
 }
 
 .middle {
-  @apply align-middle!;
-  &:is(td) {
-    @apply md:align-middle!;
-  }
+  vertical-align: middle !important;
 }
 
 .nowrap:not(span) {
-  @apply whitespace-nowrap;
+  white-space: nowrap;
 }
 
 .fade-in,
 .fade-out {
-  @apply [transition:opacity_250ms_ease-in-out];
+  transition: opacity 250ms ease-in-out;
 }
 
 .fade-in {
   @starting-style {
-    @apply opacity-0;
+    opacity: 0;
   }
 }
 
 .fade-out {
-  @apply pointer-events-none opacity-0;
+  pointer-events: none;
+  opacity: 0;
 }
 
 .spinning {
-  @apply relative pl-7!;
-  @apply before:absolute before:top-1/2 before:left-1.5 before:size-4 before:-translate-y-1/2 before:animate-spin before:bg-current before:mask-[url('@assets/icons/loader-2.svg')] before:mask-cover before:mask-center before:mask-no-repeat;
+  position: relative;
+  padding-left: 1.75rem !important;
+
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 0.375rem;
+    width: 1rem;
+    height: 1rem;
+    content: "";
+    background-color: currentColor;
+    mask: url("@assets/icons/loader-2.svg") center / cover no-repeat;
+    translate: 0 -50%;
+    animation: shadcn-spin 1s linear infinite;
+  }
 
   #view > &:first-child {
-    @apply mx-auto grid min-h-48 w-fit place-items-center;
+    display: grid;
+    place-items: center;
+    width: fit-content;
+    min-height: 12rem;
+    margin-inline: auto;
   }
 }

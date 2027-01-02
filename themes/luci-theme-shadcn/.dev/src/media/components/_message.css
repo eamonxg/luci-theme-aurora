@@ -1,21 +1,37 @@
 .alert-message {
-  /* Radius matches `.cbi-section`: the alert sits in the content layer, same
-     width and edge alignment as the sections it stacks above. */
-  @apply bg-muted text-foreground mb-4 rounded-xl border p-4 text-sm;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
 
   &.success {
-    @apply border-success-a30 bg-success-a10 text-success;
+    color: var(--success);
+    background-color: var(--success-a10);
+    border-color: var(--success-a30);
   }
+
   &.info {
-    @apply border-info-a30 bg-info-a10 text-info;
+    color: var(--info);
+    background-color: var(--info-a10);
+    border-color: var(--info-a30);
   }
+
   &.warning,
   &.notice {
-    @apply border-warning-a30 bg-warning-a10 text-warning-soft-fg;
+    color: var(--warning-soft-fg);
+    background-color: var(--warning-a10);
+    border-color: var(--warning-a30);
   }
+
   &.error,
   &.danger {
-    @apply border-destructive-a30 bg-destructive-a10 text-destructive;
+    color: var(--destructive);
+    background-color: var(--destructive-a10);
+    border-color: var(--destructive-a30);
   }
 
   h4,
@@ -24,17 +40,24 @@
   ul,
   li,
   p {
-    @apply border-0 bg-transparent text-inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 0;
   }
 
   h4 {
-    @apply mb-2 text-base font-semibold;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: calc(1.5 / 1);
   }
+
   p {
-    @apply text-sm leading-relaxed;
+    font-size: 0.875rem;
+    line-height: 1.625;
   }
 
   .right {
-    @apply mt-3;
+    margin-top: 0.75rem;
   }
 }

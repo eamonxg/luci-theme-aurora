@@ -3,13 +3,12 @@
  * Licensed under the Apache License, Version 2.0.
  */
 
-import Color from "colorjs.io";
+import { MicroColor as Color } from "./color-core.js";
 
 const C = (v) => (v instanceof Color ? v : new Color(v));
 
 // color-mix(in oklab, a p%, b) => position toward b is (1 - p)
-export const mix = (a, b, p) =>
-  Color.mix(C(a), C(b), 1 - p, { space: "oklab", outputSpace: "oklch" });
+export const mix = (a, b, p) => Color.mix(C(a), C(b), 1 - p);
 
 export const shade = (a, dl) => {
   const c = C(a).to("oklch");
@@ -22,7 +21,8 @@ export const set = (a, L, Ch) => {
   c.coords[0] = L;
   // An achromatic base (chroma ~0) has no meaningful hue: forcing chroma onto
   // it would invent a pink cast, so achromatic in stays achromatic out.
-  const achromatic = c.coords[1] < 0.001 || Number.isNaN(c.coords[2]);
+  const achromatic =
+    c.coords[1] < 0.001 || c.coords[2] === null || Number.isNaN(c.coords[2]);
   c.coords[1] = achromatic ? 0 : Ch;
   return c;
 };

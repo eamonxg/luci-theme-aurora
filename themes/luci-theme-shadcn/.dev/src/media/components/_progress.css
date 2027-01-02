@@ -1,8 +1,33 @@
 .cbi-progressbar {
-  @apply bg-secondary relative h-2.5 w-full cursor-help overflow-hidden rounded-full;
-  @apply before:text-foreground before:absolute before:inset-x-0 before:top-1/2 before:-translate-y-1/2 before:text-center before:text-[10px] before:leading-none before:whitespace-nowrap before:content-[attr(title)];
+  position: relative;
+  width: 100%;
+  height: 0.625rem;
+  overflow: hidden;
+  cursor: help;
+  background-color: var(--secondary);
+  border-radius: calc(infinity * 1px);
+
+  &::before {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    font-size: 10px;
+    line-height: 1;
+    color: var(--foreground);
+    text-align: center;
+    white-space: nowrap;
+    content: attr(title);
+    translate: 0 -50%;
+  }
 
   > div {
-    @apply from-progress-bar-start to-progress-bar-end h-full bg-gradient-to-r [transition:width_.3s];
+    height: 100%;
+    background-image: linear-gradient(
+      to right,
+      var(--progress-bar-start),
+      var(--progress-bar-end)
+    );
+    transition: width 0.3s;
   }
 }

@@ -194,20 +194,15 @@ return baseclass.extend({
     this.warmActive = 0;
     this.warmEpoch = 0;
     this.inflight = Promise.resolve();
+    this.captureDepth = 0;
     this.intervals = new Set();
+    this.pageListeners = [];
+    this.leaveListeners = [];
     this.scrolls = new Map();
-    // Only the sheets the header rendered are known; anything else present
-    // at boot was injected by the page's own modules before the router ran.
-    this.knownSheets = new WeakSet(
-      this.sheets().filter(
-        (el) =>
-          el.hasAttribute(SHELL_ATTR) ||
-          el.hasAttribute(PATCH_ATTR) ||
-          el.hasAttribute(NODE_CSS_ATTR),
-      ),
-    );
     this.hookIntervals();
     this.hookListeners();
+    this.hookPolls();
+    this.hookViewLifecycle();
     this.hookSession();
     this.hookVisibility();
 
@@ -278,7 +273,17 @@ return baseclass.extend({
   // Theme hooks fire as document events; detail is the resolved route
   // ({ request, path, segs, args, node, className, url, template }).
   emit(type, r) {
-    document.dispatchEvent(new CustomEvent(type, { detail: r }));
+    const prev = this.captureDepth;
+    this.captureDepth = 0;
+    try {
+      document.dispatchEvent(new CustomEvent(type, { detail: r }));
+    } finally {
+      this.captureDepth = prev;
+    }
+    if (type === "luci-navigate" && this.leaveListeners?.length) {
+      for (const e of this.leaveListeners.splice(0))
+        e.target.removeEventListener(e.type, e.fn, e.opts);
+    }
   },
 
   // A hidden tab keeps polling on a full load; on a weak router that is
@@ -336,65 +341,136 @@ return baseclass.extend({
   },
 
   sheets() {
-    const view = document.getElementById("view");
+    const byId = (id) =>
+      document.getElementById?.(id) ?? document.querySelector?.(`#${id}`);
+    const view = byId("view");
+    const regionNodes = byId("maincontent") ? this.region().nodes : [];
 
     return [
       ...document.querySelectorAll('style, link[rel~="stylesheet"]'),
-    ].filter((el) => !view?.contains(el));
+    ].filter(
+      (el) =>
+        !view?.contains?.(el) &&
+        !regionNodes.some((n) => n === el || n.contains?.(el)),
+    );
   },
 
   poisoned() {
     return this.sheets().some(
       (el) =>
-        !this.knownSheets.has(el) &&
+        !this.knownSheets?.has(el) &&
+        !el.hasAttribute(SHELL_ATTR) &&
         !el.hasAttribute(PATCH_ATTR) &&
         !el.hasAttribute(NODE_CSS_ATTR),
     );
   },
 
+  runInViewScope(fn) {
+    this.captureDepth = (this.captureDepth | 0) + 1;
+    const dec = () =>
+      (this.captureDepth = Math.max(0, (this.captureDepth | 0) - 1));
+    try {
+      const out = fn();
+      if (out?.finally) return out.finally(dec);
+      dec();
+      return out;
+    } catch (err) {
+      dec();
+      throw err;
+    }
+  },
+
+  hookViewLifecycle() {
+    const proto = RT?.view?.prototype;
+    if (typeof proto?.__init__ !== "function" || proto.__lr) return;
+    const self = this;
+    const origInit = proto.__init__;
+    const wrap = (inst, key) => {
+      const fn = inst[key];
+      if (typeof fn !== "function" || fn.__lr) return;
+      const w = function (...args) {
+        return self.runInViewScope(() => fn.apply(this, args));
+      };
+      w.__lr = 1;
+      inst[key] = w;
+    };
+    proto.__init__ = function (...args) {
+      for (const k of ["load", "render", "addFooter"]) wrap(this, k);
+      return origInit.apply(this, args);
+    };
+    proto.__lr = 1;
+  },
+
   hookIntervals() {
+    const self = this;
     const set = window.setInterval;
     const clear = window.clearInterval;
-    const ids = this.intervals;
+    this.intervals ??= new Set();
 
     window.setInterval = function (...args) {
       const id = set.apply(window, args);
-      ids.add(id);
+      if ((self.captureDepth ?? 0) > 0) self.intervals.add(id);
       return id;
     };
     window.clearInterval = function (id) {
-      ids.delete(id);
+      self.intervals.delete(id);
       return clear.call(window, id);
     };
     this.nativeClearInterval = clear;
   },
 
-  // window/document listeners registered while a view renders. A warm render
-  // evaluates no module, so everything it registers is per-render and is
-  // removed on the next teardown. A cold render also evaluates the module,
-  // whose top-level registrations must survive (removing them is one-way),
-  // so its listeners are only credited to the class — and released the
-  // moment a warm render of the same class registers the same target/type,
-  // which proves them per-render too.
+  // window/document listeners registered while a view's load/render/addFooter
+  // or template inline script runs (`captureDepth > 0`). Module-level factory
+  // evaluation runs at `captureDepth === 0`, so module singletons survive
+  // while per-view listeners are always removed on teardown.
   hookListeners() {
     const self = this;
+    const captureOf = (opts) =>
+      typeof opts === "boolean" ? opts : Boolean(opts?.capture);
+    this.pageListeners ??= [];
+    this.leaveListeners ??= [];
+
     for (const target of [window, document]) {
       const add = target.addEventListener;
       const remove = target.removeEventListener;
       target.addEventListener = function (type, fn, opts) {
-        self.renderWindow?.push({ target, type, fn, opts });
+        if ((self.captureDepth ?? 0) > 0 && typeof fn === "function") {
+          (type === "luci-navigate"
+            ? self.leaveListeners
+            : self.pageListeners
+          ).push({
+            target: this,
+            type,
+            fn,
+            opts,
+            capture: captureOf(opts),
+          });
+        }
         return add.call(this, type, fn, opts);
       };
       target.removeEventListener = function (type, fn, opts) {
-        if (self.renderWindow)
-          self.renderWindow = self.renderWindow.filter(
-            (e) => e.fn !== fn || e.type !== type,
-          );
+        const cap = captureOf(opts);
+        const keep = (e) =>
+          e.target !== this ||
+          e.type !== type ||
+          e.fn !== fn ||
+          e.capture !== cap;
+        self.pageListeners = self.pageListeners.filter(keep);
+        self.leaveListeners = (self.leaveListeners ?? []).filter(keep);
         return remove.call(this, type, fn, opts);
       };
     }
-    this.pageListeners = [];
-    this.coldListeners = new Map();
+  },
+
+  hookPolls() {
+    if (typeof poll?.add !== "function" || poll.__lr) return;
+    const add = poll.add;
+    poll.add = (fn, iv) => {
+      const r = add.call(poll, fn, iv);
+      if (!this.captureDepth && fn) fn.__luciShell = 1;
+      return r;
+    };
+    poll.__lr = 1;
   },
 
   // luci-base answers an expired session with a modal and Poll.stop(); a
@@ -468,42 +544,17 @@ return baseclass.extend({
     return overflow === "auto" || overflow === "scroll" ? main : null;
   },
 
-  openRenderWindow() {
-    this.renderWindow = [];
-  },
-
-  closeRenderWindow(className, cold) {
-    const entries = this.renderWindow ?? [];
-    this.renderWindow = null;
-    if (cold) {
-      this.coldListeners.set(className, entries);
-      this.pageListeners = [];
-      return;
-    }
-    const stale = this.coldListeners.get(className) ?? [];
-    for (const e of entries)
-      for (const c of stale.filter(
-        (c) => c.target === e.target && c.type === e.type,
-      ))
-        c.target.removeEventListener(c.type, c.fn, c.opts);
-    this.coldListeners.set(
-      className,
-      stale.filter(
-        (c) => !entries.some((e) => e.target === c.target && e.type === c.type),
-      ),
-    );
-    this.pageListeners = entries;
-  },
-
   clearViewListeners() {
-    for (const e of this.pageListeners)
-      e.target.removeEventListener(e.type, e.fn, e.opts);
+    const active = this.pageListeners ?? [];
     this.pageListeners = [];
+    for (const e of active)
+      e.target.removeEventListener(e.type, e.fn, e.opts);
   },
 
   clearViewIntervals() {
-    for (const id of this.intervals) {
-      if (id === poll.timer) continue;
+    if (!this.intervals) return;
+    for (const id of [...this.intervals]) {
+      if (id === poll?.timer) continue;
       this.nativeClearInterval.call(window, id);
       this.intervals.delete(id);
     }
@@ -656,26 +707,30 @@ return baseclass.extend({
     return current;
   },
 
+  isViewDone(v) {
+    return Boolean(
+      v.querySelector(":scope > :not(.spinning):not(script)") ||
+        (v.childElementCount === 0 && v.dataset.luciStarted),
+    );
+  },
+
   // A first render that never completes is a failure like any other: the
   // first navigation's `await previous` rejects into the hard-load fallback
-  // instead of staging next to a chain that may still paint. Its listeners
-  // are credited to the class as a cold render's, released by the first
-  // warm render of the same class — as far as the router can see them: the
-  // ones registered before it loaded are out of reach.
-  watchInitialRender(current) {
+  // instead of staging next to a chain that may still paint. If the initial
+  // view instantiated before router.__init__ hooked L.view.prototype.__init__
+  // and is still mid-render, open a fallback capture scope until it settles.
+  watchInitialRender() {
     const view = document.getElementById("view");
     if (!view) return;
-    this.openRenderWindow();
-    this.inflight = this.rendered(view).finally(() =>
-      this.closeRenderWindow(current.className, true),
-    );
+    const pendingBootRender =
+      !this.isViewDone(view) && (this.captureDepth ?? 0) === 0;
+    const wait = () => this.rendered(view);
+    this.inflight = pendingBootRender ? this.runInViewScope(wait) : wait();
     this.inflight.catch(() => {});
   },
 
   rendered(view) {
-    const done = (v) =>
-      v.querySelector(":scope > :not(.spinning):not(script)") ||
-      (v.childElementCount === 0 && v.dataset.luciStarted);
+    const done = (v) => this.isViewDone(v);
     if (done(view)) return Promise.resolve();
 
     // A render that never completes is a failure, not a completion: committing
@@ -900,16 +955,11 @@ return baseclass.extend({
       const cold = !this.seen.has(r.className);
       this.seen.add(r.className);
 
-      this.openRenderWindow();
-      try {
-        const instance = await RT.require(r.className);
-        if (!(instance instanceof RT.view))
-          throw new TypeError(`${r.className} is not a LuCI.view`);
-        if (!cold) new instance.constructor();
-        await done;
-      } finally {
-        this.closeRenderWindow(r.className, cold);
-      }
+      const instance = await RT.require(r.className);
+      if (!(instance instanceof RT.view))
+        throw new TypeError(`${r.className} is not a LuCI.view`);
+      if (!cold) new instance.constructor();
+      await done;
       if (gen !== this.gen) return;
       await this.commit(view, ev);
       this.emit("luci-navigated", r);
@@ -930,7 +980,11 @@ return baseclass.extend({
   },
 
   teardown() {
-    poll.queue.length = 0;
+    poll.queue.splice(
+      0,
+      poll.queue.length,
+      ...poll.queue.filter((e) => e?.__luciShell || e?.fn?.__luciShell),
+    );
     poll.stop();
     poll.start();
     ui.hideIndicator("poll-status");
@@ -996,12 +1050,17 @@ return baseclass.extend({
       old.classList.add("view-leaving");
     if (tpl) {
       for (const n of tpl.nodes) wrapper.appendChild(n.cloneNode(true));
-      // Inline scripts of a parsed document never run on adoption; re-create
-      // them so the template's helpers land in global scope as on a full load.
-      for (const text of tpl.scripts)
-        wrapper.appendChild(E("script", {}, text));
     } else wrapper.appendChild(E("div", { id: "view" }));
     main.insertBefore(wrapper, start ? start.nextSibling : (end ?? null));
+    // Connect wrapper first so inline template helper scripts execute inside
+    // runInViewScope (`captureDepth > 0`) rather than after it returns.
+    if (tpl?.scripts.length) {
+      this.runInViewScope(() =>
+        wrapper.appendChild(
+          E("script", {}, `{\n${tpl.scripts.join("\n")}\n}`),
+        ),
+      );
+    }
 
     return wrapper.querySelector("#view");
   },

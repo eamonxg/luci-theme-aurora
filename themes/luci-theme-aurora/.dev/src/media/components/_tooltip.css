@@ -1,99 +1,155 @@
 .cbi-tooltip {
-  /* Hidden bubbles park off-screen (bootstrap's `left:-10000px` trick): a
-     visibility-hidden absolute box left at its anchor still counts into the
-     page's scrollable overflow, so the horizontal scrollbar would survive the
-     bubble's disappearance and the page could never snap back. `:hover`
-     returns it via `inset-s-auto`; the inset isn't transitioned, so the move
-     is instant while opacity/scale animate. Keep `scale-95` on the CSS-hover
-     container rule below rather than here: `ui.showTooltip` opens the global
-     `body > .cbi-tooltip` via inline `opacity` alone, so a base `scale-95`
-     would stay stuck at 95%. */
-  @apply bg-surface-overlay text-text border-hairline absolute inset-s-[-10000px] z-110 w-max max-w-xs rounded-xl border px-3 py-2 text-xs break-normal whitespace-normal opacity-0 shadow-xl transition-[visibility,opacity] duration-150 ease-out;
+  position: absolute;
+  inset-inline-start: -10000px;
+  z-index: 110;
+  width: max-content;
+  max-width: 20rem;
+  padding: var(--_au-s2) var(--_au-s3);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  color: var(--text);
+  word-break: normal;
+  white-space: normal;
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+  transition:
+    visibility 150ms var(--_au-ease-out),
+    opacity 150ms var(--_au-ease-out);
 
-  /* Rich tooltips carrying tabular content (e.g. luci-app-nlbwmon host
-     detail) cannot fit inside max-w-xs: cap to the viewport instead and
-     compact the nested table. Re-applying shadow-xl here also outranks
-     view stylesheets like nlbw.css's `.cbi-tooltip { box-shadow: ... }`. */
   &:has(.table, table) {
-    @apply max-w-[calc(100vw-2rem)] overflow-x-auto shadow-xl;
+    max-width: calc(100vw - 2rem);
+    overflow-x: auto;
+    box-shadow: var(--shadow-xl);
 
     & :is(table.table, .table) {
-      @apply mb-0 text-xs;
+      margin-bottom: 0;
+      font-size: 0.75rem;
+      line-height: calc(1 / 0.75);
 
       & :is(th, .th, td, .td) {
-        @apply md:px-2 md:py-1.5;
+        @media (--md) {
+          padding: var(--_au-s15) var(--_au-s2);
+        }
       }
     }
   }
 
   &.error {
-    @apply border-hairline bg-danger-surface text-danger;
+    color: var(--danger);
+    background-color: var(--danger-surface);
+    border-color: var(--hairline);
   }
+
   &.success {
-    @apply border-hairline bg-success-surface text-success;
+    color: var(--success);
+    background-color: var(--success-surface);
+    border-color: var(--hairline);
   }
+
   &.info {
-    @apply border-hairline bg-info-surface text-info;
+    color: var(--info);
+    background-color: var(--info-surface);
+    border-color: var(--hairline);
   }
+
   &.notice {
-    @apply border-hairline bg-warning-surface text-warning;
+    color: var(--warning);
+    background-color: var(--warning-surface);
+    border-color: var(--hairline);
   }
 }
 
 .cbi-tooltip-container,
 [data-tooltip] {
-  @apply relative inline-block cursor-help whitespace-nowrap underline decoration-current decoration-dotted underline-offset-2;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  text-decoration: underline dotted currentColor;
+  text-underline-offset: 2px;
+  cursor: help;
 
   & .cbi-tooltip {
-    @apply invisible scale-95 opacity-0 transition-[visibility,opacity,scale] duration-150 ease-out;
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      visibility 150ms var(--_au-ease-out),
+      opacity 150ms var(--_au-ease-out),
+      scale 150ms var(--_au-ease-out);
   }
 
   &:hover .cbi-tooltip {
-    @apply visible scale-100 opacity-100 inset-s-auto;
+    inset-inline-start: auto;
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
   }
 }
 
-/* Generic label tooltip — a CSS-only inverse pill for icon buttons and other
-   compact controls; any element opts in via attributes:
-     data-tip="label"      tooltip text (empty value renders nothing)
-     data-tip-pos="left"   placement: top (default) | bottom | left | right
-   Named `data-tip` because `data-tooltip` above is claimed by LuCI's cbi
-   help bubbles. Show is delayed so cursor sweeps don't flash labels; hide is
-   immediate. Motion is opacity/scale only (compositor-safe), and hover is
-   gated to hover-capable pointers so a tap on touch doesn't strand a label —
-   keyboard focus still shows it everywhere. */
-[data-tip]:not([data-tip='']) {
-  @apply relative;
+[data-tip]:not([data-tip=""]) {
+  position: relative;
 
   &::after {
+    position: absolute;
+    z-index: 110;
+    width: max-content;
+    max-width: 20rem;
+    padding: var(--_au-s1) var(--_au-s2);
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+    color: var(--bg);
+    word-break: normal;
+    white-space: normal;
+    pointer-events: none;
     content: attr(data-tip);
-    @apply bg-text text-bg pointer-events-none absolute z-110 w-max max-w-xs scale-95 rounded-lg px-2 py-1 text-xs break-normal whitespace-normal opacity-0 transition-[opacity,scale] duration-150 ease-out;
+    background-color: var(--text);
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      opacity 150ms var(--_au-ease-out),
+      scale 150ms var(--_au-ease-out);
   }
 
   &:not([data-tip-pos])::after,
-  &[data-tip-pos='top']::after {
-    @apply bottom-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2;
+  &[data-tip-pos="top"]::after {
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
   }
 
-  &[data-tip-pos='bottom']::after {
-    @apply top-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2;
+  &[data-tip-pos="bottom"]::after {
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
   }
 
-  &[data-tip-pos='left']::after {
-    @apply top-1/2 right-[calc(100%+0.625rem)] -translate-y-1/2;
+  &[data-tip-pos="left"]::after {
+    top: 50%;
+    right: calc(100% + 0.625rem);
+    translate: 0 -50%;
   }
 
-  &[data-tip-pos='right']::after {
-    @apply top-1/2 left-[calc(100%+0.625rem)] -translate-y-1/2;
+  &[data-tip-pos="right"]::after {
+    top: 50%;
+    left: calc(100% + 0.625rem);
+    translate: 0 -50%;
   }
 
   &:focus-visible::after {
-    @apply scale-100 opacity-100 delay-300;
+    opacity: 1;
+    scale: 1;
+    transition-delay: 300ms;
   }
 
   @media (hover: hover) {
     &:hover::after {
-      @apply scale-100 opacity-100 delay-300;
+      opacity: 1;
+      scale: 1;
+      transition-delay: 300ms;
     }
   }
 }

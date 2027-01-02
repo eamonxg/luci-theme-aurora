@@ -1,264 +1,418 @@
-/* The bar carries no colour transition: one would ease its bg/text over
-   --mega-menu-duration on every data-darkmode flip, lagging the bar behind
-   the untransitioned page in all three nav modes. The mega-menu wipe colour
-   lives on .desktop-menu-sheet below, which owns its transition. */
 header {
-  @apply bg-bg sticky top-0 z-40 mb-2;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin-bottom: var(--_au-s2);
+  background-color: var(--bg);
 
   & .header-content {
-    @apply relative z-10 flex h-14 items-center justify-between px-6 py-3 max-md:px-4 max-md:py-2;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--_au-s14);
+    padding: var(--_au-s3) var(--_au-s6);
+
+    @media (--max-md) {
+      padding: var(--_au-s2) var(--_au-s4);
+    }
   }
 
   [data-nav-type="mega-menu"] & {
-    /* Compositor-only curtain (supersedes the height transition, which paid
-       main-thread layout + repaint on every frame and janked low-end devices):
-       the container is a STATIC clip frame rooted at the bar, sized by
-       --mega-menu-height (the tallest panel, measured once in menu-aurora.js
-       and kept across open/close), and the reveal is a pair of opposite
-       translateY transitions — .desktop-menu-sheet (the opaque panel surface,
-       overflow-hidden) slides down from behind the bar while
-       .desktop-menu-canvas inside it counter-slides by the same distance, so
-       the content nets to a fixed position and the sheet's bottom edge wipes
-       it in, visually identical to the old drawer but animated entirely on
-       the compositor thread.
-
-       Apple's layer split still applies: the surface that animates must not
-       carry a backdrop-filter, or every frame re-rasterises the blur. The
-       sheet is fully opaque; the frost lives on the separate
-       .desktop-menu-overlay curtain.
-
-       Opacity is not animated on open — visibility gates the panel so the
-       descending sheet is opaque from the first visible frame. Closing is the
-       opposite: the whole menu surface fades out immediately while the sheet
-       retracts, so the frost, scrim and menu colour do not disappear in
-       separate stages. */
-    /* Apple-style clip frame: the opened surface starts at the top of the
-       header, not below it. The header content floats above this layer. The
-       header-height band is part of the moving sheet, so open and close share
-       the same page-top origin. */
     & .desktop-menu-container {
-      @apply pointer-events-none invisible absolute inset-x-0 top-0 z-0 h-[calc(var(--mega-menu-height,0px)+3.5rem+3rem)] w-full overflow-clip max-md:hidden;
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      z-index: 0;
+      visibility: hidden;
+      width: 100%;
+      height: calc(var(--mega-menu-height, 0px) + 6.5rem);
+      overflow: clip;
+      pointer-events: none;
+
+      @media (--max-md) {
+        display: none;
+      }
 
       &.active,
       &.closing {
-        @apply visible;
+        visibility: visible;
       }
 
       &.active {
-        @apply pointer-events-auto;
+        pointer-events: auto;
       }
 
       &.closing {
-        @apply opacity-0 transition-opacity duration-[220ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none;
-      }
+        opacity: 0;
+        transition: opacity 220ms cubic-bezier(0.4, 0, 0.6, 1);
 
-      /* The sheet is the whole opened surface, including the header-height
-         band. Its closed bottom edge is page top (not the header bottom), so
-         the close stops at the same origin that the reveal starts from. The
-         canvas counter-translates by the same travel distance so the menu
-         content remains visually fixed.
-
-         Duration is distance-adaptive via --mega-menu-duration, set on the
-         header by menu-aurora.js from apple.com's flyout pacing (2px/ms over
-         the visible travel, clamped to 240–480ms). */
-      & .desktop-menu-sheet {
-        @apply bg-mega-menu-bg absolute inset-x-0 top-0 h-[calc(var(--mega-menu-height,0px)+3.5rem)] -translate-y-full overflow-hidden transition-[translate] duration-(--mega-menu-duration,300ms) ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none;
-        &::after {
-          @apply border-hairline pointer-events-none absolute inset-0 border-b shadow-xl transition-opacity duration-(--mega-menu-duration,300ms) content-[''] motion-reduce:transition-none;
+        @media (--motion-reduce) {
+          transition: none;
         }
       }
 
-      /* The counter-transform must mirror the sheet's endpoints and timing
-         exactly or the content drifts during the wipe — keep both in
-         lockstep. */
+      & .desktop-menu-sheet {
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        height: calc(var(--mega-menu-height, 0px) + 3.5rem);
+        overflow: hidden;
+        background-color: var(--mega-menu-bg);
+        translate: 0 -100%;
+        transition: translate var(--mega-menu-duration, 300ms)
+          cubic-bezier(0.4, 0, 0.6, 1);
+
+        @media (--motion-reduce) {
+          transition: none;
+        }
+
+        &::after {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          content: "";
+          border-bottom: 1px solid var(--hairline);
+          box-shadow: var(--shadow-xl);
+          transition: opacity var(--mega-menu-duration, 300ms)
+            var(--_au-ease-io);
+
+          @media (--motion-reduce) {
+            transition: none;
+          }
+        }
+      }
+
       & .desktop-menu-canvas {
-        @apply absolute inset-0 translate-y-full transition-[translate] duration-(--mega-menu-duration,300ms) ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none;
+        position: absolute;
+        inset: 0;
+        translate: 0 100%;
+        transition: translate var(--mega-menu-duration, 300ms)
+          cubic-bezier(0.4, 0, 0.6, 1);
+
+        @media (--motion-reduce) {
+          transition: none;
+        }
       }
 
       &.active .desktop-menu-sheet,
       &.active .desktop-menu-canvas {
-        @apply translate-y-0;
+        translate: 0 0;
       }
 
-      &.closing .desktop-menu-sheet {
-        &::after {
-          @apply opacity-0;
-        }
+      &.closing .desktop-menu-sheet::after {
+        opacity: 0;
       }
 
-      /* Category panels live inside .desktop-menu-canvas, not the nav items:
-         the transformed #topmenu would otherwise become the containing block
-         of a position:fixed panel and shrink the canvas to the menu's width.
-         Each panel is the same centered three-column grid (max-width fixed),
-         so switching categories is a pure cross-fade with no width shift.
-         The entering panel floats up 6px — translate + opacity only. */
-      /* The server-rendered board is only a template that menu-aurora.js
-         clones into each panel's right column — the original stays hidden. */
       & > .desktop-menu-board {
-        @apply hidden;
+        display: none;
       }
 
       & .desktop-nav {
-        /* Centered three-column canvas: anchor / links / device board.
-           Fixed max-width keeps every category the same width, so switching
-           is a pure cross-fade. Below lg the side tracks drop and only the
-           links column remains (tablet → just the submenu). The panel scrolls
-           internally when its content exceeds the viewport below the header. */
-        /* Tailwind v4 translate-* utilities emit the native `translate`
-           property, so that is what must be transitioned — transitioning
-           `transform` here left the 6px entrance float snapping instead of
-           animating (only the opacity ever faded). */
-        @apply pointer-events-none absolute inset-x-0 top-14 mx-auto grid max-h-[calc(100dvh-3.5rem)] max-w-[72rem] translate-y-1.5 grid-cols-[12rem_minmax(0,1fr)_13rem] gap-x-8 overflow-y-auto overscroll-contain px-10 pt-13 pb-8 opacity-0 transition-[opacity,translate] duration-[250ms] ease-out max-lg:max-w-[44rem] max-lg:grid-cols-1 max-lg:px-8;
+        position: absolute;
+        inset-inline: 0;
+        top: var(--_au-s14);
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr) 13rem;
+        column-gap: var(--_au-s8);
+        max-width: 72rem;
+        max-height: calc(100dvh - 3.5rem);
+        padding: calc(var(--spacing) * 13) var(--_au-s10) var(--_au-s8);
+        margin-inline: auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        pointer-events: none;
+        opacity: 0;
+        translate: 0 var(--_au-s15);
+        transition:
+          opacity 250ms var(--_au-ease-out),
+          translate 250ms var(--_au-ease-out);
+
+        @media (--max-lg) {
+          grid-template-columns: 1fr;
+          max-width: 44rem;
+          padding-inline: var(--_au-s8);
+        }
 
         &.active {
-          @apply pointer-events-auto translate-y-0 opacity-100;
+          pointer-events: auto;
+          opacity: 1;
+          translate: 0 0;
         }
 
         & .desktop-nav-anchor {
-          @apply self-start max-lg:hidden;
+          align-self: start;
+
+          @media (--max-lg) {
+            display: none;
+          }
 
           & .desktop-nav-title {
-            @apply text-text flex items-center gap-2.5 text-2xl font-semibold tracking-tight;
+            display: flex;
+            gap: var(--_au-s25);
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: calc(2 / 1.5);
+            color: var(--text);
+            letter-spacing: -0.025em;
 
-            /* First-level icon: mask + currentColor so it follows the theme.
-               --menu-icon comes from the shared name → icon map in
-               components/_nav.css; unmapped → the var() fallback. The default
-               must live in the fallback, not as a --menu-icon declaration
-               here: this nested chain compiles to (0,5,1) and would outrank
-               every (0,2,0) [data-section] mapping. */
             &::before {
-              @apply size-6 shrink-0 bg-current content-[''] [mask:var(--menu-icon,var(--icon-category))_center/contain_no-repeat];
+              flex-shrink: 0;
+              width: var(--_au-s6);
+              height: var(--_au-s6);
+              content: "";
+              background-color: currentColor;
+              mask: var(--_au-menu-ico, var(--_au-ico-category)) center /
+                contain no-repeat;
             }
           }
         }
 
         & .desktop-nav-list {
-          /* Vertical fill, content-width columns. Row count per submenu via
-             --menu-rows (menu-aurora.js); more items grow rows, not width,
-             so the list stays inside the middle track. */
-          @apply grid grid-flow-col grid-rows-[repeat(var(--menu-rows,6),auto)] content-start justify-start gap-x-8 gap-y-1;
+          display: grid;
+          grid-template-rows: repeat(var(--menu-rows, 6), auto);
+          grid-auto-flow: column;
+          gap: var(--_au-s1) var(--_au-s8);
+          align-content: start;
+          justify-content: start;
 
           & > li {
-            @apply m-0 list-none;
+            margin: 0;
+            list-style: none;
 
             & > a {
-              @apply text-text hover:bg-hover-faint block w-fit rounded-xl px-3 py-2 text-sm whitespace-nowrap no-underline transition-colors duration-150;
+              display: block;
+              width: fit-content;
+              padding: var(--_au-s2) var(--_au-s3);
+              font-size: 0.875rem;
+              line-height: calc(1.25 / 0.875);
+              color: var(--text);
+              white-space: nowrap;
+              text-decoration: none;
+              border-radius: var(--radius-xl);
+              transition: var(--_au-tr-c);
+
+              &:hover {
+                background-color: var(--hover-faint);
+              }
 
               &.is-active-page {
-                @apply bg-brand-subtle text-brand font-medium;
+                font-weight: 500;
+                color: var(--brand);
+                background-color: var(--brand-subtle);
               }
             }
           }
         }
 
-        /* Right column: device summary, cloned per panel. self-start so it
-           sits at the top regardless of how tall the links column grows. */
         & .desktop-menu-board {
-          @apply border-hairline flex flex-col gap-2 self-start border-l pl-7 max-lg:hidden;
+          display: flex;
+          flex-direction: column;
+          gap: var(--_au-s2);
+          align-self: start;
+          padding-left: var(--_au-s7);
+          border-left: 1px solid var(--hairline);
+
+          @media (--max-lg) {
+            display: none;
+          }
 
           & .board-label {
-            @apply text-text-subtle mb-0.5 text-[11px] font-medium tracking-wide uppercase;
+            margin-bottom: var(--_au-s05);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-subtle);
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
           }
 
           & .board-line {
-            /* items-start keeps the icon aligned to the FIRST text line when a
-               long value wraps. Icon height (size-4) == text leading (leading-4)
-               so a single line still reads as vertically centered. */
-            @apply text-text-muted flex max-w-full items-start gap-2.5 text-xs;
+            display: flex;
+            gap: var(--_au-s25);
+            align-items: flex-start;
+            max-width: 100%;
+            font-size: 0.75rem;
+            line-height: calc(1 / 0.75);
+            color: var(--text-muted);
 
             &::before {
-              @apply size-4 shrink-0 bg-current content-[''];
+              flex-shrink: 0;
+              width: var(--_au-s4);
+              height: var(--_au-s4);
+              content: "";
+              background-color: currentColor;
             }
 
             & .board-text {
-              @apply min-w-0 leading-4 [overflow-wrap:anywhere];
+              min-width: 0;
+              line-height: 1rem;
+              overflow-wrap: anywhere;
             }
           }
 
           & .board-line-host::before {
-            @apply [mask:var(--icon-router)_center/contain_no-repeat];
+            mask: var(--_au-ico-router) center / contain no-repeat;
           }
 
           & .board-line-model::before {
-            @apply [mask:var(--icon-cpu)_center/contain_no-repeat];
+            mask: var(--_au-ico-cpu) center / contain no-repeat;
           }
 
           & .board-line-firmware::before {
-            @apply [mask:var(--icon-package)_center/contain_no-repeat];
+            mask: var(--_au-ico-package) center / contain no-repeat;
           }
 
           & .board-line-kernel::before {
-            @apply [mask:var(--icon-tag)_center/contain_no-repeat];
+            mask: var(--_au-ico-tag) center / contain no-repeat;
           }
         }
       }
     }
   }
 
-  /* The bar must sit above the z-60 curtain for the whole open AND the
-     whole retract, or the scrim would dim the closing panel. */
   [data-nav-type="mega-menu"]
     &:has(.desktop-menu-container:is(.active, .closing)) {
-    @apply z-70;
+    z-index: 70;
   }
 
   .brand {
-    @apply hover:text-brand text-text inline-block shrink-0 text-xl font-semibold tracking-tight no-underline transition-[color,transform] duration-150 hover:-translate-y-0.5 max-md:flex-1 max-md:text-lg;
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    transition:
+      color 150ms var(--_au-ease-io),
+      translate 150ms var(--_au-ease-io);
+
+    &:hover {
+      color: var(--brand);
+      translate: 0 calc(var(--spacing) * -0.5);
+    }
+
+    @media (--max-md) {
+      flex: 1;
+      font-size: 1.125rem;
+    }
 
     [data-nav-type="sidebar"] & {
-      @apply md:hidden;
+      @media (--md) {
+        display: none;
+      }
     }
 
     [data-nav-type="sidebar"].sidebar-collapsed & {
-      @apply md:inline-block md:transition-opacity md:duration-150 md:starting:opacity-0;
+      @media (--md) {
+        display: inline-block;
+        transition: opacity 150ms var(--_au-ease-io);
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
     }
   }
 
   .nav {
-    @apply absolute left-1/2 z-60 m-0 flex -translate-x-1/2 transform list-none items-center gap-1 p-0 max-md:hidden;
+    position: absolute;
+    left: 50%;
+    z-index: 60;
+    display: flex;
+    gap: var(--_au-s1);
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    translate: -50% 0;
+
+    @media (--max-md) {
+      display: none;
+    }
 
     & > li {
-      @apply relative;
+      position: relative;
 
       .menu {
-        @apply text-text hover:bg-hover-faint block rounded-xl px-3.5 py-1.5 font-medium no-underline;
+        display: block;
+        padding: var(--_au-s15) var(--_au-s35);
+        font-weight: 500;
+        color: var(--text);
+        text-decoration: none;
+        border-radius: var(--radius-xl);
 
-        /* Unified pill for both dropdown modes — the open/active category is a
-           filled brand pill, matching the submenu links and the sidebar. */
+        &:hover {
+          background-color: var(--hover-faint);
+        }
+
         &.menu-active {
-          @apply bg-brand-subtle text-brand;
+          color: var(--brand);
+          background-color: var(--brand-subtle);
         }
       }
 
-      /* Dropdown panels only — mega-menu panels are reparented into
-         .desktop-menu-container (see above). */
       & .desktop-nav {
-        @apply pointer-events-none left-0 z-40 px-0 pt-0 opacity-0 transition-opacity duration-150;
+        left: 0;
+        z-index: 40;
+        padding-inline: 0;
+        padding-top: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 150ms var(--_au-ease-io);
+
         [data-nav-type="dropdown"] & {
-          @apply absolute top-full mt-2 min-w-48;
+          position: absolute;
+          top: 100%;
+          min-width: calc(var(--spacing) * 48);
+          margin-top: var(--_au-s2);
         }
+
         &.active {
-          @apply pointer-events-auto opacity-100;
+          pointer-events: auto;
+          opacity: 1;
         }
 
         & .desktop-nav-list {
           [data-nav-type="dropdown"] & {
-            @apply border-hairline bg-surface-overlay flex flex-col gap-y-1 rounded-3xl border py-2 shadow-lg backdrop-blur-md backdrop-saturate-150;
+            display: flex;
+            flex-direction: column;
+            row-gap: var(--_au-s1);
+            padding-block: var(--_au-s2);
+            background-color: var(--surface-overlay);
+            border: 1px solid var(--hairline);
+            border-radius: var(--radius-3xl);
+            box-shadow: var(--shadow-lg);
           }
+
           & > li {
-            @apply m-0 list-none;
+            margin: 0;
+            list-style: none;
 
             & > a {
-              @apply text-text block whitespace-nowrap no-underline;
+              display: block;
+              color: var(--text);
+              white-space: nowrap;
+              text-decoration: none;
 
               [data-nav-type="dropdown"] & {
-                @apply hover:bg-hover-faint mx-2 rounded-xl px-4 py-2 transition-colors duration-150;
+                padding: var(--_au-s2) var(--_au-s4);
+                margin-inline: var(--_au-s2);
+                border-radius: var(--radius-xl);
+                transition: var(--_au-tr-c);
+
+                &:hover {
+                  background-color: var(--hover-faint);
+                }
               }
 
-              /* Same active pill as the mega submenu and the top-level
-                 trigger — one unified vocabulary across both dropdown modes. */
               &.is-active-page {
-                @apply bg-brand-subtle text-brand font-medium;
+                font-weight: 500;
+                color: var(--brand);
+                background-color: var(--brand-subtle);
               }
             }
           }
@@ -268,46 +422,69 @@ header {
   }
 
   .navigation-controls {
-    @apply mr-3 flex shrink-0 items-center md:hidden;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-right: var(--_au-s3);
 
-    [data-nav-type="sidebar"] & {
-      @apply md:flex;
+    @media (--md) {
+      display: none;
     }
 
-    /* D1 底线呼吸（2026-07 反转）：展开后底线伸满 —— 三线齐整 = 内容
-       全部亮出；折叠态回落到短底线 = 还有内容收着，缺口招手可展开。
-       与耦合滑动同向：侧栏进场线补齐，退场线让位。dasharray 只改可见
-       长度，线帽形状不受影响。 */
+    [data-nav-type="sidebar"] & {
+      @media (--md) {
+        display: flex;
+      }
+    }
+
     [data-nav-type="sidebar"]:not(.sidebar-collapsed)
       &
       .navigation-toggle-line-bottom {
-      @apply md:[stroke-dasharray:15_15];
+      @media (--md) {
+        stroke-dasharray: 15 15;
+      }
     }
 
     & .navigation-toggle {
-      @apply cursor-pointer rounded-none border-0 bg-transparent p-0 shadow-none transition-transform duration-150 hover:scale-105 active:scale-95;
+      padding: 0;
+      cursor: pointer;
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transition: scale 150ms var(--_au-ease-io);
+
+      &:hover {
+        scale: 1.05;
+      }
+
+      &:active {
+        scale: 0.95;
+      }
 
       & svg {
-        @apply text-text size-5;
+        width: var(--_au-s5);
+        height: var(--_au-s5);
+        color: var(--text);
       }
 
       & .navigation-toggle-line {
         transform-box: fill-box;
-        @apply origin-center transition-[transform,opacity,stroke-dasharray] duration-150 ease-in-out;
+        transform-origin: center;
+        transition:
+          transform 150ms var(--_au-ease-io),
+          opacity 150ms var(--_au-ease-io),
+          stroke-dasharray 150ms var(--_au-ease-io);
 
-        /* Desktop sidebar: the dasharray breath runs in step with the
-           250ms coupled slide (the mobile X morph keeps its snappy 150). */
         [data-nav-type="sidebar"] & {
-          @apply md:duration-[250ms];
+          @media (--md) {
+            transition-duration: 250ms;
+          }
         }
       }
 
-      /* Tabler menu-2 geometry: all three lines are full-length equals.
-         The signature short bottom line is a stroke-dasharray crop, not a
-         shorter segment or a scaleX — scaling distorts the round caps and
-         makes the "equal" collapsed state read as uneven lengths. */
       & .navigation-toggle-line-bottom {
-        @apply [stroke-dasharray:7.5_15];
+        stroke-dasharray: 7.5 15;
       }
 
       &.is-expanded {
@@ -316,59 +493,94 @@ header {
         }
 
         & .navigation-toggle-line-middle {
+          opacity: 0;
           transform: scaleX(0.35);
-          @apply opacity-0;
         }
 
         & .navigation-toggle-line-bottom {
+          stroke-dasharray: 15 15;
           transform: translateY(-5px) rotate(-45deg);
-          @apply [stroke-dasharray:15_15];
         }
       }
     }
   }
 
   #indicators {
-    @apply mr-4 ml-auto flex shrink-0 flex-row-reverse gap-5 md:gap-8;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: row-reverse;
+    gap: var(--_au-s5);
+    margin-right: var(--_au-s4);
+    margin-left: auto;
 
-    /* Same hover language as .navigation-toggle and .cmdk-trigger: a scale
-       nudge, never a background plate. */
+    @media (--md) {
+      gap: var(--_au-s8);
+    }
+
     & span[data-indicator] {
-      @apply size-5 cursor-pointer text-[0px] transition-transform duration-150 hover:scale-105 active:scale-95;
-      &::before {
-        @apply text-text absolute size-5 bg-current content-[''];
+      width: var(--_au-s5);
+      height: var(--_au-s5);
+      font-size: 0;
+      cursor: pointer;
+      transition: scale 150ms var(--_au-ease-io);
+
+      &:hover {
+        scale: 1.05;
       }
 
-      &[data-indicator="media_error"] {
-        &::before {
-          @apply [mask:var(--icon-error)_center/cover_no-repeat];
-        }
+      &:active {
+        scale: 0.95;
+      }
+
+      &::before {
+        position: absolute;
+        width: var(--_au-s5);
+        height: var(--_au-s5);
+        color: var(--text);
+        content: "";
+        background-color: currentColor;
+      }
+
+      &[data-indicator="media_error"]::before {
+        mask: var(--_au-ico-error) center / cover no-repeat;
       }
 
       &[data-indicator="poll-status"] {
-        &[data-style="active"] {
-          &::before {
-            @apply [mask:var(--icon-refresh)_center/cover_no-repeat];
-          }
+        &[data-style="active"]::before {
+          mask: var(--_au-ico-refresh) center / cover no-repeat;
         }
 
-        &[data-style="inactive"] {
-          &::before {
-            @apply [mask:var(--icon-refresh-off)_center/cover_no-repeat];
-          }
+        &[data-style="inactive"]::before {
+          mask: var(--_au-ico-refresh-off) center / cover no-repeat;
         }
       }
 
       &[data-indicator="uci-changes"] {
-        @apply relative;
+        position: relative;
+
         &::before {
-          @apply [mask:var(--icon-settings)_center/cover_no-repeat];
+          mask: var(--_au-ico-settings) center / cover no-repeat;
         }
 
-        &[data-count]:not([data-count="0"]) {
-          &::after {
-            @apply bg-danger text-on-brand absolute -top-0.5 -right-0.5 z-10 flex min-h-3 min-w-3 items-center justify-center rounded-full px-0.5 text-[8px] leading-none font-bold shadow-sm content-[attr(data-count)];
-          }
+        &[data-count]:not([data-count="0"])::after {
+          position: absolute;
+          top: calc(var(--spacing) * -0.5);
+          right: calc(var(--spacing) * -0.5);
+          z-index: 10;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: var(--_au-s3);
+          min-height: var(--_au-s3);
+          padding-inline: var(--_au-s05);
+          font-size: 8px;
+          font-weight: 700;
+          line-height: 1;
+          color: var(--on-brand);
+          content: attr(data-count);
+          background-color: var(--danger);
+          border-radius: var(--_au-pill);
+          box-shadow: var(--shadow-sm);
         }
       }
     }
@@ -376,213 +588,338 @@ header {
 }
 
 body[data-nav-type="sidebar"] {
-  /* T4 shell: the sidebar is a full-height first column (brand → menu →
-     logout in one run), and the header spans only the content column — so
-     the sidebar's right border runs viewport top to bottom and the header
-     reads as the content area's toolbar, not a page-wide bar.
-     A CSS grid (not flex-wrap) keeps the header row at its natural height —
-     so collapsing the sidebar never stretches it — lets the sidebar column
-     collapse to zero, and lets #maincontent reclaim the freed space.
-     overflow-x-clip keeps the sliding sidebar out of horizontal overflow. */
+  --_au-sb-full: 17rem;
+  --_au-sb-w: var(--_au-sb-full);
 
-  /* Single source of truth for the sidebar column, so collapsing only has to
-     zero this one value instead of restating the grid template.
-     --sidebar-w-full stays constant: the inner panel width reads it, and
-     must not see the zeroed collapsed value. */
-  --sidebar-w-full: 17rem;
-  --sidebar-w: var(--sidebar-w-full);
-
-  /* The column eases with the panel's slide below (same curve and length),
-     so the content edge follows the sidebar edge frame by frame. */
-  @apply md:grid md:grid-cols-[var(--sidebar-w)_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:overflow-x-clip md:[transition:grid-template-columns_250ms_var(--ease-in-out)];
+  @media (--md) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: var(--_au-sb-w) minmax(0, 1fr);
+    overflow-x: clip;
+    transition: grid-template-columns 250ms var(--_au-ease-io);
+  }
 
   &.sidebar-collapsed {
-    @apply md:[--sidebar-w:0rem];
+    @media (--md) {
+      --_au-sb-w: 0rem;
+    }
   }
 
   & > header {
-    @apply md:border-hairline md:col-start-2 md:row-start-1 md:mb-0 md:border-b;
+    @media (--md) {
+      grid-row-start: 1;
+      grid-column-start: 2;
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--hairline);
+    }
   }
 
   & > .sidebar-panel {
-    @apply md:col-start-1 md:row-span-2 md:row-start-1;
+    @media (--md) {
+      grid-row: 1 / span 2;
+      grid-column-start: 1;
+    }
   }
 
   & > #maincontent {
-    @apply md:col-start-2 md:row-start-2 md:min-w-0 md:pt-2;
-
-    /* This shell runs full-width and reads no width cap. Honouring
-       --content-width-centered here would shrink content twice — viewport
-       minus the sidebar, then clamped to 80rem and re-centred in what's left,
-       which puts the page visibly right-of-centre on a wide display. The
-       sidebar column is the margin; content fills the rest. Desktop only —
-       below md the sidebar is a drawer and the base rule's
-       max-md:w-full/px-3 still applies. */
-    @apply md:w-full md:max-w-none md:px-8;
+    @media (--md) {
+      grid-row-start: 2;
+      grid-column-start: 2;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      padding-inline: var(--_au-s8);
+      padding-top: var(--_au-s2);
+    }
   }
 
   & .header-crumb {
-    /* Expanded: the crumb is the header's leftmost element (brand lives in
-       the sidebar head), so it sits on the header's own padding. Collapsed:
-       burger + brand reappear before it and it takes back its old offset. */
-    @apply text-text-muted my-0 mr-auto ml-0 hidden min-w-0 list-none items-center gap-2 overflow-hidden p-0 text-sm md:flex;
+    display: none;
+    gap: var(--_au-s2);
+    align-items: center;
+    min-width: 0;
+    padding: 0;
+    margin: 0 auto 0 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: calc(1.25 / 0.875);
+    color: var(--text-muted);
+    list-style: none;
+
+    @media (--md) {
+      display: flex;
+    }
 
     & li {
-      @apply m-0 list-none whitespace-nowrap;
+      margin: 0;
+      white-space: nowrap;
+      list-style: none;
     }
 
     & .crumb-sep {
-      @apply opacity-50;
+      opacity: 0.5;
     }
 
     & .current {
-      @apply text-text min-w-0 truncate font-medium;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
     }
   }
 
   &.sidebar-collapsed .header-crumb {
-    @apply md:ml-6;
+    @media (--md) {
+      margin-left: var(--_au-s6);
+    }
   }
 
   & .sidebar-panel {
-    @apply sticky top-0 hidden h-dvh w-full overflow-hidden rounded-none md:block;
+    position: sticky;
+    top: 0;
+    display: none;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    border-radius: 0;
+
+    @media (--md) {
+      display: block;
+    }
   }
 
-  /* Hidden (out of the tab order) only once the slide-out has run. The
-     hairline lives on the inner panel so it tracks the sliding edge. */
   &.sidebar-collapsed .sidebar-panel {
-    @apply invisible [transition:visibility_0s_250ms];
+    visibility: hidden;
+    transition: visibility 0s 250ms;
   }
 
   & .sidebar-panel-inner {
-    @apply bg-bg border-hairline flex h-full w-(--sidebar-w-full) flex-col overflow-hidden border-r [transition:translate_250ms_var(--ease-in-out)];
+    display: flex;
+    flex-direction: column;
+    width: var(--_au-sb-full);
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg);
+    border-right: 1px solid var(--hairline);
+    transition: translate 250ms var(--_au-ease-io);
   }
 
   &.sidebar-collapsed .sidebar-panel-inner {
-    @apply -translate-x-full;
+    translate: -100% 0;
   }
 
-  /* Sidebar head: logo + hostname. h-14 matches the header row so its
-     bottom hairline continues the header's border in one unbroken line
-     across the viewport. box-content: the header is auto-height (56px
-     content + border OUTSIDE), so this border must sit outside its 56px
-     too — border-box would paint it one pixel higher than the header's. */
   & .sidebar-head {
-    @apply border-hairline box-content flex h-14 shrink-0 items-center gap-2.5 border-b px-4;
+    box-sizing: content-box;
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--_au-s25);
+    align-items: center;
+    height: var(--_au-s14);
+    padding-inline: var(--_au-s4);
+    border-bottom: 1px solid var(--hairline);
 
     & .sidebar-logo {
-      @apply size-5 shrink-0 rounded-md;
+      flex-shrink: 0;
+      width: var(--_au-s5);
+      height: var(--_au-s5);
+      border-radius: var(--radius-md);
     }
 
     & .sidebar-brand {
-      @apply text-text hover:text-brand min-w-0 flex-1 truncate text-lg font-semibold tracking-tight no-underline transition-colors duration-150;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: calc(1.75 / 1.125);
+      color: var(--text);
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: var(--_au-tr-c);
+
+      &:hover {
+        color: var(--brand);
+      }
     }
   }
 
   & .sidebar-list {
-    @apply m-0 flex-1 list-none space-y-0.5 overflow-y-auto p-3;
+    flex: 1;
+    padding: var(--_au-s3);
+    margin: 0;
+    overflow-y: auto;
+    list-style: none;
+
+    & > :not(:last-child) {
+      margin-bottom: var(--_au-s05);
+    }
 
     & li {
-      @apply m-0 list-none;
+      margin: 0;
+      list-style: none;
     }
   }
 
   & .sidebar-list .nav-row {
-    @apply gap-2 rounded-xl px-3 py-2 text-lg font-semibold tracking-wide;
+    gap: var(--_au-s2);
+    padding: var(--_au-s2) var(--_au-s3);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: calc(1.75 / 1.125);
+    letter-spacing: 0.025em;
+    border-radius: var(--radius-xl);
   }
 
   & .sidebar-list .nav-icon {
-    @apply size-4.5;
+    width: calc(var(--spacing) * 4.5);
+    height: calc(var(--spacing) * 4.5);
   }
 
   & .sidebar-submenu {
-    /* pl: the parent row's px-3 (0.75) + icon (1.125) + gap (0.5) put the
-       label at 2.375rem; sublinks bring their own px-3, so the list
-       supplies the remaining 1.625rem and sublink text hangs off the
-       parent label, not the row edge. */
-    @apply m-0 min-h-0 list-none space-y-0.5 overflow-hidden p-0 pl-6.5;
+    min-height: 0;
+    padding: 0 0 0 calc(var(--spacing) * 6.5);
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+
+    & > :not(:last-child) {
+      margin-bottom: var(--_au-s05);
+    }
   }
 
   & .sidebar-submenu .navigation-sublink {
-    @apply px-3 py-1.5 text-sm;
+    padding: var(--_au-s15) var(--_au-s3);
+    font-size: 0.875rem;
+    line-height: calc(1.25 / 0.875);
   }
 
   & .sidebar-footer {
-    @apply border-hairline shrink-0 border-t p-3;
+    flex-shrink: 0;
+    padding: var(--_au-s3);
+    border-top: 1px solid var(--hairline);
 
-    /* Logout: muted at rest, standard row treatment on hover — same
-       vocabulary as every other sidebar row (the v1 danger-red hover read
-       as unrelated to the rest of the menu). */
     & .nav-link {
-      @apply text-text-muted hover:text-text;
+      color: var(--text-muted);
+
+      &:hover {
+        color: var(--text);
+      }
     }
   }
 }
 
-/* Router progress (router.md) — Turbo Drive's bar: inserted by the router
-   once a navigation outlives its silent 150 ms, width driven inline and
-   trickling until commit (so a slow render keeps visibly moving), then
-   filled, faded and removed from the DOM. Only width and opacity move.
-   Reduced motion drops the transitions, not the bar. */
 #luci-nav-progress {
-  @apply from-progress-start to-progress-end pointer-events-none fixed top-0 left-0 z-80 h-0.5 w-0 bg-linear-to-r [transition:width_.3s_var(--ease-out)];
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 0;
+  height: var(--_au-s05);
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right,
+    var(--progress-start),
+    var(--progress-end)
+  );
+  transition: width 0.3s var(--_au-ease-out);
 
   &[data-state="done"] {
-    @apply opacity-0 [transition:width_.3s_ease-out,opacity_.15s_ease-in_.15s];
+    opacity: 0;
+    transition:
+      width 0.3s ease-out,
+      opacity 0.15s ease-in 0.15s;
   }
 }
 
-/* Router announcement (router.md): the new page's title for screen
-   readers after a same-document swap, which fires no load event. */
 #luci-nav-status {
-  @apply sr-only;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-width: 0;
+  clip: rect(0, 0, 0, 0);
 }
 
 #maincontent {
-  /* Centred shells (top-bar navigation) clamp here and gutter the remainder.
-     The sidebar shell overrides this — it caps the shell instead, see
-     body[data-nav-type="sidebar"] above. */
-  @apply mx-auto min-h-[calc(100vh-4rem)] w-23/24 max-w-(--content-width-centered) px-4 outline-none max-md:w-full max-md:px-3;
-  /* outline-none: the router focuses this landmark (tabindex=-1) after a
-     same-document swap for assistive tech. iOS WebKit paints its focus ring
-     for programmatic focus, and the ring's top edge just under the sticky
-     header read as a stuck progress bar; a landmark needs no visible ring. */
+  width: 95.833333%;
+  max-width: var(--content-width-centered);
+  min-height: calc(100vh - 4rem);
+  padding-inline: var(--_au-s4);
+  margin-inline: auto;
+  outline: none;
 
-  /* Router staging (router.md): the incoming region keeps its full
-     width for layout-measuring renders but takes no space and no paint. */
+  @media (--max-md) {
+    width: 100%;
+    padding-inline: var(--_au-s3);
+  }
+
   .view-staging {
-    @apply invisible h-0 overflow-hidden;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
   }
 
   #view {
-    @apply mx-0 w-full bg-transparent p-0 shadow-none empty:hidden md:p-0;
+    width: 100%;
+    padding: 0;
+    margin-inline: 0;
+    background-color: transparent;
+    box-shadow: none;
 
-    /* Outgoing page while the router renders the next one (router.md). */
+    &:empty {
+      display: none;
+    }
+
     &.view-leaving {
-      @apply cursor-progress opacity-60 [transition:opacity_150ms_ease-out];
+      cursor: progress;
+      opacity: 0.6;
+      transition: opacity 150ms ease-out;
     }
 
     .cbi-title-section {
-      @apply mb-6 leading-relaxed max-md:mx-2 max-md:mb-3;
+      margin-bottom: var(--_au-s6);
+      line-height: 1.625;
+
+      @media (--max-md) {
+        margin-inline: var(--_au-s2);
+        margin-bottom: var(--_au-s3);
+      }
     }
 
     .controls {
-      @apply m-2 flex flex-wrap items-center gap-3 max-md:m-1 max-md:gap-2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--_au-s3);
+      align-items: center;
+      margin: var(--_au-s2);
+
+      @media (--max-md) {
+        gap: var(--_au-s2);
+        margin: var(--_au-s1);
+      }
 
       & label {
         & input[type="radio"],
         & input[type="checkbox"] {
-          @apply mr-1 align-middle;
+          margin-right: var(--_au-s1);
+          vertical-align: middle;
         }
       }
     }
 
-    & div[style] {
-      & > svg {
-        @apply dark:!bg-surface;
+    & div[style] > svg {
+      [data-darkmode="true"] & {
+        background-color: var(--surface) !important;
 
         & line[style] {
-          @apply dark:!stroke-text;
+          stroke: var(--text) !important;
         }
       }
     }
@@ -590,69 +927,131 @@ body[data-nav-type="sidebar"] {
 
   .cbi-map-descr,
   .cbi-section-descr {
-    @apply text-text-muted mb-6 text-sm leading-relaxed max-md:mx-2 max-md:mb-3 max-md:text-sm;
+    margin-bottom: var(--_au-s6);
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: var(--text-muted);
+
+    @media (--max-md) {
+      margin-inline: var(--_au-s2);
+      margin-bottom: var(--_au-s3);
+    }
   }
 
   .cbi-page-actions {
-    @apply border-hairline mt-6 flex flex-wrap items-center justify-end gap-3 border-t pt-4 max-md:mx-2 max-md:mt-4 max-md:gap-2 max-md:pt-3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_au-s3);
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: var(--_au-s4);
+    margin-top: var(--_au-s6);
+    border-top: 1px solid var(--hairline);
+
+    @media (--max-md) {
+      gap: var(--_au-s2);
+      padding-top: var(--_au-s3);
+      margin-inline: var(--_au-s2);
+      margin-top: var(--_au-s4);
+    }
   }
 
   .zone-forwards {
-    @apply flex flex-nowrap items-stretch gap-2 leading-relaxed;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--_au-s2);
+    align-items: stretch;
+    line-height: 1.625;
 
     & > span {
-      @apply text-text-muted flex shrink-0 basis-8 items-center justify-center self-center;
+      display: flex;
+      flex-shrink: 0;
+      flex-basis: var(--_au-s8);
+      align-items: center;
+      align-self: center;
+      justify-content: center;
+      color: var(--text-muted);
     }
 
     .zone-src,
     .zone-dest {
-      @apply flex flex-1 flex-col gap-1.5;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: var(--_au-s15);
     }
   }
 
-  /* Hidden while the view is leaving or loading so its jump to the new page
-     height is never seen; animate-none restarts its fade-in once it returns. */
   &:has(> #view.view-leaving, > #view > .spinning) > footer {
-    @apply invisible animate-none;
+    visibility: hidden;
+    animation: none;
   }
 }
 
-/* Only the theme toggle captures the page: a router swap would crossfade
-   two page layouts on top of the content's own fade-in. */
 :root:not(:active-view-transition-type(theme)) {
-  @apply [view-transition-name:none];
+  view-transition-name: none;
 }
 
 footer {
-  @apply text-text-muted mt-2 flex min-h-16 flex-wrap items-center justify-between text-xs;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--spacing) * 16);
+  margin-top: var(--_au-s2);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  color: var(--text-muted);
 
   & a {
-    @apply text-brand;
+    color: var(--brand);
   }
 
   & span {
-    @apply inline-block text-center;
+    display: inline-block;
+    text-align: center;
   }
 
   & .breadcrumb {
-    @apply bg-surface-overlay hover:bg-surface flex items-center gap-1 rounded-full px-3 py-1.5 text-xs shadow-sm backdrop-blur-md backdrop-saturate-150 transition-colors duration-150;
+    display: flex;
+    gap: var(--_au-s1);
+    align-items: center;
+    padding: var(--_au-s15) var(--_au-s3);
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+    background-color: var(--surface-overlay);
+    border-radius: var(--_au-pill);
+    box-shadow: var(--shadow-sm);
+    transition: var(--_au-tr-c);
+
+    &:hover {
+      background-color: var(--surface);
+    }
 
     & li {
-      @apply list-none;
+      list-style: none;
 
       &.active a {
-        @apply text-text;
+        color: var(--text);
       }
     }
   }
 }
 
 .control-group {
-  @apply mt-1;
+  margin-top: var(--_au-s1);
 }
 
 .control-group,
 .cbi-page-actions > div,
 .cbi-section-actions > div {
-  @apply flex flex-row flex-nowrap items-center gap-2 max-md:flex-wrap max-md:gap-1;
+  display: flex;
+  flex-flow: row nowrap;
+  gap: var(--_au-s2);
+  align-items: center;
+
+  @media (--max-md) {
+    flex-wrap: wrap;
+    gap: var(--_au-s1);
+  }
 }

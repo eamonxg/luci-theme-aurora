@@ -1,32 +1,35 @@
-/* Shared encoded icon payloads. Referencing these variables from masks keeps
-   Vite from inlining the same SVG once per selector and vendor declaration. */
+/* Shared encoded icon payloads. Private --_au-ico-* names are AST-mangled at
+   build time and referenced once so each SVG is embedded a single time. */
 :root {
-  @apply [--icon-activity:url('@assets/icons/activity.svg')];
-  @apply [--icon-adjustments:url('@assets/icons/adjustments.svg')];
-  @apply [--icon-apps:url('@assets/icons/apps.svg')];
-  @apply [--icon-arrow-down:url('@assets/icons/arrow-down.svg')];
-  @apply [--icon-arrow-down-dark:url('@assets/icons/arrow-down-dark.svg')];
-  @apply [--icon-arrow-right:url('@assets/icons/arrow-right.svg')];
-  @apply [--icon-box:url('@assets/icons/box.svg')];
-  @apply [--icon-category:url('@assets/icons/category.svg')];
-  @apply [--icon-chart-bar:url('@assets/icons/chart-bar.svg')];
-  @apply [--icon-check:url('@assets/icons/check.svg')];
-  @apply [--icon-cpu:url('@assets/icons/cpu.svg')];
-  @apply [--icon-error:url('@assets/icons/error.svg')];
-  @apply [--icon-gauge:url('@assets/icons/gauge.svg')];
-  @apply [--icon-info:url('@assets/icons/info.svg')];
-  @apply [--icon-package:url('@assets/icons/package.svg')];
-  @apply [--icon-phone:url('@assets/icons/phone.svg')];
-  @apply [--icon-radio:url('@assets/icons/radio.svg')];
-  @apply [--icon-refresh:url('@assets/icons/refresh.svg')];
-  @apply [--icon-refresh-off:url('@assets/icons/refresh-off.svg')];
-  @apply [--icon-router:url('@assets/icons/router.svg')];
-  @apply [--icon-search:url('@assets/icons/search.svg')];
-  @apply [--icon-server:url('@assets/icons/server.svg')];
-  @apply [--icon-settings:url('@assets/icons/settings.svg')];
-  @apply [--icon-shield:url('@assets/icons/shield.svg')];
-  @apply [--icon-spinning:url('@assets/icons/spinning.svg')];
-  @apply [--icon-tag:url('@assets/icons/tag.svg')];
-  @apply [--icon-world:url('@assets/icons/world.svg')];
-  @apply [--icon-x:url('@assets/icons/x.svg')];
+  --_au-ico-activity: url("/src/assets/icons/activity.svg");
+  --_au-ico-adjustments: url("/src/assets/icons/adjustments.svg");
+  --_au-ico-apps: url("/src/assets/icons/apps.svg");
+  --_au-ico-arrow-down: url("/src/assets/icons/arrow-down.svg");
+  --_au-ico-arrow-down-dark: url("/src/assets/icons/arrow-down-dark.svg");
+  --_au-ico-arrow-right: url("/src/assets/icons/arrow-right.svg");
+  --_au-ico-box: url("/src/assets/icons/box.svg");
+  --_au-ico-category: url("/src/assets/icons/category.svg");
+  --_au-ico-chart-bar: url("/src/assets/icons/chart-bar.svg");
+  --_au-ico-check: url("/src/assets/icons/check.svg");
+  --_au-ico-cpu: url("/src/assets/icons/cpu.svg");
+  --_au-ico-error: url("/src/assets/icons/error.svg");
+  --_au-ico-gauge: url("/src/assets/icons/gauge.svg");
+  --_au-ico-info: url("/src/assets/icons/info.svg");
+  --_au-ico-package: url("/src/assets/icons/package.svg");
+  --_au-ico-phone: url("/src/assets/icons/phone.svg");
+  --_au-ico-radio: url("/src/assets/icons/radio.svg");
+  --_au-ico-refresh: url("/src/assets/icons/refresh.svg");
+  --_au-ico-refresh-off: url("/src/assets/icons/refresh-off.svg");
+  --_au-ico-router: url("/src/assets/icons/router.svg");
+  --_au-ico-search: url("/src/assets/icons/search.svg");
+  --_au-ico-server: url("/src/assets/icons/server.svg");
+  --_au-ico-settings: url("/src/assets/icons/settings.svg");
+  --_au-ico-shield: url("/src/assets/icons/shield.svg");
+  --_au-ico-spinning: url("/src/assets/icons/spinning.svg");
+  --_au-ico-tag: url("/src/assets/icons/tag.svg");
+  --_au-ico-theme-dark: url("/src/assets/icons/theme-dark.svg");
+  --_au-ico-theme-device: url("/src/assets/icons/theme-device.svg");
+  --_au-ico-theme-light: url("/src/assets/icons/theme-light.svg");
+  --_au-ico-world: url("/src/assets/icons/world.svg");
+  --_au-ico-x: url("/src/assets/icons/x.svg");
 }

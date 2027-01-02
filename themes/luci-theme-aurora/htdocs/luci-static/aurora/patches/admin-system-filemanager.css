@@ -1,1 +1,1 @@
-[data-page=admin-system-filemanager] #file-manager-container{overflow:auto}[data-page=admin-system-filemanager] #file-manager-container #status-bar{background:var(--surface);border:0}
+[data-page=admin-system-filemanager]{& #file-manager-container{overflow:auto;& #status-bar{background:var(--surface);border:0}}}

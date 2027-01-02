@@ -16,15 +16,14 @@
 ### 1. 克隆与安装
 
 ```bash
-# 克隆仓库
-git clone git@github.com:eamonxg/luci-theme-aurora.git
-cd luci-theme-aurora/.dev/
-
-# 启用 Corepack 来管理 pnpm 版本
+# 克隆单仓并安装工作区依赖
+git clone git@github.com:eamonxg/openwrt-aurora.git
+cd openwrt-aurora
 corepack enable && corepack prepare
-
-# 安装依赖
 pnpm install
+
+# 进入 Aurora 主题开发目录
+cd themes/luci-theme-aurora/.dev/
 ```
 
 ### 2. 配置环境
@@ -214,19 +213,19 @@ endef
 
 ### 设计 Token
 
-这里没有本地的 `_tokens.css`，也没有生成步骤：`main.css`/`login.css` 直接 `@import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css"`，在构建时直接从 `node_modules` 解析。真正的源头在独立的 [`@eamonxg/luci-theme-tokens`](https://github.com/eamonxg/luci-theme-tokens) npm 包里，本仓库以 devDependency 方式消费它：
+这里没有主题本地的 `_tokens.css`：`main.css`/`login.css` 直接 `@import "@eamonxg/luci-theme-tokens/dist/aurora/tokens.css"`，在构建时直接从单仓内部工作区包 [`packages/tokens`](../../../packages/tokens)（`workspace:*`）解析：
 
 - **`aurora/defaults.js`** —— 浅色和深色模式下 10 个可编辑的输入色（`bg`、`surface`、`text`、`brand`、`on_brand`、`link`、`info`、`warning`、`success`、`danger`），以 OKLCH 字符串表示。
 - **`aurora/spec.js`** —— `DERIVATIONS`（其余每一个 token —— `text_muted`、`surface_sunken`、`hairline`、`brand_hover`、`brand_subtle`、`focus_ring`、`progress_start`/`progress_end`、`*_surface`、`scrim`、`mega_menu_bg` 等等 —— 如何通过 `mix`/`shade`/`set`/`alpha`/`const` 运算符从输入色计算出来），以及 `FIXED`（绕过推导的、按模式区分的字面量，例如阴影）。
-- **`engine.js`** —— 这些运算符背后的 OKLCH/OKLAB 色彩数学，基于 [colorjs.io](https://colorjs.io/)。
+- **`color-core.js` / `engine.js`** —— 零外部依赖的 CSS Color 4 OKLCH/OKLab 色彩数学引擎。
 - **`resolve.js`** —— `createResolver` 遍历一份 `DERIVATIONS` 规格并返回一张扁平的 `{token: oklchString}` 映射，其中不留任何 `color-mix()`/`var()`；`aurora/index.js` 把它预绑定到 Aurora 自己的规格上，导出为 `resolveMode(mode)`，从包的 `/aurora` 入口暴露。
-- **`dist/aurora/tokens.css`** —— 由该包自己的 `build.mjs`（其 `prepublishOnly`）构建并随发布的 tarball 一起分发；本仓库不会重新生成它。
+- **`dist/aurora/tokens.css`** —— 由 `packages/tokens/build.mjs` 生成（在单仓根目录运行 `pnpm build` 时会自动先执行 `pnpm build:tokens`）。
 
 **修改一个颜色：**
 
-1. 在 [`luci-theme-tokens`](https://github.com/eamonxg/luci-theme-tokens) 仓库里编辑 `aurora/spec.js`/`aurora/defaults.js`（推导规则、固定字面量、基础输入色），打一个 release tag 让 CI 跑测试、构建 `dist/` 并发布包，然后在这里 bump `@eamonxg/luci-theme-tokens` 这个 devDependency 的版本并运行 `pnpm install`。若要对着本地检出做未发版的迭代，改为在 `.dev` 下运行 `pnpm link ../../luci-theme-tokens`，而不必 bump/发布。
-2. 运行 `pnpm build` —— Vite 直接从 `node_modules` 解析 `@eamonxg/luci-theme-tokens/dist/aurora/tokens.css`，所以在本侧，一次颜色改动所需要的就只是一次版本 bump（或 `pnpm link`）。
-3. 运行 `pnpm test` 检查色彩数学与派生 token 的不变量（`tests/resolve.test.js`、`tests/surfaces.test.js`，两者都从 `@eamonxg/luci-theme-tokens/aurora` 引入 `resolveMode`）—— 例如色相族、`bg`/`surface_sunken`/`surface` 之间的明度顺序，以及菜单背景的半透明性。
+1. 直接在本单仓的 `packages/tokens/aurora/spec.js` 或 `packages/tokens/aurora/defaults.js` 中编辑推导规则与基础色。
+2. 在单仓根目录运行 `pnpm build` —— 自动重新生成 `packages/tokens/dist/` 并重编所有主题与 `luci-app-aurora-config`。
+3. 运行 `pnpm test` 检查色彩数学与派生 token 的不变量（`tests/resolve.test.js`、`tests/surfaces.test.js`）。
 
 **来自 UCI 的运行时覆盖：** `header.ut` 在每次渲染时读取 `uci get_all aurora.theme`，并把存储的 token 以 CSS 自定义属性覆盖的形式，在 `main.css` 之后重新输出到一个内联 `<style>` 中。键按前缀分命名空间 —— `light_*` 和 `struct_*` 落到 `:root`，`dark_*` 落到 `[data-darkmode="true"]` —— 前缀被剥掉，`_` 映射为 `-`（例如 `light_surface_sunken` → `--surface-sunken`）。模板在一次遍历中把所有键扁平化成两个预先拼好的声明字符串（而不是逐键的模板循环），这把迭代工作量减半，并让输出的 `<style>` 保持紧凑。这正是 `luci-app-aurora-config` 写入的那个钩子。
 
@@ -383,13 +382,10 @@ luci-theme-aurora/
 
 ## 工具与技术
 
-- **[Tailwind CSS v4](https://tailwindcss.com/)** —— 工具类优先的 CSS 框架
-- **[Vite](https://vitejs.dev/)** —— 构建工具与开发服务器
-- **[pnpm](https://pnpm.io/)** —— 快速、节省磁盘空间的包管理器
-- **[lightningcss](https://lightningcss.dev/)** —— CSS 压缩器
-- **[colorjs.io](https://colorjs.io/)** —— 设计 token 生成所用的 OKLCH/OKLAB 色彩数学（由 [`@eamonxg/luci-theme-tokens`](https://github.com/eamonxg/luci-theme-tokens) 使用）
-- **[Terser](https://terser.org/)** —— JavaScript 压缩器
-- **[Prettier](https://prettier.io/)** —— 代码格式化工具
-- **[prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss)** —— Tailwind 类名排序
-- **[tw-animate-css](https://github.com/Wombosvideo/tw-animate-css)** —— Tailwind CSS 的动画工具类
-- **[tailwind-scrollbar](https://github.com/adoxography/tailwind-scrollbar)** —— 自定义滚动条样式插件
+- **[Vite](https://vite.dev/)** —— 构建工具与真机代理开发服务器
+- **[pnpm](https://pnpm.io/)** —— 单仓工作区包管理器
+- **[LightningCSS](https://lightningcss.dev/)** —— 原生 CSS 打包、Nesting / `@custom-media` 编译与压缩器
+- **`@eamonxg/luci-theme-tokens`**（`packages/tokens`）—— 零依赖 OKLCH/OKLab 色彩推导与设计令牌引擎
+- **`@eamonxg/luci-theme-devkit`**（`packages/devkit`）—— 共享构建管线、私有变量语法树混淆与前端运行时核心
+- **[Terser](https://terser.org/)** 与 **[esbuild](https://esbuild.github.io/)** —— JavaScript 打包与压缩
+- **[Stylelint](https://stylelint.io/)** 与 **[Prettier](https://prettier.io/)** —— CSS 规范门禁与代码格式化

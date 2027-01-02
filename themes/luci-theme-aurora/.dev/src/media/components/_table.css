@@ -1,179 +1,389 @@
 table.table,
 .table {
-  @apply border-hairline mb-3 w-full border border-separate border-spacing-0 overflow-visible rounded-2xl text-base max-md:mx-0 max-md:block max-md:w-full max-md:overflow-visible max-md:rounded-none max-md:border-0 max-md:text-sm max-md:shadow-none;
+  width: 100%;
+  margin-bottom: var(--_au-s3);
+  overflow: visible;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-spacing: 0;
+  border-collapse: separate;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2xl);
+
+  @media (--max-md) {
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+    overflow: visible;
+    font-size: 0.875rem;
+    line-height: calc(1.25 / 0.875);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  &[style*="table-layout:fixed"] {
+    & th,
+    & .th,
+    & td,
+    & .td {
+      @media (--md) {
+        padding-inline: var(--_au-s2);
+      }
+    }
+  }
 
   &[width="100%"] {
-    @apply w-full;
+    width: 100%;
   }
 
   &[width="33%"] {
-    @apply w-1/3;
+    width: 33.333333%;
   }
 
   & .cbi-section-table-titles {
-    @apply font-bold;
+    font-weight: 700;
   }
 
   & .cbi-section-table-titles.named,
   & .cbi-section-table-descr.named,
   & .cbi-section-table-row[data-title] {
     &::before {
-      @apply border-hairline table-cell px-3 py-3 align-middle text-base font-semibold content-[attr(data-title)] max-md:flex max-md:flex-[0_0_100%] max-md:px-3 max-md:py-2.5 max-md:text-sm md:border-b;
-    }
-    &:not([data-title]),
-    &:has(td.cbi-section-table-titles) {
-      &::before {
-        @apply content-none;
+      display: table-cell;
+      padding: var(--_au-s3);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      vertical-align: middle;
+      content: attr(data-title);
+      border-color: var(--hairline);
+
+      @media (--max-md) {
+        display: flex;
+        flex: 0 0 100%;
+        padding: var(--_au-s25) var(--_au-s3);
+        font-size: 0.875rem;
+        line-height: calc(1.25 / 0.875);
       }
+
+      @media (--md) {
+        border-bottom: 1px solid var(--hairline);
+      }
+    }
+
+    &:not([data-title])::before,
+    &:has(td.cbi-section-table-titles)::before {
+      content: none;
     }
   }
 
-  & .cbi-section-table-titles.named {
-    &::before {
-      @apply text-text-subtle text-xs font-semibold tracking-wider uppercase;
-    }
+  & .cbi-section-table-titles.named::before {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: calc(1 / 0.75);
+    color: var(--text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   & tbody,
   & .tbody {
-    @apply max-md:block;
+    @media (--max-md) {
+      display: block;
+    }
   }
 
   & tr,
   & .tr {
-    @apply max-md:border-hairline max-md:flex max-md:flex-wrap max-md:border-b max-md:px-2 max-md:py-2;
-    @apply has-[.cbi-progressbar]:max-md:flex has-[.cbi-progressbar]:max-md:items-center has-[.cbi-progressbar]:max-md:justify-center;
+    @media (--max-md) {
+      display: flex;
+      flex-wrap: wrap;
+      padding: var(--_au-s2);
+      border-bottom: 1px solid var(--hairline);
+
+      &:has(.cbi-progressbar) {
+        align-items: center;
+        justify-content: center;
+      }
+    }
 
     &:first-child {
       & th,
       & .th {
-        @apply first:rounded-tl-2xl last:rounded-tr-2xl;
+        &:first-child {
+          border-top-left-radius: var(--radius-2xl);
+        }
+
+        &:last-child {
+          border-top-right-radius: var(--radius-2xl);
+        }
       }
     }
 
     &:last-child {
-      @apply max-md:border-b-0;
-      &[data-title] {
-        &::before {
-          @apply border-b-0;
-        }
+      @media (--max-md) {
+        border-bottom-width: 0;
       }
+
+      &[data-title]::before {
+        border-bottom-width: 0;
+      }
+
       .td {
-        @apply border-b-0;
+        border-bottom-width: 0;
       }
     }
 
     &.table-titles,
     &.cbi-section-table-titles,
     &.cbi-section-table-descr {
-      @apply max-md:hidden;
+      @media (--max-md) {
+        display: none;
+      }
     }
 
     &.cbi-rowstyle-1,
     &.cbi-rowstyle-2 {
-      @apply bg-transparent;
+      background-color: transparent;
     }
 
     & > .col-1 {
-      @apply max-md:flex-[1_1_2rem] md:w-20 md:max-w-28;
+      @media (--max-md) {
+        flex: 1 1 2rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 20);
+        max-width: calc(var(--spacing) * 28);
+      }
     }
 
     & > .col-2 {
-      @apply whitespace-normal max-md:flex-[2_2_4rem] md:w-32 md:max-w-40;
+      white-space: normal;
+
+      @media (--max-md) {
+        flex: 2 2 4rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 32);
+        max-width: calc(var(--spacing) * 40);
+      }
     }
 
     & > .col-3 {
-      @apply max-md:flex-[3_3_6rem] md:w-44 md:max-w-52;
+      @media (--max-md) {
+        flex: 3 3 6rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 44);
+        max-width: calc(var(--spacing) * 52);
+      }
     }
 
     & > .col-4 {
-      @apply max-md:flex-[4_4_8rem] md:w-56 md:max-w-64;
+      @media (--max-md) {
+        flex: 4 4 8rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 56);
+        max-width: calc(var(--spacing) * 64);
+      }
     }
 
     & > .col-5 {
-      @apply max-md:flex-[5_5_10rem] md:w-68 md:max-w-76;
+      @media (--max-md) {
+        flex: 5 5 10rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 68);
+        max-width: calc(var(--spacing) * 76);
+      }
     }
 
     & > .col-6 {
-      @apply max-md:flex-[6_6_12rem] md:w-80 md:max-w-88;
+      @media (--max-md) {
+        flex: 6 6 12rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 80);
+        max-width: calc(var(--spacing) * 88);
+      }
     }
 
     & > .col-7 {
-      @apply max-md:flex-[7_7_14rem] md:w-92 md:max-w-100;
+      @media (--max-md) {
+        flex: 7 7 14rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 92);
+        max-width: calc(var(--spacing) * 100);
+      }
     }
 
     & > .col-8 {
-      @apply max-md:flex-[8_8_16rem] md:w-104 md:max-w-112;
+      @media (--max-md) {
+        flex: 8 8 16rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 104);
+        max-width: calc(var(--spacing) * 112);
+      }
     }
 
     & > .col-9 {
-      @apply max-md:flex-[9_9_18rem] md:w-116 md:max-w-124;
+      @media (--max-md) {
+        flex: 9 9 18rem;
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 116);
+        max-width: calc(var(--spacing) * 124);
+      }
     }
 
     & > .col-10 {
-      @apply max-md:max-w-[calc(100vw-40px)] max-md:flex-[0_0_100%] md:w-128 md:max-w-136;
+      @media (--max-md) {
+        flex: 0 0 100%;
+        max-width: calc(100vw - 40px);
+      }
+
+      @media (--md) {
+        width: calc(var(--spacing) * 128);
+        max-width: calc(var(--spacing) * 136);
+      }
     }
   }
 
   & th,
   & .th {
-    @apply border-hairline bg-surface-sunken text-text-subtle border-b px-3 py-3 text-left text-xs font-semibold tracking-wider uppercase max-md:flex-[1_1_50%] max-md:border-0 max-md:bg-transparent;
+    padding: var(--_au-s3);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: calc(1 / 0.75);
+    color: var(--text-subtle);
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--surface-sunken);
+    border-bottom: 1px solid var(--hairline);
+
+    @media (--max-md) {
+      flex: 1 1 50%;
+      background-color: transparent;
+      border: 0;
+    }
 
     #cbi-samba4 & {
-      @apply px-0.5 py-1.5;
+      padding: var(--_au-s15) var(--_au-s05);
     }
 
     &[width="100%"] {
-      @apply w-full max-md:flex-[0_0_100%];
+      width: 100%;
+
+      @media (--max-md) {
+        flex: 0 0 100%;
+      }
     }
 
     &[width="33%"] {
-      @apply w-1/3 max-md:flex-[0_0_33.333%];
+      width: 33.333333%;
+
+      @media (--max-md) {
+        flex: 0 0 33.333%;
+      }
     }
 
     &[data-sortable-row="true"] {
-      @apply hover:bg-hover-faint cursor-pointer select-none;
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        background-color: var(--hover-faint);
+      }
+
       &::after {
-        @apply ml-0.5 text-xs content-[''];
+        margin-left: var(--_au-s05);
+        font-size: 0.75rem;
+        content: "";
       }
-      &[data-sort-direction="asc"] {
-        &::after {
-          @apply content-['\25B2'];
-        }
+
+      &[data-sort-direction="asc"]::after {
+        content: "\25B2";
       }
-      &[data-sort-direction="desc"] {
-        &::after {
-          @apply content-['\25BC'];
-        }
+
+      &[data-sort-direction="desc"]::after {
+        content: "\25BC";
       }
     }
   }
 
-  &[id*="status_leases"] {
-    & .td {
-      @apply max-w-62 max-md:max-w-full;
+  &[id*="status_leases"] .td {
+    max-width: calc(var(--spacing) * 62);
+
+    @media (--max-md) {
+      max-width: 100%;
     }
   }
 
   & td,
   & .td {
-    @apply border-hairline table-cell border-b px-3 py-3 align-middle wrap-break-word whitespace-normal max-md:flex-[1_1_50%] max-md:border-0 max-md:px-1 max-md:py-1;
+    display: table-cell;
+    padding: var(--_au-s3);
+    vertical-align: middle;
+    overflow-wrap: break-word;
+    white-space: normal;
+    border-bottom: 1px solid var(--hairline);
+
+    @media (--max-md) {
+      display: block;
+      flex: 1 1 50%;
+      padding: var(--_au-s1);
+      border: 0;
+    }
+
     &::before {
-      @apply hidden content-[attr(data-title)] max-md:mb-1 max-md:block max-md:text-xs max-md:font-semibold max-md:tracking-wider;
+      display: none;
+      content: attr(data-title);
+
+      @media (--max-md) {
+        display: block;
+        margin-bottom: var(--_au-s1);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: calc(1 / 0.75);
+        letter-spacing: 0.05em;
+      }
     }
 
     #cbi-samba4 & {
-      @apply px-0.5 py-1.5;
+      padding: var(--_au-s15) var(--_au-s05);
     }
 
     [data-page="admin-system-mounts"] & {
-      @apply max-w-104 max-md:max-w-full;
+      max-width: calc(var(--spacing) * 104);
+
+      @media (--max-md) {
+        max-width: 100%;
+      }
     }
 
     #wifi_assoclist_table & {
-      @apply max-md:flex-[0_0_100%] max-md:px-3 max-md:py-2;
+      @media (--max-md) {
+        flex: 0 0 100%;
+        padding: var(--_au-s2) var(--_au-s3);
+      }
+
       &::before {
-        @apply max-md:mb-1.5;
+        @media (--max-md) {
+          margin-bottom: var(--_au-s15);
+        }
       }
     }
 
@@ -181,21 +391,27 @@ table.table,
     & > input[type="password"],
     & select,
     & .cbi-dropdown:not(.btn):not(.cbi-button) {
-      @apply w-full;
+      width: 100%;
     }
 
-    /* Widgets are nested (td > div > div > widget), so the fixed/min widths
-       from _select.css/_dropdown.css must yield to the column width here. */
     & select,
     & .cbi-dropdown:not(.btn):not(.cbi-button) {
-      @apply min-w-fit;
+      min-width: fit-content;
     }
 
     &.cbi-value-field {
-      /* Mobile cards (bootstrap-style): value fields stack one per row —
-         the row title and long match-rule cells get the full width — while
-         display-only widgets below pair up two per row. */
-      @apply wrap-anywhere md:max-w-prose max-md:mb-1 max-md:basis-full max-md:self-start max-md:text-left;
+      overflow-wrap: anywhere;
+
+      @media (--md) {
+        max-width: 65ch;
+      }
+
+      @media (--max-md) {
+        flex-basis: 100%;
+        align-self: flex-start;
+        margin-bottom: var(--_au-s1);
+        text-align: left;
+      }
 
       &[data-widget="CBI.DummyValue"],
       &[data-widget="CBI.Button"],
@@ -203,47 +419,65 @@ table.table,
       &[data-widget="dvalue"],
       &[data-widget="button"],
       &[data-widget="fvalue"] {
-        @apply max-md:basis-1/2;
+        @media (--max-md) {
+          flex-basis: 50%;
+        }
       }
     }
 
     &.cbi-section-actions {
-      @apply max-md:flex-[0_0_100%];
+      @media (--max-md) {
+        flex: 0 0 100%;
 
-      & > div {
-        @apply max-md:w-full;
+        & > div {
+          width: 100%;
 
-        & > .cbi-button {
-          @apply max-md:flex-1;
+          & > .cbi-button {
+            flex: 1;
+          }
         }
       }
     }
 
     & > .cbi-button {
-      @apply max-md:w-full;
+      @media (--max-md) {
+        width: 100%;
+      }
     }
 
     &[width="100%"] {
-      @apply w-full max-md:flex-[0_0_100%];
+      width: 100%;
+
+      @media (--max-md) {
+        flex: 0 0 100%;
+      }
     }
 
     &[width="33%"] {
-      @apply w-1/3 max-md:flex-[0_0_33.333%];
+      width: 33.333333%;
+
+      @media (--max-md) {
+        flex: 0 0 33.333%;
+      }
     }
 
     [data-page="admin-network-network"] & {
       &[data-name="_ifacebox"],
       &[data-name="_ifacestat"] {
-        @apply max-md:basis-[100%];
+        @media (--max-md) {
+          flex-basis: 100%;
+        }
       }
     }
   }
 }
 
-.cbi-section-table {
-  .cbi-section-table-titles {
-    .cbi-section-table-cell {
-      @apply !w-auto;
-    }
+.cbi-section-table .cbi-section-table-titles .cbi-section-table-cell {
+  width: auto !important;
+}
+
+@media (--max-md) {
+  [data-name="bridge-vlan"] > div {
+    overflow: visible !important;
   }
 }

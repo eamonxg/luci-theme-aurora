@@ -4,14 +4,48 @@ input[type="submit"],
 input[type="reset"],
 .btn,
 .cbi-button {
-  /* transform stays in this list for the .cbi-button active:scale-95
-     variant in _form.css, which relies on this base transition. */
-  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-medium antialiased transition-[background-color,border-color,transform] duration-150 max-md:text-base max-md:font-medium;
-  &[disabled] {
-    @apply cursor-not-allowed opacity-(--app-opacity-disabled);
+  display: inline-flex;
+  gap: var(--_au-s15);
+  align-items: center;
+  justify-content: center;
+  padding: var(--_au-s15) var(--_au-s3);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  cursor: pointer;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: var(--radius-xl);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 150ms var(--_au-ease-io),
+    border-color 150ms var(--_au-ease-io),
+    transform 150ms var(--_au-ease-io),
+    scale 150ms var(--_au-ease-io);
+
+  @media (--max-md) {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
+
+  &[disabled] {
+    cursor: not-allowed;
+    opacity: var(--app-opacity-disabled);
+  }
+
   .td & {
-    @apply inline-flex w-auto flex-none whitespace-nowrap max-md:min-h-9 max-md:text-sm;
+    display: inline-flex;
+    flex: none;
+    width: auto;
+    white-space: nowrap;
+
+    @media (--max-md) {
+      min-height: calc(var(--spacing) * 9);
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+    }
   }
 }
 
@@ -23,11 +57,23 @@ input[type="reset"],
 .cbi-button-link,
 .cbi-button-up,
 .cbi-button-down {
-  @apply border-hairline bg-surface-sunken text-text hover:bg-hover-faint;
+  color: var(--text);
+  background-color: var(--surface-sunken);
+  border-color: var(--hairline);
+
+  &:hover {
+    background-color: var(--hover-faint);
+  }
 }
 
 .drag-handle {
-  @apply border-hairline bg-surface-sunken text-text-muted hover:bg-hover-faint;
+  color: var(--text-muted);
+  background-color: var(--surface-sunken);
+  border-color: var(--hairline);
+
+  &:hover {
+    background-color: var(--hover-faint);
+  }
 }
 
 .btn.primary,
@@ -36,18 +82,36 @@ input[type="reset"],
 .cbi-button-reload,
 .cbi-button-add,
 .cbi-button-edit {
-  @apply border-brand bg-brand hover:bg-brand-hover text-on-brand;
+  color: var(--on-brand);
+  background-color: var(--brand);
+  border-color: var(--brand);
+
+  &:hover {
+    background-color: var(--brand-hover);
+  }
 }
 
 .cbi-button-positive,
 .cbi-button-fieldadd,
 .cbi-button-save {
-  @apply border-transparent bg-brand-subtle text-brand hover:bg-brand-subtle-hover;
+  color: var(--brand);
+  background-color: var(--brand-subtle);
+  border-color: transparent;
+
+  &:hover {
+    background-color: var(--brand-subtle-hover);
+  }
 }
 
 .cbi-button-negative,
 .cbi-section-remove .cbi-button,
 .cbi-button-reset,
 .cbi-button-remove {
-  @apply border-transparent bg-danger-surface text-danger hover:bg-danger-surface-hover;
+  color: var(--danger);
+  background-color: var(--danger-surface);
+  border-color: transparent;
+
+  &:hover {
+    background-color: var(--danger-surface-hover);
+  }
 }

@@ -1,0 +1,20 @@
+{
+  "name": "luci-app-aurora-config-dev",
+  "private": true,
+  "type": "module",
+  "description": "Build and test harness for luci-app-aurora-config.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-js.mjs",
+    "check": "node scripts/build-js.mjs --check",
+    "test": "node scripts/build-js.mjs --check && node --test tests/*.test.mjs",
+    "gen-font-presets": "node scripts/gen-font-presets.mjs"
+  },
+  "devDependencies": {
+    "@eamonxg/luci-theme-devkit": "workspace:*",
+    "@eamonxg/luci-theme-tokens": "workspace:*",
+    "terser": "^5.43.1"
+  }
+}

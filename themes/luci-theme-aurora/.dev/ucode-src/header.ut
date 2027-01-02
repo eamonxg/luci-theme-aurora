@@ -1,0 +1,516 @@
+{#
+ luci-theme-aurora:
+ Copyright 2025 eamonxg <eamonxiong@gmail.com>
+ This theme is derived from luci-theme-bootstrap UT template.
+ luci-theme-bootstrap:
+ Copyright 2008 Steven Barth <steven@midlink.org>
+ Copyright 2012 David Menting <david@nut-bolt.nl>
+ Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+{%
+	import { getuid, getspnam } from 'luci.core';
+	import { cursor } from 'uci';
+	import { lsdir, readfile, stat } from 'fs';
+
+	const boardinfo = prefetched_boardinfo ?? (ubus.call('system', 'board') ?? {});
+	const hostname = striptags(boardinfo.hostname ?? '?');
+	const uci = cursor();
+	const tokens = prefetched_tokens ?? (uci.get_all('aurora', 'theme') || {});
+
+	const page_segs = length(ctx?.request_path) ? ctx.request_path : (ctx?.path || []);
+	const page = join('-', page_segs);
+	// On-demand patches — see "On-Demand Third-Party Patches" in CLAUDE.md.
+	let patch_files = [], patch_scripts = [], patch_all = [];
+	if (!blank_page) {
+		let seg_prefixes = {}, acc = null;
+		for (let seg in page_segs)
+			seg_prefixes[acc = (acc == null ? seg : `${acc}-${seg}`)] = true;
+		for (let f in lsdir(`/www${media}/patches`) ?? []) {
+			if (substr(f, -4) == '.css') {
+				push(patch_all, f);
+				if (exists(seg_prefixes, substr(f, 0, -4)))
+					push(patch_files, substr(f, 0, -4));
+			}
+			else if (substr(f, -3) == '.js') {
+				push(patch_all, f);
+				if (exists(seg_prefixes, substr(f, 0, -3)))
+					push(patch_scripts, substr(f, 0, -3));
+			}
+		}
+		sort(patch_files);
+		sort(patch_scripts);
+		sort(patch_all);
+	}
+	function bg_preload_url(raw) {
+		const m = match(raw ?? '', /^url\([[:space:]]*['"]?([^'")[:space:]]+)['"]?[[:space:]]*\)$/);
+		const u = m ? m[1] : null;
+		if (!u || match(u, /[[:cntrl:]<>]/) || index(u, '..') >= 0 || index(u, '//') >= 0)
+			return null;
+		if (match(u, /^\/luci-static\/[A-Za-z0-9._\/-]+$/))
+			return stat(`/www${u}`)?.type == 'file' ? u : null;
+		if (match(u, /^images\/[A-Za-z0-9._-]+$/))
+			return stat(`/www${media}/${u}`)?.type == 'file' ? `${media}/${u}` : null;
+		return null;
+	}
+
+	function safe_asset_name(v, fallback) {
+		return (type(v) == 'string' && length(v) <= 128 && match(v, /^[A-Za-z0-9._-]+$/) && index(v, '..') < 0 && stat(`/www${media}/images/${v}`)?.type == 'file')
+			? v
+			: fallback;
+	}
+
+	if (tokens.struct_login_bg && !bg_preload_url(tokens.struct_login_bg)) {
+		delete tokens.struct_login_bg;
+		delete tokens.struct_login_bg_lqip;
+		delete tokens.struct_login_bg_alpha;
+		delete tokens.struct_login_bg_blur;
+		delete tokens.struct_login_bg_scrim;
+	}
+	if (tokens.struct_main_bg && !bg_preload_url(tokens.struct_main_bg)) {
+		delete tokens.struct_main_bg;
+		delete tokens.struct_main_bg_lqip;
+		delete tokens.struct_main_bg_alpha;
+		delete tokens.struct_main_bg_blur;
+		delete tokens.struct_main_bg_scrim;
+	}
+
+	function safe_token_val(is_struct, raw) {
+		if (type(raw) != 'string' || !length(raw) || length(raw) > 16384)
+			return null;
+		if (match(raw, /[[:cntrl:]<>{}]/) || index(raw, '\\') >= 0 || index(raw, '/*') >= 0 || index(raw, '*/') >= 0)
+			return null;
+		if (!is_struct)
+			return match(raw, /[;"']/) ? null : raw;
+		if (index(raw, ';') >= 0)
+			return match(raw, /^(url\(['"]?)?data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+['"]?\)?$/) ? raw : null;
+		let sq = 0, dq = 0, paren = 0;
+		for (let i = 0; i < length(raw); i++) {
+			const ch = substr(raw, i, 1);
+			if (ch == "'" && !(dq % 2)) sq++;
+			else if (ch == '"' && !(sq % 2)) dq++;
+			else if (!(sq % 2) && !(dq % 2)) {
+				if (ch == '(') paren++;
+				else if (ch == ')' && --paren < 0) return null;
+			}
+		}
+		return ((sq % 2) || (dq % 2) || paren != 0) ? null : raw;
+	}
+
+	let token_css_light = '', token_css_dark = '';
+	for (let key, val in tokens) {
+		if (index(key, 'light_') == 0) {
+			const sub = substr(key, 6);
+			const safe = match(sub, /^[a-z0-9_]+$/) ? safe_token_val(false, val) : null;
+			if (safe != null)
+				token_css_light += `--${replace(sub, '_', '-')}:${safe};`;
+		}
+		else if (index(key, 'struct_') == 0) {
+			const sub = substr(key, 7);
+			const safe = match(sub, /^[a-z0-9_]+$/) ? safe_token_val(true, val) : null;
+			if (safe != null)
+				token_css_light += `--${replace(sub, '_', '-')}:${safe};`;
+		}
+		else if (index(key, 'dark_') == 0) {
+			const sub = substr(key, 5);
+			const safe = match(sub, /^[a-z0-9_]+$/) ? safe_token_val(false, val) : null;
+			if (safe != null)
+				token_css_dark += `--${replace(sub, '_', '-')}:${safe};`;
+		}
+	}
+
+	if (tokens.nav_type && !(tokens.nav_type in ['sidebar', 'mega-menu', 'dropdown']))
+		tokens.nav_type = 'sidebar';
+	const nav_type = tokens.nav_type || 'sidebar';
+	const toolbar_enabled = tokens.toolbar_enabled ? tokens.toolbar_enabled == '1' : true;
+	const icon_cache_version = (type(tokens.icon_cache_version) == 'string' && match(tokens.icon_cache_version, /^[0-9]+$/))
+		? tokens.icon_cache_version
+		: '0';
+	let font_css = readfile(`/www${media}/fonts/aurora-font.css`);
+	if (font_css && match(font_css, /<\/style/i))
+		font_css = null;
+	const preload_raw = readfile(`/www${media}/fonts/preload.txt`);
+	let font_preload = preload_raw == null ? '' : trim(preload_raw);
+	const font_preload_path = replace(font_preload, /\?[0-9A-Za-z._=-]+$/, '');
+	if (font_preload && (match(font_preload, /[[:cntrl:]"'<>]/) || index(font_preload_path, '/luci-static/aurora/fonts/') != 0 || index(font_preload_path, '..') >= 0 || stat(`/www${font_preload_path}`)?.type != 'file'))
+		font_preload = '';
+	const logo_svg = safe_asset_name(tokens.logo_svg, 'logo.svg');
+	const favicon_png = safe_asset_name(tokens.favicon_png, '');
+	const favicon_ico = safe_asset_name(tokens.favicon_ico, 'favicon.ico');
+	const pwa_apple_touch = safe_asset_name(tokens.pwa_apple_touch, 'apple-touch-icon.png');
+	const pwa_icon_192 = safe_asset_name(tokens.pwa_icon_192, 'app-icon-192x192.png');
+	const pwa_icon_512 = safe_asset_name(tokens.pwa_icon_512, 'app-icon-512x512.png');
+
+	let toolbar_items = [];
+
+	if (!blank_page && toolbar_enabled) {
+		uci.foreach('aurora', 'toolbar_item', (section) => {
+			if (section.enabled == '1') {
+				const icon = safe_asset_name(section.icon, 'overview.svg');
+				const raw_url = trim(section.url ?? '');
+				const safe_url = (length(raw_url) <= 200 && (match(raw_url, /^https?:\/\//) || (substr(raw_url, 0, 1) == '/' && substr(raw_url, 1, 1) != '/')) && !match(raw_url, /[[:cntrl:]]/))
+					? raw_url
+					: '#';
+				push(toolbar_items, {
+					title: section.title || '',
+					url: safe_url,
+					icon
+				});
+			}
+		});
+	}
+
+	http.prepare_content('text/html; charset=UTF-8');
+-%}
+
+<!DOCTYPE html>
+<html lang="{{ dispatcher.lang }}">
+	<head>
+		<meta charset="utf-8">
+		<title>{{ dispatched?.title ? `${striptags(_(dispatched.title))} - ` : '' }}{{ hostname }}</title>
+		{% if (blank_page): %}
+		<script>
+			(function () {
+				const theme = localStorage.getItem('aurora.theme') || 'device';
+				const isDark = theme === 'dark' || (theme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.setAttribute('data-darkmode', isDark);
+				try { sessionStorage.removeItem('aurora.nav'); } catch (e) {}
+			})();
+		</script>
+		{% else %}
+		<script>
+			const setTheme = (theme) => {
+				const current = ['light', 'dark', 'device'].includes(theme) ? theme : 'device';
+				const isDark = current === 'dark' || (current === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				const next = String(isDark);
+				const prev = document.documentElement.getAttribute('data-darkmode');
+				const apply = () => document.documentElement.setAttribute('data-darkmode', next);
+				const navOpen = document.body?.classList.contains('mobile-navigation-open');
+				if (prev !== null && prev !== next && document.startViewTransition && !navOpen &&
+					!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.startViewTransition(window.ViewTransitionTypeSet ? { update: apply, types: ['theme'] } : apply);
+				} else {
+					apply();
+				}
+				localStorage.setItem('aurora.theme', current);
+			};
+
+			const syncSwitchers = () => {
+				const current = localStorage.getItem('aurora.theme') || 'device';
+				document.querySelectorAll('.theme-switcher .theme-option').forEach(opt => {
+					const active = opt.dataset.theme === current;
+					opt.classList.toggle('active', active);
+					opt.querySelector('input[type="radio"]')?.setAttribute('checked', active);
+				});
+			};
+
+			setTheme(localStorage.getItem('aurora.theme'));
+
+			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+				const theme = localStorage.getItem('aurora.theme') || 'device';
+				if (theme === 'device') setTheme('device'), syncSwitchers();
+			});
+
+			document.addEventListener('DOMContentLoaded', () => {
+				syncSwitchers();
+				document.querySelectorAll('.theme-switcher .theme-option').forEach(opt => {
+					opt.addEventListener('click', () => (setTheme(opt.dataset.theme), syncSwitchers()));
+				});
+
+				const toolbarToggle = document.getElementById('toolbar-toggle');
+				const floatingToolbar = document.getElementById('floating-toolbar');
+				if (toolbarToggle && floatingToolbar) {
+					toolbarToggle.addEventListener('click', () => {
+						const collapsed = floatingToolbar.classList.toggle('collapsed');
+						const tip = collapsed ? toolbarToggle.dataset.tipShow : toolbarToggle.dataset.tipHide;
+						toolbarToggle.dataset.tip = tip;
+						toolbarToggle.setAttribute('aria-label', tip);
+						toolbarToggle.setAttribute('aria-expanded', !collapsed);
+						localStorage.setItem('aurora.toolbarCollapsed', collapsed);
+					});
+				}
+			});
+		</script>
+		{% endif %}
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+		<meta name="color-scheme" content="light dark">
+		{% if (blank_page): %}
+		{% const _loginBgUrl = tokens.struct_login_bg ? bg_preload_url(tokens.struct_login_bg) : null; -%}
+		{% if (_loginBgUrl): %}
+		<link rel="preload" as="image" href="{{ entityencode(_loginBgUrl, true) }}">
+		{% endif %}
+		<link rel="stylesheet" href="{{ media }}/login.css">
+		{% else %}
+		{% const _mainBgUrl = tokens.struct_main_bg ? bg_preload_url(tokens.struct_main_bg) : null; -%}
+		{% if (_mainBgUrl): %}
+		<link rel="preload" as="image" href="{{ entityencode(_mainBgUrl, true) }}">
+		{% endif %}
+		<link rel="stylesheet" href="{{ media }}/main.css" data-luci-shell>
+		{% for (let patch in patch_files): %}
+		<link rel="stylesheet" href="{{ media }}/patches/{{ patch }}.css" data-luci-patch="{{ patch }}">
+		{% endfor %}
+		{% for (let patch in patch_scripts): %}
+		<script defer src="{{ media }}/patches/{{ patch }}.js" data-luci-patch="{{ patch }}"></script>
+		{% endfor %}
+		{% endif %}
+		{% if (font_preload): %}
+		<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ entityencode(font_preload, true) }}">
+		{% endif %}
+		{% if (font_css): %}
+		<style data-luci-shell>{{ font_css }}</style>
+		{% endif %}
+		<link rel="icon" href="{{ media }}/images/{{ entityencode(logo_svg, true) }}?v={{ entityencode(icon_cache_version, true) }}" sizes="any" type="image/svg+xml">
+		{% if (favicon_png): %}
+		<link rel="icon" href="{{ media }}/images/{{ entityencode(favicon_png, true) }}?v={{ entityencode(icon_cache_version, true) }}" type="image/png">
+		{% endif %}
+		<link rel="icon" href="{{ media }}/images/{{ entityencode(favicon_ico, true) }}" sizes="32x32">
+		<link rel="apple-touch-icon" href="{{ media }}/images/{{ entityencode(pwa_apple_touch, true) }}?v={{ entityencode(icon_cache_version, true) }}">
+		{% if (tokens.pwa_icon_192): %}
+		<link rel="icon" href="{{ media }}/images/{{ entityencode(pwa_icon_192, true) }}?v={{ entityencode(icon_cache_version, true) }}" sizes="192x192">
+		{% endif %}
+		{% if (tokens.pwa_icon_512): %}
+		<link rel="icon" href="{{ media }}/images/{{ entityencode(pwa_icon_512, true) }}?v={{ entityencode(icon_cache_version, true) }}" sizes="512x512">
+		{% endif %}
+		<link rel="manifest" href="{{ media }}/images/app.webmanifest">
+		<meta name="application-name" content="LuCI Aurora">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="apple-mobile-web-app-title" content="{{ entityencode(striptags(boardinfo.hostname ?? 'Aurora'), true) }}">
+		<meta name="mobile-web-app-capable" content="yes">
+		{% if (dispatched?.css): %}
+		<link rel="stylesheet" href="{{ resource }}/{{ entityencode(dispatched.css, true) }}" data-luci-node-css="{{ entityencode(dispatched.css, true) }}">
+		{% endif %}
+		{% if (css && !match(css, /<\/style/i)): %}
+		<style title="text/css">{{ css }}</style>
+		{% endif %}
+		{% if (token_css_light || token_css_dark): %}
+		<style data-luci-shell>
+			:root { {{ token_css_light }} }
+			[data-darkmode="true"] { {{ token_css_dark }} }
+		</style>
+		{% endif %}
+		{% if (!blank_page): %}
+		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
+		{% endif %}
+		<script src="{{ resource }}/cbi.js"></script>
+	</head>
+
+	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(page, true) }}" data-nav-type="{{ nav_type }}" data-asset-version="{# PKG_VERSION #}"{% if (!blank_page): %} data-nav-stamp="{{ entityencode(join(':', [nav_type, dispatcher.lang, ctx?.authuser ?? '', ctx?.authsession ?? '']), true) }}:{# PKG_VERSION #}"{% endif %}{% if (length(patch_all)): %} data-patches="{{ entityencode(join(' ', patch_all), true) }}"{% endif %}{% if (blank_page ? tokens.struct_login_bg : tokens.struct_main_bg): %} data-bg{% endif %}>
+		{% if (!blank_page): %}
+		{% if (nav_type == 'sidebar'): %}
+		<script>
+			if (localStorage.getItem('aurora.sidebarCollapsed') === 'true') {
+				document.body.classList.add('sidebar-collapsed');
+			}
+		</script>
+		{% endif %}
+		{% if (tokens.struct_main_bg): %}
+		<div class="page-bg" aria-hidden="true"></div>
+		<script>
+			(function () {
+				var bg = document.querySelector('.page-bg');
+				if (!bg) return;
+				var val = getComputedStyle(bg).getPropertyValue('--page-bg').trim();
+				var m = val.match(/url\(["']?(.+?)["']?\)/);
+				if (!m) return;
+				var img = new Image();
+				img.onload = function () { bg.classList.add('full-loaded'); };
+				img.src = m[1];
+			}());
+		</script>
+		{% endif %}
+		<header>
+			<div class="header-content">
+				<div class="navigation-controls">
+					<button class="navigation-toggle" id="navigation-toggle" type="button" title="{{ _('Navigation') }}" aria-label="{{ _('Navigation') }}" aria-controls="mobile-menu-overlay" aria-expanded="false">
+						<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<line class="navigation-toggle-line navigation-toggle-line-top" x1="2.5" y1="5" x2="17.5" y2="5"/>
+							<line class="navigation-toggle-line navigation-toggle-line-middle" x1="2.5" y1="10" x2="17.5" y2="10"/>
+							<line class="navigation-toggle-line navigation-toggle-line-bottom" x1="2.5" y1="15" x2="17.5" y2="15"/>
+						</svg>
+					</button>
+				</div>
+				<a class="brand" href="/">{{ hostname }}</a>
+				<ul class="nav" id="topmenu" style="display:none"></ul>
+				{% if (nav_type == 'sidebar'): %}
+				<ol class="header-crumb" id="header-crumb"></ol>
+				{% endif %}
+				<button class="cmdk-trigger" id="cmdk-trigger" type="button" aria-label="{{ _('Navigation') }}"></button>
+				<div id="indicators" class="pull-right"></div>
+			</div>
+
+		{% if (nav_type == 'mega-menu'): %}
+			{%
+				const board_model = boardinfo.model ?? boardinfo.system ?? boardinfo.board_name;
+				const board_firmware = boardinfo.release?.description ??
+					trim(`${boardinfo.release?.distribution ?? ''} ${boardinfo.release?.version ?? ''}`);
+			-%}
+			<div class="desktop-menu-container">
+				<div class="desktop-menu-sheet"><div class="desktop-menu-canvas"></div></div>
+				<div class="desktop-menu-board" aria-hidden="true"><span class="board-label">{{ _('Device') }}</span>
+					<span class="board-line board-line-host" title="{{ entityencode(hostname, true) }}"><span class="board-text">{{ hostname }}</span></span>
+					{% if (board_model): %}
+					<span class="board-line board-line-model" title="{{ entityencode(striptags(board_model), true) }}"><span class="board-text">{{ striptags(board_model) }}</span></span>
+					{% endif %}
+					{% if (board_firmware): %}
+					<span class="board-line board-line-firmware" title="{{ entityencode(striptags(board_firmware), true) }}"><span class="board-text">{{ striptags(board_firmware) }}</span></span>
+					{% endif %}
+					{% if (boardinfo.kernel): %}
+					<span class="board-line board-line-kernel" title="{{ entityencode(striptags(boardinfo.kernel), true) }}"><span class="board-text">{{ striptags(boardinfo.kernel) }}</span></span>
+					{% endif %}
+				</div>
+			</div>
+		</header>
+
+		<div class="desktop-menu-overlay"></div>
+		{% else %}
+		</header>
+		{% endif %}
+
+		{% if (nav_type == 'sidebar'): %}
+		<aside class="sidebar-panel" id="sidebar-panel" aria-label="{{ _('Navigation') }}">
+			<nav class="sidebar-panel-inner">
+				<div class="sidebar-head">
+					<img class="sidebar-logo" src="{{ media }}/images/{{ entityencode(logo_svg, true) }}?v={{ entityencode(icon_cache_version, true) }}" alt="" aria-hidden="true">
+					<a class="sidebar-brand" href="/">{{ hostname }}</a>
+				</div>
+				<ul class="sidebar-list" id="sidebar-list" data-active-path="{{ entityencode(join('/', slice(ctx?.path ?? [], 1, 3)), true) }}"></ul>
+				<div class="sidebar-footer" id="sidebar-footer"></div>
+			</nav>
+		</aside>
+		{% endif %}
+		<script>
+			{% if (nav_type == 'sidebar'): %}
+			function auroraCrumb() {
+				const list = document.getElementById('sidebar-list');
+				const group = list.querySelector('.is-active-group')?.querySelector('.nav-category-label')?.textContent;
+				const page = list.querySelector('.is-active-page')?.textContent;
+				const titles = [group, page !== group && page].filter(Boolean);
+				const li = (className, textContent) => Object.assign(document.createElement('li'), { className, textContent });
+				document.getElementById('header-crumb').replaceChildren(...titles.flatMap((title, i) =>
+					i ? [li('crumb-sep', '/'), li('current', title)] : [li(titles[1] ? '' : 'current', title)]));
+			}
+			{% endif %}
+			(() => {
+				try {
+					const body = document.body, cache = JSON.parse(sessionStorage.getItem('aurora.nav'));
+					const luci = Object.values(JSON.parse(sessionStorage.getItem('luci-session-store')) ?? {})[0];
+					if (!luci?.menu || cache?.[0] !== body.dataset.navStamp) return;
+					for (const id in cache[1]) {
+						const el = document.getElementById(id);
+						el.innerHTML = cache[1][id];
+						el.style.display = '';
+						el.dataset.restored = '';
+						el.inert = true;
+					}
+					{% if (nav_type == 'sidebar'): %}
+					const list = document.getElementById('sidebar-list'), [group, page] = list.dataset.activePath.split('/');
+					for (const row of list.querySelectorAll('[data-section]')) {
+						const on = row.dataset.section === group, item = row.parentNode;
+						if (row.tagName === 'A') {
+							row.classList.toggle('is-active-page', on);
+							continue;
+						}
+						item.classList.toggle('is-active-group', on);
+						item.classList.toggle('is-expanded', on);
+					}
+					for (const link of list.querySelectorAll('.navigation-sublink'))
+						link.classList.toggle('is-active-page', !!page && link.pathname.endsWith(`/${group}/${page}`));
+					auroraCrumb();
+					{% endif %}
+				} catch (e) {}
+			})();
+		</script>
+
+		<div class="mobile-menu-overlay" id="mobile-menu-overlay">
+			<nav class="mobile-nav" aria-label="{{ _('Navigation') }}">
+				<div class="mobile-nav-body">
+					<div class="mobile-nav-label">{{ _('Navigation') }}</div>
+					<ul class="mobile-nav-list" id="mobile-nav-list"></ul>
+				</div>
+				<div class="mobile-nav-footer">
+					<div class="mobile-nav-footer-action" id="mobile-nav-footer-action"></div>
+					<div class="theme-switcher mobile">
+						<label class="theme-option active" data-theme="device">
+							<input type="radio" name="mobile-theme" value="device" checked>
+							<span class="theme-icon" aria-hidden="true"></span>
+						</label>
+						<label class="theme-option" data-theme="light">
+							<input type="radio" name="mobile-theme" value="light">
+							<span class="theme-icon" aria-hidden="true"></span>
+						</label>
+						<label class="theme-option" data-theme="dark">
+							<input type="radio" name="mobile-theme" value="dark">
+							<span class="theme-icon" aria-hidden="true"></span>
+						</label>
+					</div>
+				</div>
+			</nav>
+		</div>
+
+		{% if (toolbar_enabled && length(toolbar_items)): %}
+		<div id="floating-toolbar" class="floating-toolbar">
+			<div class="toolbar-list" style="--fab-n:{{ length(toolbar_items) }}">
+				{% for (let i = 0; i < length(toolbar_items); i++): %}
+					{% let item = toolbar_items[i]; %}
+					<a href="{{ entityencode(item.url, true) }}" class="toolbar-btn" data-tip="{{ entityencode(item.title, true) }}" data-tip-pos="left" aria-label="{{ entityencode(item.title, true) }}" style="--fab-i:{{ i }};--fab-icon:url('{{ entityencode(`${media}/images/${item.icon}?v=${icon_cache_version}`, true) }}')">
+						<span class="icon" aria-hidden="true"></span>
+					</a>
+				{% endfor %}
+			</div>
+			<button class="toolbar-btn toggle" id="toolbar-toggle" aria-expanded="true" data-tip="{{ _('Hide') }}" data-tip-hide="{{ _('Hide') }}" data-tip-show="{{ _('Show') }}" data-tip-pos="left" aria-label="{{ _('Hide') }}">
+				<span class="icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>
+				</span>
+			</button>
+		</div>
+
+		<script>
+			(function() {
+				const toolbar = document.getElementById('floating-toolbar');
+				if (toolbar && localStorage.getItem('aurora.toolbarCollapsed') === 'true') {
+					toolbar.classList.add('collapsed');
+					const toggle = document.getElementById('toolbar-toggle');
+					if (toggle) {
+						toggle.dataset.tip = toggle.dataset.tipShow;
+						toggle.setAttribute('aria-label', toggle.dataset.tipShow);
+						toggle.setAttribute('aria-expanded', 'false');
+					}
+				}
+			})();
+		</script>
+		{% endif %}
+
+		<div id="maincontent" tabindex="-1">
+			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}
+				<div class="alert-message warning">
+					<h4>{{ _('No password set!') }}</h4>
+					<p>{{ _('There is no password set on this router. Please configure a root password to protect the web interface.') }}</p>
+					{% if (dispatcher.lookup("admin/system/admin")): %}
+					  <div class="right"><a class="btn" href="{{ dispatcher.build_url("admin/system/admin") }}">{{ _('Go to password configuration...') }}</a></div>
+					{% endif %}
+				</div>
+			{% endif %}
+
+			{% if (boardinfo.rootfs_type == "initramfs"): %}
+				<div class="alert-message warning">
+					<h4>{{ _('System running in recovery (initramfs) mode.') }}</h4>
+					<p>{{ _('No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade') }}</p>
+					{% if (dispatcher.lookup("admin/system/flash")): %}
+					  <div class="right"><a class="btn" href="{{ dispatcher.build_url("admin/system/flash") }}">{{ _('Go to firmware upgrade...') }}</a></div>
+					{% endif %}
+				</div>
+			{% endif %}
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>{{ _('JavaScript required!') }}</h4>
+					<p>{{ _('You must enable JavaScript in your browser or LuCI will not work properly.') }}</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style="display:none"></div>
+		{% endif %}

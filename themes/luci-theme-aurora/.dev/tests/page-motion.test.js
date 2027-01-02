@@ -8,7 +8,10 @@ const css = readFileSync(resolve(root, "htdocs/luci-static/aurora/main.css"), "u
 const header = readFileSync(resolve(root, "ucode/template/themes/aurora/header.ut"), "utf8");
 
 test("only the typed theme toggle captures the page in a view transition", () => {
-  assert.match(header, /ViewTransitionTypeSet \? \{ update: apply, types: \['theme'\] \} : apply/);
+  assert.match(
+    header,
+    /ViewTransitionTypeSet\s*\?\s*\{\s*update:\s*\w+,\s*types:\s*\[["']theme["']\]\s*\}\s*:\s*\w+/,
+  );
   // Standalone rule: merged into a selector list, an engine without
   // :active-view-transition-type() would drop its neighbours too.
   assert.match(css, /\}:root:not\(:active-view-transition-type\(theme\)\)\{view-transition-name:none\}/);

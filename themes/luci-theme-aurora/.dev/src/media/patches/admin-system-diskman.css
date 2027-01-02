@@ -16,10 +16,10 @@
     flex: 0 0 100%;
     min-width: 0;
     overflow: hidden;
-    border-radius: var(--radius-base);
     /* The segments are inline-blocks sized in percent: any whitespace between
        them adds a word space on top of the 100% they already sum to. */
     font-size: 0;
+    border-radius: var(--radius-base);
   }
 
   /* Each segment is exactly as wide as its share of the disk, but its label does
@@ -28,8 +28,8 @@
   td[colspan] > div[title],
   .tr > div[style*="nowrap"] > div[title] {
     overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 0.75rem;
     line-height: 1.5rem;
-    text-overflow: ellipsis;
   }
 }

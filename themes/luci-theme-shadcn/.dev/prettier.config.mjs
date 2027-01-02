@@ -1,5 +1,3 @@
-import * as tailwindcss from "prettier-plugin-tailwindcss";
-
 /** @type {import("prettier").Config} */
 export default {
   useTabs: false,
@@ -9,5 +7,4 @@ export default {
   trailingComma: "all",
   semi: true,
   arrowParens: "always",
-  plugins: [tailwindcss],
 };

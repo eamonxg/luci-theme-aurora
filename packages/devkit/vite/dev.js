@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { inlineResourceImports } from "../build/js-bundle.js";
 
 const execAsync = promisify(exec);
 const MOCK_BAR_CLIENT = fileURLToPath(
@@ -156,7 +157,9 @@ export function luciDev(config, { sshHost } = {}) {
             : patchAliasSource(stem);
           if (source && existsSync(join(JS_PATCH_SRC_DIR, `${source}.js`))) {
             try {
-              const code = await readFile(join(JS_PATCH_SRC_DIR, `${source}.js`), "utf-8");
+              const patchDir = JS_PATCH_SRC_DIR;
+              const rawCode = await readFile(join(patchDir, `${source}.js`), "utf-8");
+              const code = inlineResourceImports(rawCode, patchDir);
               res.setHeader("Content-Type", "text/javascript");
               res.setHeader("Cache-Control", "no-store");
               res.statusCode = 200;
@@ -177,7 +180,9 @@ export function luciDev(config, { sshHost } = {}) {
         const jsPath = jsRoutes[pathname];
         if (jsPath) {
           try {
-            const code = await readFile(resolve(CURRENT_DIR, jsPath), "utf-8");
+            const fullJsPath = resolve(CURRENT_DIR, jsPath);
+            const rawCode = await readFile(fullJsPath, "utf-8");
+            const code = inlineResourceImports(rawCode, resolve(fullJsPath, ".."));
             res.setHeader("Content-Type", "text/javascript");
             res.setHeader("Cache-Control", "no-store");
             res.statusCode = 200;

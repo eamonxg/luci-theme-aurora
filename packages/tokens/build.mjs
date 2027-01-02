@@ -1,90 +1,102 @@
-// Build every dist/aurora/ artifact from the aurora model. Runs on
-// `npm run build` / prepublishOnly.
+// Build every dist/{aurora,shadcn}/ artifact from the token models.
+// Runs on `pnpm build` / prepublishOnly.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSync } from "esbuild";
-import Color from "colorjs.io";
-import { kebab, block, themeColors } from "./emit.js";
+import { toHex } from "./color-core.js";
+import { kebab, block } from "./emit.js";
 import {
-  DERIVATIONS, DEFAULTS, FIXED, STRUCTURE, THEME_STRUCTURE, PRESETS,
-  resolveTokens, resolveMode,
+  DERIVATIONS as AURORA_DERIVATIONS,
+  DEFAULTS as AURORA_DEFAULTS,
+  FIXED as AURORA_FIXED,
+  STRUCTURE as AURORA_STRUCTURE,
+  DERIVED_STRUCTURE as AURORA_DERIVED_STRUCTURE,
+  PRESETS,
+  resolveTokens as resolveAuroraTokens,
+  resolveMode as resolveAuroraMode,
 } from "./aurora/index.js";
+import {
+  STRUCTURE as SHADCN_STRUCTURE,
+  DERIVED_STRUCTURE as SHADCN_DERIVED_STRUCTURE,
+  resolveMode as resolveShadcnMode,
+  resolveAlphaTokens as resolveShadcnAlphas,
+} from "./shadcn/index.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = resolve(here, "dist/aurora");
-mkdirSync(out, { recursive: true });
+const auroraOut = resolve(here, "dist/aurora");
+const shadcnOut = resolve(here, "dist/shadcn");
+mkdirSync(auroraOut, { recursive: true });
+mkdirSync(shadcnOut, { recursive: true });
+
 const { name, version } = JSON.parse(
   readFileSync(resolve(here, "package.json"), "utf8"),
 );
 
-// ---- tokens.global.js: browser IIFE vendored by luci-app-aurora-config ----
+// ---- dist/aurora/tokens.global.js: self-contained browser IIFE ----
 buildSync({
   entryPoints: [resolve(here, "global.js")],
   bundle: true,
   format: "iife",
   globalName: "AuroraTokens",
   target: "es2020",
-  alias: { "colorjs.io": resolve(here, "shim-color-global.js") },
-  outfile: resolve(out, "tokens.global.js"),
+  outfile: resolve(auroraOut, "tokens.global.js"),
   banner: {
     js: `/**
  * ${name} v${version} -- GENERATED, DO NOT EDIT.
- * Aurora design-token engine (browser global). Built from aurora/spec.js +
- * aurora/defaults.js + operators.js by build.mjs. Depends on the global
- * \`Color\` (utils/color.global.js in luci-app-aurora-config); load that first.
+ * Self-contained Aurora design-token & CSS Color 4 OKLCH engine (browser global).
  */`,
   },
 });
 
-// ---- tokens.css: the aurora theme's complete _tokens.css ----
-const light = resolveMode("light");
-const dark = resolveMode("dark");
+// ---- dist/aurora/tokens.css & public-tokens.json (native CSS, zero @theme) ----
+const auroraLight = resolveAuroraMode("light");
+const auroraDark = resolveAuroraMode("dark");
 
-const STRUCTURE_CSS = Object.entries(STRUCTURE)
-  .map(([k, v]) => `  --${kebab(k)}: ${v};`)
-  .join("\n");
+const formatMap = (map) =>
+  Object.entries(map)
+    .map(([k, v]) => `  --${kebab(k)}: ${v};`)
+    .join("\n");
 
-const THEME = `@theme inline {
-${themeColors(Object.keys(light))}
-
-  --shadow-sm: var(--app-shadow-sm);
-  --shadow-md: var(--app-shadow-md);
-  --shadow-lg: var(--app-shadow-md);
-  --shadow-xl: var(--app-shadow-lg);
-  --shadow-2xl: var(--app-shadow-lg);
-
-${Object.entries(THEME_STRUCTURE)
-  .map(([k, v]) => `  --${k}: ${v};`)
-  .join("\n")}
-}
-`;
-
-const cssHeader = `/**
+const auroraHeader = `/**
  * ${name} v${version}: aurora design tokens -- GENERATED, DO NOT EDIT.
  * Source: aurora/spec.js + aurora/defaults.js + aurora/structure.js.
- * All color values are flat; lightningcss adds legacy fallbacks downstream.
+ * Native CSS custom properties (flat oklch() literals + scale variables).
  * ORDER MATTERS: [data-darkmode="true"] must stay after :root.
  */
 `;
 
 writeFileSync(
-  resolve(out, "tokens.css"),
-  cssHeader +
+  resolve(auroraOut, "tokens.css"),
+  auroraHeader +
     "\n" +
-    block(":root", light, FIXED.light) +
-    STRUCTURE_CSS +
+    block(":root", auroraLight, AURORA_FIXED.light) +
+    formatMap(AURORA_STRUCTURE) +
+    "\n" +
+    formatMap(AURORA_DERIVED_STRUCTURE) +
     "\n}\n\n" +
-    block('[data-darkmode="true"]', dark, FIXED.dark) +
-    "}\n\n" +
-    THEME,
+    block('[data-darkmode="true"]', auroraDark, AURORA_FIXED.dark) +
+    "}\n",
 );
 
-// ---- color-tokens.conf: ordered shell key list for rpcd validation ----
-const INPUTS = Object.keys(DEFAULTS.light);
-const DERIVED_KEYS = Object.keys(DERIVATIONS.light);
+const auroraPublicTokens = [
+  ...new Set([
+    ...Object.keys(auroraLight).map((k) => `--${kebab(k)}`),
+    ...Object.keys(AURORA_FIXED.light).map((k) => `--${kebab(k)}`),
+    ...Object.keys(AURORA_STRUCTURE).map((k) => `--${kebab(k)}`),
+    ...Object.keys(AURORA_DERIVED_STRUCTURE).map((k) => `--${kebab(k)}`),
+  ]),
+];
 writeFileSync(
-  resolve(out, "color-tokens.conf"),
+  resolve(auroraOut, "public-tokens.json"),
+  JSON.stringify(auroraPublicTokens, null, 2) + "\n",
+);
+
+// ---- dist/aurora/color-tokens.conf: ordered shell key list for rpcd ----
+const INPUTS = Object.keys(AURORA_DEFAULTS.light);
+const DERIVED_KEYS = Object.keys(AURORA_DERIVATIONS.light);
+writeFileSync(
+  resolve(auroraOut, "color-tokens.conf"),
   `# GENERATED by ${name} v${version} -- DO NOT EDIT.
 # Ordered color token keys: ${INPUTS.length} editable inputs, then ${DERIVED_KEYS.length} engine-derived
 # tokens. Read at runtime by /usr/libexec/rpcd/luci.aurora for preset and
@@ -93,11 +105,8 @@ ${INPUTS.concat(DERIVED_KEYS).join("\n")}
 `,
 );
 
-// ---- presets.json: preset palettes fully resolved to runtime hex ----
-// Inputs are rounded to hex FIRST, then derived from those rounded inputs, so
-// stored == what the config UI recomputes from hex (see gen-presets history).
-const toRuntimeColor = (v) =>
-  new Color(v).to("srgb").toString({ format: "hex" }).toLowerCase();
+// ---- dist/aurora/presets.json: preset palettes resolved to runtime hex ----
+const toRuntimeColor = (v) => toHex(v).toLowerCase();
 const KEY_ORDER = INPUTS.concat(DERIVED_KEYS);
 const presets = {};
 for (const [presetName, modes] of Object.entries(PRESETS)) {
@@ -105,15 +114,67 @@ for (const [presetName, modes] of Object.entries(PRESETS)) {
   for (const mode of ["light", "dark"]) {
     const hexInputs = {};
     for (const key of INPUTS) hexInputs[key] = toRuntimeColor(modes[mode][key]);
-    const resolved = resolveTokens(mode, hexInputs);
+    const resolved = resolveAuroraTokens(mode, hexInputs);
     presets[presetName][mode] = Object.fromEntries(
       KEY_ORDER.map((k) => [k, toRuntimeColor(resolved[k])]),
     );
   }
 }
 writeFileSync(
-  resolve(out, "presets.json"),
+  resolve(auroraOut, "presets.json"),
   JSON.stringify({ name, version, presets }, null, 2) + "\n",
 );
 
-console.log(`build: dist/aurora/{tokens.global.js,tokens.css,color-tokens.conf,presets.json} (${name} v${version})`);
+// ---- dist/shadcn/tokens.css & public-tokens.json (native CSS, zero @theme) ----
+const shadcnLight = resolveShadcnMode("light");
+const shadcnDark = resolveShadcnMode("dark");
+const shadcnLightA = resolveShadcnAlphas(shadcnLight);
+const shadcnDarkA = resolveShadcnAlphas(shadcnDark);
+
+const shadcnHeader = `/**
+ * ${name} v${version}: shadcn design tokens -- GENERATED, DO NOT EDIT.
+ * Source: shadcn/spec.js + shadcn/defaults.js + shadcn/structure.js.
+ * Native CSS custom properties (flat oklch() literals + scale variables).
+ * ORDER MATTERS: [data-darkmode="true"] must stay after :root.
+ */
+`;
+
+// Filter dark-mode tokens in shadcn that are identical to light-mode :root
+const filterChanged = (darkMap, lightMap) =>
+  Object.fromEntries(
+    Object.entries(darkMap).filter(([k, v]) => lightMap[k] !== v),
+  );
+
+writeFileSync(
+  resolve(shadcnOut, "tokens.css"),
+  shadcnHeader +
+    "\n" +
+    block(":root", shadcnLight, shadcnLightA) +
+    formatMap(SHADCN_STRUCTURE) +
+    "\n" +
+    formatMap(SHADCN_DERIVED_STRUCTURE) +
+    "\n}\n\n" +
+    block(
+      '[data-darkmode="true"]',
+      filterChanged(shadcnDark, shadcnLight),
+      filterChanged(shadcnDarkA, shadcnLightA),
+    ) +
+    "}\n",
+);
+
+const shadcnPublicTokens = [
+  ...new Set([
+    ...Object.keys(shadcnLight).map((k) => `--${kebab(k)}`),
+    ...Object.keys(shadcnLightA).map((k) => `--${kebab(k)}`),
+    ...Object.keys(SHADCN_STRUCTURE).map((k) => `--${kebab(k)}`),
+    ...Object.keys(SHADCN_DERIVED_STRUCTURE).map((k) => `--${kebab(k)}`),
+  ]),
+];
+writeFileSync(
+  resolve(shadcnOut, "public-tokens.json"),
+  JSON.stringify(shadcnPublicTokens, null, 2) + "\n",
+);
+
+console.log(
+  `build: dist/aurora/{tokens.global.js,tokens.css,color-tokens.conf,presets.json,public-tokens.json} + dist/shadcn/{tokens.css,public-tokens.json} (${name} v${version})`,
+);

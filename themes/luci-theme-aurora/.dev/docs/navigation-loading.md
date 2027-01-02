@@ -16,12 +16,9 @@ LuCI session's menu. Logging out or returning to login clears the snapshot.
 
 ## Shared runtime integration
 
-The theme pins `@eamonxg/luci-theme-devkit` to the published npm version
-`0.3.2`. The lockfile records its registry integrity; no local dependency
-patch or sibling checkout is required.
+The theme consumes `@eamonxg/luci-theme-devkit` directly from `packages/devkit` inside this monorepo via `workspace:*` — no external repository or npm publish step is required.
 
-From the theme repository's `.dev/` directory, use the pnpm version pinned
-by `package.json`:
+From the repository root (or `.dev/`):
 
 ```sh
 pnpm install --frozen-lockfile
@@ -29,9 +26,7 @@ pnpm build
 pnpm test
 ```
 
-Shared runtime changes belong in the devkit repository. Publish the updated
-npm package first, then update the theme dependency and lockfile before
-rebuilding production assets.
+Shared runtime changes belong in `packages/devkit/` and take effect immediately across workspace builds.
 
 The bounded dependency prewarmer brings the generated router from 15,771 B
 to 17,806 B raw, or from 5,840 B to 6,618 B with Node gzip defaults. The router budget is now

@@ -1,54 +1,116 @@
 .mobile-menu-overlay {
-  /* The mobile surface is opaque, so filtering pixels behind it has no visual
-     effect and only adds a full-screen paint/compositing cost. */
-  @apply max-md:bg-mega-menu-bg max-md:invisible max-md:fixed max-md:inset-0 max-md:z-60 max-md:opacity-0 md:hidden;
+  @media (--md) {
+    display: none;
+  }
 
-  /* Transitions live on the OPEN state only: opening fades in, closing cuts
-     instantly. Link taps close into a full-page navigation, and any close
-     fade racing the document swap freezes mid-frame as a ghost. */
+  @media (--max-md) {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    visibility: hidden;
+    background-color: var(--mega-menu-bg);
+    opacity: 0;
+  }
+
   &.mobile-menu-open {
-    @apply max-md:visible max-md:opacity-100 max-md:transition-[visibility,opacity] max-md:duration-[250ms];
+    @media (--max-md) {
+      visibility: visible;
+      opacity: 1;
+      transition:
+        visibility 250ms var(--_au-ease-io),
+        opacity 250ms var(--_au-ease-io);
+    }
   }
 
   .mobile-nav {
-    @apply max-md:flex max-md:h-full max-md:w-full max-md:flex-col max-md:pt-14;
+    @media (--max-md) {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding-top: var(--_au-s14);
+    }
 
     & .mobile-nav-body {
-      @apply max-md:flex max-md:min-h-0 max-md:flex-1 max-md:flex-col max-md:px-5 max-md:pt-6;
+      @media (--max-md) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+        padding-inline: var(--_au-s5);
+        padding-top: var(--_au-s6);
+      }
 
       & .mobile-nav-label {
-        @apply max-md:text-text-muted max-md:mb-3 max-md:text-sm max-md:font-medium;
+        @media (--max-md) {
+          margin-bottom: var(--_au-s3);
+          font-size: 0.875rem;
+          font-weight: 500;
+          line-height: calc(1.25 / 0.875);
+          color: var(--text-muted);
+        }
       }
     }
 
     & .mobile-nav-list {
-      @apply max-md:m-0 max-md:flex max-md:min-h-0 max-md:flex-1 max-md:-translate-y-2 max-md:list-none max-md:flex-col max-md:gap-y-4 max-md:overflow-y-auto max-md:overscroll-contain max-md:p-0 max-md:pb-5 max-md:opacity-0;
+      @media (--max-md) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        row-gap: var(--_au-s4);
+        min-height: 0;
+        padding: 0 0 var(--_au-s5);
+        margin: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        list-style: none;
+        opacity: 0;
+        translate: 0 calc(var(--spacing) * -2);
+      }
 
       & .mobile-nav-item {
-        @apply max-md:shrink-0;
+        @media (--max-md) {
+          flex-shrink: 0;
+        }
 
         & .nav-row {
-          /* gap-3 (not 4): tight enough that the leading .nav-icon reads
-             attached to its label; justify-between still pins the group
-             arrow to the right edge. */
-          @apply max-md:min-h-13 max-md:justify-between max-md:gap-3 max-md:rounded-none max-md:bg-transparent max-md:px-0 max-md:py-2.5 max-md:text-2xl max-md:leading-tight max-md:font-medium max-md:tracking-tight;
+          @media (--max-md) {
+            gap: var(--_au-s3);
+            justify-content: space-between;
+            min-height: calc(var(--spacing) * 13);
+            padding: var(--_au-s25) 0;
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+            background-color: transparent;
+            border-radius: 0;
+          }
 
           & .nav-icon {
-            /* Row icons at drawer scale, against the text-2xl labels. */
-            @apply max-md:size-6;
+            @media (--max-md) {
+              width: var(--_au-s6);
+              height: var(--_au-s6);
+            }
           }
         }
 
         & .mobile-nav-submenu {
           & .mobile-nav-submenu-list {
-            /* pl: rows are px-0, so icon (1.5) + gap (0.75) put the label
-               at 2.25rem; sublinks bring px-3, the list supplies the rest. */
-            @apply max-md:m-0 max-md:p-0 max-md:pl-6;
+            @media (--max-md) {
+              padding: 0 0 0 var(--_au-s6);
+              margin: 0;
+            }
           }
 
-          & .mobile-nav-subitem {
-            & .mobile-nav-sublink {
-              @apply max-md:min-h-10 max-md:w-full max-md:items-center max-md:px-3 max-md:py-2 max-md:text-base;
+          & .mobile-nav-subitem .mobile-nav-sublink {
+            @media (--max-md) {
+              align-items: center;
+              width: 100%;
+              min-height: var(--_au-s10);
+              padding: var(--_au-s2) var(--_au-s3);
+              font-size: 1rem;
+              line-height: 1.5;
             }
           }
         }
@@ -56,41 +118,86 @@
     }
 
     & .mobile-nav-footer {
-      @apply max-md:border-hairline max-md:flex max-md:shrink-0 max-md:items-center max-md:justify-between max-md:border-t max-md:px-5 max-md:pt-4 max-md:pb-[max(1rem,env(safe-area-inset-bottom))];
+      @media (--max-md) {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--_au-s4) var(--_au-s5)
+          max(1rem, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--hairline);
+      }
 
       & .mobile-nav-footer-action {
-        @apply max-md:flex max-md:items-center;
+        @media (--max-md) {
+          display: flex;
+          align-items: center;
+        }
       }
 
       & .mobile-nav-logout {
-        @apply max-md:text-text max-md:hover:text-brand max-md:text-sm max-md:font-medium max-md:no-underline max-md:transition-colors max-md:duration-150;
+        @media (--max-md) {
+          font-size: 0.875rem;
+          font-weight: 500;
+          line-height: calc(1.25 / 0.875);
+          color: var(--text);
+          text-decoration: none;
+          transition: var(--_au-tr-c);
+
+          &:hover {
+            color: var(--brand);
+          }
+        }
       }
 
-      & .theme-switcher {
-        & .theme-option {
-          @apply max-md:px-2 max-md:py-1;
+      & .theme-switcher .theme-option {
+        @media (--max-md) {
+          padding: var(--_au-s1) var(--_au-s2);
         }
       }
     }
   }
 
   &.mobile-menu-open .mobile-nav-list {
-    @apply max-md:translate-y-0 max-md:opacity-100 max-md:transition-[translate,opacity] max-md:duration-[250ms] max-md:ease-out;
+    @media (--max-md) {
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        translate 250ms var(--_au-ease-out),
+        opacity 250ms var(--_au-ease-out);
+    }
   }
 }
 
 body.mobile-navigation-open > header {
-  @apply max-md:z-70 max-md:bg-transparent;
+  @media (--max-md) {
+    z-index: 70;
+    background-color: transparent;
+  }
 }
 
 [data-nav-type="mega-menu"] {
-  /* Dim only: a blurred full-screen fade drops frames on weak GPUs. Visibility
-     flips on a delay instead of tweening, so the opacity fade stays composited. */
   & .desktop-menu-overlay {
-    @apply bg-mega-menu-scrim pointer-events-none invisible fixed inset-0 z-60 opacity-0 [transition:opacity_220ms_cubic-bezier(0.4,0,0.6,1),visibility_0s_220ms] max-md:hidden;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: var(--mega-menu-scrim);
+    opacity: 0;
+    transition:
+      opacity 220ms cubic-bezier(0.4, 0, 0.6, 1),
+      visibility 0s 220ms;
+
+    @media (--max-md) {
+      display: none;
+    }
 
     &.active {
-      @apply pointer-events-auto visible opacity-100 [transition-delay:0s];
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transition-delay: 0s;
     }
   }
 }

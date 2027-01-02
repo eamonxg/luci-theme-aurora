@@ -1,0 +1,18 @@
+/**
+ * Shared responsive & user-preference @custom-media tokens for LuCI themes.
+ * Expanded at build time by LightningCSS (drafts.customMedia = true).
+ */
+@custom-media --sm (width >= 40rem);
+@custom-media --max-sm (width < 40rem);
+@custom-media --md (width >= 48rem);
+@custom-media --max-md (width < 48rem);
+@custom-media --lg (width >= 64rem);
+@custom-media --max-lg (width < 64rem);
+@custom-media --xl (width >= 80rem);
+@custom-media --max-xl (width < 80rem);
+@custom-media --dark (prefers-color-scheme: dark);
+@custom-media --hover (hover: hover) and (pointer: fine);
+@custom-media --coarse (pointer: coarse);
+@custom-media --motion-ok (prefers-reduced-motion: no-preference);
+@custom-media --motion-reduce (prefers-reduced-motion: reduce);
+@custom-media --transparency-reduce (prefers-reduced-transparency: reduce);

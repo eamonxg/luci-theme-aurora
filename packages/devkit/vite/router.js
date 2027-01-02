@@ -10,8 +10,8 @@ const RUNTIME = fileURLToPath(new URL("../runtime/", import.meta.url));
 // enabling normal compression and local mangling.
 const TERSER = {
   parse: { bare_returns: true },
-  compress: { directives: false, passes: 2 },
-  mangle: true,
+  compress: { directives: false, passes: 2, toplevel: true },
+  mangle: { toplevel: true },
   format: { comments: false, beautify: false },
 };
 

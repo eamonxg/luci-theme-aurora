@@ -1,24 +1,13 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
-
-/* The patch ships as a plain deferred script, not a module. Evaluate it with
-   an injected `module` to reach its parsing exports; `document` stays
-   undefined so the DOM bootstrap is skipped. */
-const source = await readFile(
-  new URL("../src/resource/patches/admin-status-logs.js", import.meta.url),
-  "utf8",
-);
-const mod = { exports: {} };
-new Function("module", "exports", "document", "window", source)(
-  mod,
-  mod.exports,
-  undefined,
-  undefined,
-);
-const { parseSyslogLine, parseDmesgLine, evaluate, PARSE_GATE } = mod.exports;
+import {
+  evaluate,
+  PARSE_GATE,
+  parseDmesgLine,
+  parseSyslogLine,
+} from "@eamonxg/luci-theme-devkit/runtime/log-parser.js";
 
 test("classic logread format (23.05 syslog, 24.10 syslog-wrapper) parses", () => {
   const r = parseSyslogLine(
