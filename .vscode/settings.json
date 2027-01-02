@@ -1,19 +1,10 @@
 {
-  "editor.formatOnSave": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.organizeImports": "explicit"
-  },
-  "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "prettier.requireConfig": false,
-  "prettier.useEditorConfig": true
+  "cssVariables.lookupFiles": [
+    "packages/tokens/dist/aurora/tokens.css",
+    "packages/tokens/dist/shadcn/tokens.css",
+    "packages/devkit/css/*.css",
+    "themes/*/.dev/src/media/**/*.css"
+  ],
+  "css.lint.unknownAtRules": "ignore",
+  "stylelint.validate": ["css"]
 }

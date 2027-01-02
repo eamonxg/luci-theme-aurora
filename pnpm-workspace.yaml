@@ -1,0 +1,12 @@
+packages:
+  - packages/*
+  - themes/*/.dev
+  - applications/*/.dev
+  - modules/*/.dev
+  - protocols/*/.dev
+  - cloud/*
+
+allowBuilds:
+  esbuild: true
+  sharp: false
+  workerd: true

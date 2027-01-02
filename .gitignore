@@ -1,29 +1,13 @@
-# Node & package manager
-node_modules
-package-lock.json
-yarn.lock
-
-# Env files
-.env
-
-# System Configuration File
+node_modules/
 .DS_Store
-
-# Superpowers AI workflow docs
+packages/tokens/dist/
+**/.env
+!**/.env.example
+.wrangler/
+**/wrangler.jsonc
+!**/wrangler.test.jsonc
+cloud/feed/dist/
+cloud/hub/scripts/seed-device-token.txt
 docs/superpowers/
-.dev/docs/superpowers/
 .superpowers/
-.worktrees/
-
-# On-device perf baselines — record device model and LAN address; keep local
-/.claude/skills/aurora-performance/baselines/
-
-# Agent workflow state and output (see .dev/docs/workflows.md): the
-# /luci-change approval marker, and the local decision records —
-# upstream proposals and change reports — of which only the template ships
-/.claude/.change-approved
-/.dev/decisions/*
-!/.dev/decisions/TEMPLATE.md
-
-# Local page snapshots for the dev /mocks/ route — see .dev/docs/DEVELOPMENT.md
-/.dev/mocks/
+/.agents/skills/aurora-performance/baselines/

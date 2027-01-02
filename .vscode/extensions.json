@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "vunguyentuan.vscode-css-variables",
+    "stylelint.vscode-stylelint",
+    "esbenp.prettier-vscode"
+  ]
+}

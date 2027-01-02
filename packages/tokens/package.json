@@ -1,0 +1,37 @@
+{
+  "name": "@eamonxg/luci-theme-tokens",
+  "version": "2.0.0",
+  "description": "Design-token toolkit for eamonxg's LuCI themes: OKLCH derivation engine (mix/shade/set/alpha/const), CSS emission helpers, the Aurora token model, and prebuilt dist artifacts (tokens.css, browser global, shell conf, resolved presets).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eamonxg/luci-theme-devkit.git",
+    "directory": "packages/tokens"
+  },
+  "exports": {
+    "./engine": "./engine.js",
+    "./aurora": "./aurora/index.js",
+    "./emit": "./emit.js",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "engine.js",
+    "operators.js",
+    "resolve.js",
+    "emit.js",
+    "aurora/",
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "colorjs.io": "^0.6.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

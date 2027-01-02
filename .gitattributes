@@ -1,0 +1,12 @@
+# Generated production assets committed for zero-Node OpenWrt SDK / Buildroot builds.
+# Edit sources under each package's .dev/ directory instead.
+themes/*/htdocs/** linguist-generated=true
+themes/*/ucode/** linguist-generated=true
+applications/*/htdocs/** linguist-generated=true
+applications/*/root/usr/libexec/rpcd/luci.aurora linguist-generated=true
+applications/luci-app-aurora-config/root/usr/share/aurora/color-tokens.conf linguist-generated=true
+applications/luci-app-aurora-config/.dev/src/resource/utils/tokens.global.js linguist-generated=true
+applications/luci-app-aurora-config/.dev/src/resource/aurora/presets.json linguist-generated=true
+packages/tokens/dist/** linguist-generated=true
+cloud/hub/site/admin/sanitize-svg.js linguist-generated=true
+cloud/hub/site/admin/markdown-core.js linguist-generated=true

@@ -1,0 +1,1277 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2737
+msgid "(No icons uploaded)"
+msgstr "(Иконки не загружены)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2570
+msgid "(None)"
+msgstr "(Нет)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2594
+msgid "192×192 icon for the installable web app manifest."
+msgstr "Иконка 192×192 для манифеста устанавливаемого веб-приложения."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2600
+msgid "512×512 icon for the installable web app manifest."
+msgstr "Иконка 512×512 для манифеста устанавливаемого веб-приложения."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:175
+msgid "Accent for errors, destructive controls, and critical states."
+msgstr ""
+"Акцент для ошибок, деструктивных элементов управления и критических "
+"состояний."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:156
+msgid "Accent for informational alerts, labels, and tooltips."
+msgstr "Акцент для информационных оповещений, меток и подсказок."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:137
+msgid "Accent for primary buttons, active navigation, and selected states."
+msgstr "Акцент для основных кнопок, активной навигации и выбранных состояний."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:168
+msgid "Accent for successful operations and healthy status."
+msgstr "Акцент для успешных операций и нормального состояния."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:162
+msgid "Accent for warnings, notices, and validation messages."
+msgstr "Акцент для предупреждений, уведомлений и сообщений валидации."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:361
+msgid "Accents for notifications, validation, and status feedback."
+msgstr "Акценты для уведомлений, валидации и обратной связи о состоянии."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2528
+msgid "Actions"
+msgstr "Действия"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2708
+msgid "Add shortcuts, assign icons, and drag rows to reorder them."
+msgstr ""
+"Добавляйте ярлыки, назначайте иконки и перетаскивайте строки для изменения "
+"их порядка."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1537
+msgid "Amber Sand"
+msgstr "Янтарный песок"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2592
+msgid "App Icon 192×192"
+msgstr "Иконка приложения 192×192"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2598
+msgid "App Icon 512×512"
+msgstr "Иконка приложения 512×512"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2586
+msgid "Apple Touch Icon"
+msgstr "Иконка Apple Touch"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1665
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1671
+msgid "Apply"
+msgstr "Применить"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1614
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1618
+msgid "Apply Preset"
+msgstr "Применить пресет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1655
+msgid "Apply failed: %s"
+msgstr "Ошибка применения: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1623
+msgid ""
+"Apply the '%s' preset now? It is saved immediately and the page reloads. "
+"Presets set the light and dark colors only — layout, typography, branding, "
+"navigation, and toolbar are left unchanged."
+msgstr ""
+"Применить пресет «%s» сейчас?\n"
+"Он будет сразу сохранен, а страница перезагрузится.\n"
+"Пресеты настраивают только светлые и темные цвета — макет, типографика, "
+"брендинг,\n"
+"навигация и панель инструментов остаются без изменений."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1635
+msgid "Applying preset..."
+msgstr "Применение пресета..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1634
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1785
+msgid "Applying..."
+msgstr "Применение..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:38
+msgid ""
+"Are you sure you want to update <strong>%h</strong> to version <strong>%h</"
+"strong>?"
+msgstr ""
+"Вы уверены, что хотите обновить <strong>%h</strong> до версии <strong>%h</"
+"strong>?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2527
+msgid "Asset Filename"
+msgstr "Имя файла ресурса"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2551
+msgid ""
+"Assign uploaded images to icons, favicons, PWA metadata, and the login "
+"background. Saved on Save or Save & Apply."
+msgstr ""
+
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:3
+msgid "Aurora Settings"
+msgstr "Настройки Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1520
+msgid "Aurora Theme Settings"
+msgstr "Настройки темы Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:957
+msgid "Automatic"
+msgstr "Автоматически"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:111
+msgid "Background"
+msgstr "Фон"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:309
+msgid "Background for error alerts and destructive-action messages."
+msgstr "Фон для оповещений об ошибках и сообщений о деструктивных действиях."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:286
+msgid "Background for informational alerts, labels, and tooltips."
+msgstr "Фон для информационных оповещений, меток и подсказок."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:301
+msgid "Background for success alerts and healthy-state labels."
+msgstr ""
+"Фон для оповещений об успешном выполнении и меток нормального состояния."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:294
+msgid "Background for warning alerts, notices, and labels."
+msgstr "Фон для предупреждений, уведомлений и меток."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:121
+msgid "Base surface for panels, cards, forms, tables, and neutral controls."
+msgstr ""
+"Базовая поверхность для панелей, карточек, форм, таблиц и нейтральных "
+"элементов управления."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:135
+msgid "Brand"
+msgstr "Бренд"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2238
+msgid "Brand Asset Library"
+msgstr "Библиотека ресурсов бренда"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:234
+msgid "Brand Hover"
+msgstr "Цвет бренда при наведении"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:369
+msgid "Brand Interaction Details"
+msgstr "Детали взаимодействия с цветом бренда"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:245
+msgid "Brand-tinted surface for active navigation and selected states."
+msgstr ""
+"Поверхность с оттенком бренда для активной навигации и выбранных состояний."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1975
+msgid "Branding & Shortcuts"
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1573
+msgid "Built-in"
+msgstr "Встроенный"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1627
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1776
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1854
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2467
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:48
+msgid "Cancel"
+msgstr "Отмена"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:348
+msgid "Canvas and panel surfaces that frame the interface."
+msgstr "Поверхности холста и панелей, обрамляющие интерфейс."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:388
+msgid "Check for Updates"
+msgstr "Проверить обновления"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:351
+msgid ""
+"Check for and install updates to the Aurora theme and configuration "
+"packages, pulled from their latest GitHub releases."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1750
+msgid "Checking file…"
+msgstr "Проверка файла…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:239
+msgid "Checking for updates..."
+msgstr "Проверка обновлений..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:227
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:264
+msgid "Checking..."
+msgstr "Проверка..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:965
+msgid "Choose a literal color for this token"
+msgstr "Выберите точный цвет для этого токена"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2740
+msgid "Choose an uploaded icon for this shortcut"
+msgstr "Выберите загруженную иконку для этого ярлыка"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:162
+msgid "Close"
+msgstr "Закрыть"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1973
+msgid "Colors"
+msgstr "Цвета"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:373
+msgid "Config"
+msgstr "Конфигурация"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1953
+msgid "Config:"
+msgstr "Конфигурация:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1718
+msgid "Configuration exported successfully."
+msgstr "Конфигурация успешно экспортирована."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1797
+msgid "Configuration imported successfully."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2043
+msgid "Content Max Width"
+msgstr "Макс. ширина контента"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+msgid "Control Fill"
+msgstr "Заливка элементов управления"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2032
+msgid "Corner Radius"
+msgstr "Радиус скругления углов"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:173
+msgid "Danger"
+msgstr "Опасность"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:307
+msgid "Danger Surface"
+msgstr "Поверхность опасности"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:316
+msgid "Danger Surface Hover"
+msgstr "Поверхность опасности при наведении"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1987
+msgid "Dark Mode"
+msgstr "Темный режим"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1534
+msgid "Default"
+msgstr "По умолчанию"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:129
+msgid "Default foreground for headings, body text, icons, and form values."
+msgstr ""
+"Основной цвет переднего плана для заголовков, основного текста, иконок и "
+"значений форм."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2503
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2509
+msgid "Delete"
+msgstr "Удалить"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2460
+msgid ""
+"Delete '%s' from /www/luci-static/aurora/images/? Theme settings that "
+"reference it may need updating."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2455
+msgid "Delete Brand Asset"
+msgstr "Удалить ресурс бренда"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2484
+msgid "Deleted: %s"
+msgstr "Удалено: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2475
+msgid "Deleting…"
+msgstr "Удаление…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1050
+msgid "Derived Color Tokens"
+msgstr "Производные токены цвета"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:371
+msgid ""
+"Derived from the brand color: hover states, subtle fills, focus rings, and "
+"progress meters."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:378
+msgid ""
+"Derived from the canvas, surface, and text colors: muted and subtle text, "
+"borders, overlays, and menu layers."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:385
+msgid "Derived from the status accents: alert, label, and badge backgrounds."
+msgstr "Производные от статусных акцентов: фоны оповещений, меток и значков."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:324
+msgid "Dimming backdrop behind modal dialogs."
+msgstr "Затемняющий фон позади модальных окон."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:67
+msgid "Downloading update files..."
+msgstr "Скачивание файлов обновления..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2336
+msgid "Drop image asset here, or click to browse"
+msgstr "Перетащите изображение сюда или нажмите для выбора"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2013
+msgid "Dropdown"
+msgstr "Выпадающий список"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2717
+msgid "Enabled"
+msgstr "Включено"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2732
+msgid "Enter a LuCI shortcut URL"
+msgstr "Введите URL-адрес ярлыка LuCI"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2726
+msgid "Enter a shortcut label"
+msgstr "Введите название ярлыка"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1879
+msgid "Error: %s"
+msgstr "Ошибка: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1188
+msgid "Expand or collapse this group"
+msgstr "Развернуть или свернуть эту группу"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1731
+msgid "Export"
+msgstr "Экспорт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1678
+msgid "Export Aurora Settings"
+msgstr "Экспорт настроек Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1683
+msgid "Export failed"
+msgstr "Ошибка экспорта"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1725
+msgid "Export failed: %s"
+msgstr "Ошибка экспорта: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:320
+msgid "Failed to check for updates: %s. Check your internet connection."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2492
+msgid "Failed to delete: %s"
+msgstr "Не удалось удалить: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:225
+msgid "Faint Hover"
+msgstr "Слабое наведение"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2576
+msgid "Favicon (ICO / Legacy)"
+msgstr "Favicon (ICO / устаревший)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2565
+msgid "Favicon (PNG)"
+msgstr "Favicon (PNG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:392
+msgid ""
+"Fields accept #hex, rgb(), hsl(), lab(), and oklch(). The picker fills hex; "
+"other formats can be typed."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:206
+msgid "Fill for form controls: inputs, selects, textareas, and checkboxes."
+msgstr "Заливка элементов формы: поля ввода, списки, текстовые области и флажки."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2688
+msgid "Floating shortcut launcher shown along the right edge of the interface."
+msgstr ""
+"Плавающая панель запуска ярлыков, отображаемая у правого края интерфейса."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:261
+msgid "Focus Ring"
+msgstr "Кольцо фокуса"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:263
+msgid "Focus outline for inputs, selects, and keyboard-operated controls."
+msgstr ""
+"Контур фокуса для полей ввода, селектов и элементов управления с клавиатуры."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2146
+msgid "Font CSS file is empty"
+msgstr "CSS-файл шрифта пуст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2142
+msgid "Font CSS file is not available"
+msgstr "CSS-файл шрифта недоступен"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2091
+msgid "Font for code, command output, and the system log viewer."
+msgstr "Шрифт для кода, вывода команд и просмотра системного журнала."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:354
+msgid "Foregrounds, hyperlinks, the brand color, and its contrast text."
+msgstr ""
+"Элементы переднего плана, гиперссылки, цвет бренда и его контрастный текст."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2619
+msgid "Full-screen login page background; use a wide image."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2034
+msgid "Base corner radius applied to buttons, inputs, cards, and surfaces."
+msgstr ""
+"Базовый радиус скругления углов для кнопок, полей ввода, карточек и "
+"поверхностей."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2023
+msgid "Base spacing unit that scales padding and gaps across the interface."
+msgstr ""
+"Базовая единица отступов, масштабирующая padding и gaps по всему интерфейсу."
+
+#: applications/luci-app-aurora-config/root/usr/share/rpcd/acl.d/luci-app-aurora.json:3
+msgid "Grant access to Aurora theme configuration"
+msgstr "Предоставить доступ к конфигурации темы Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:218
+msgid "Hairline"
+msgstr "Тонкая линия"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2588
+msgid "Home Screen icon for iOS and iPadOS."
+msgstr "Иконка домашнего экрана для iOS и iPadOS."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:227
+msgid "Hover fill for menu items, table rows, and neutral controls."
+msgstr ""
+"Заливка при наведении для пунктов меню, строк таблиц и нейтральных элементов."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:317
+msgid "Hover fill for quiet destructive and delete controls."
+msgstr ""
+"Заливка при наведении для скрытых деструктивных элементов и кнопок удаления."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:254
+msgid "Hover fill for subtle primary buttons and selected surfaces."
+msgstr ""
+"Заливка при наведении для невыраженных основных кнопок и выбранных "
+"поверхностей."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:236
+msgid "Hover state for filled primary buttons and high-emphasis controls."
+msgstr ""
+"Состояние наведения для залитых основных кнопок и элементов с высоким "
+"акцентом."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:150
+msgid "Hyperlinks in page content, help text, and status output."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2734
+msgid "Icon"
+msgstr "Иконка"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1816
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1836
+msgid "Import"
+msgstr "Импорт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1758
+msgid "Import Aurora Configuration?"
+msgstr "Импортировать конфигурацию Aurora?"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1738
+msgid "Import Aurora Settings"
+msgstr "Импорт настроек Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1808
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1825
+msgid "Import failed: %s"
+msgstr "Ошибка импорта: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1763
+msgid ""
+"Importing replaces /etc/config/aurora, applies all settings, and reloads the "
+"page. Uploaded images stay on disk."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1784
+msgid "Importing..."
+msgstr "Импорт..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:155
+msgid "Info"
+msgstr "Информация"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:284
+msgid "Info Surface"
+msgstr "Информационная поверхность"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:204
+msgid "Inset layer for inputs, code blocks, table headers, and badges."
+msgstr ""
+"Внутренний слой для полей ввода, блоков кода, заголовков таблиц и значков."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:111
+msgid "Installation Details"
+msgstr "Детали установки"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:395
+msgid "Installed Version"
+msgstr "Установленная версия"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:78
+msgid "Installing update packages..."
+msgstr "Установка пакетов обновлений..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:376
+msgid "Interface Hierarchy"
+msgstr "Иерархия интерфейса"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2060
+msgid ""
+"Sans-serif and monospace typefaces used across the theme. Save or Save & "
+"Apply downloads and caches the selected fonts."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:888
+msgid "Invalid color expression."
+msgstr "Неверное цветовое выражение."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:531
+msgid "Invalid, missing, or cyclic color expression."
+msgstr "Неверное, отсутствующее или циклическое цветовое выражение."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2344
+msgid "JPG · PNG · WebP · AVIF · SVG · GIF"
+msgstr "JPG · PNG · WebP · AVIF · SVG · GIF"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:396
+msgid "Latest Version"
+msgstr "Последняя версия"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1999
+msgid "Layout"
+msgstr "Макет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1974
+msgid "Layout & Typography"
+msgstr "Макет и типографика"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:271
+msgid "Leading color for progress meters."
+msgstr "Основной цвет для индикаторов выполнения."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2578
+msgid "Legacy ICO favicon fallback."
+msgstr "Резервный вариант устаревшего фавикона ICO."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1986
+msgid "Light Mode"
+msgstr "Светлый режим"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:338
+msgid "Light backdrop behind the expanded mega menu."
+msgstr "Светлый полупрозрачный фон позади развернутого мега-меню."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:149
+msgid "Link"
+msgstr "Ссылка"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2617
+msgid "Login Background"
+msgstr "Фон входа"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2556
+msgid "Logo (SVG)"
+msgstr "Логотип (SVG)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:195
+msgid "Low-emphasis text for small labels, placeholders, and disabled hints."
+msgstr ""
+"Текст с низким акцентом для мелких меток, плейсхолдеров и отключенных "
+"подсказок."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2045
+msgid "Maximum width of the centered content area."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:186
+msgid "Medium-emphasis text for helper copy, metadata, and summaries."
+msgstr ""
+"Текст со средним акцентом для вспомогательного текста, метаданных и сводок."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2012
+msgid "Mega Menu"
+msgstr "Мега-меню"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:330
+msgid "Mega Menu Background"
+msgstr "Фон мега-меню"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:337
+msgid "Mega Menu Scrim"
+msgstr "Затеняющий слой мега-меню"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1535
+msgid "Monochrome"
+msgstr "Монохромный"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
+msgid "Monospace Typeface"
+msgstr "Моноширинный шрифт"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:184
+msgid "Muted Text"
+msgstr "Приглушенный текст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2009
+msgid "Navigation Style"
+msgstr "Стиль навигации"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2011
+msgid "Layout pattern for the primary navigation menu."
+msgstr "Шаблон макета для основного меню навигации."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2001
+msgid ""
+"Navigation, spacing, corner radius, and content width. Takes effect after "
+"Save & Apply."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2522
+msgid "No brand assets uploaded yet."
+msgstr "Ресурсы бренда еще не загружены."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1748
+msgid "No file selected or upload failed"
+msgstr "Файл не выбран или ошибка загрузки"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:273
+msgid "No packages found. Please check your installation."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2624
+msgid "None"
+msgstr "Нет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:212
+msgid "Not installed"
+msgstr "Не установлено"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:143
+msgid "On-Brand Text"
+msgstr "Текст на фоне бренда"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:331
+msgid "Opaque surface for the expanded mega menu and its header."
+msgstr "Непрозрачная поверхность для развернутого мега-меню и его заголовка."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:359
+msgid "Operational Status Accents"
+msgstr "Акценты рабочего состояния"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:211
+msgid "Overlay Surface"
+msgstr "Поверхность оверлея"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2567
+msgid "PNG fallback when SVG favicons are unsupported."
+msgstr "Резервный PNG-вариант, когда SVG-фавиконы не поддерживаются."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:394
+msgid "Package Name"
+msgstr "Имя пакета"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:113
+msgid "Page canvas behind the header, navigation, content, and login screen."
+msgstr "Холст страницы позади заголовка, навигации, контента и экрана входа."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2476
+msgid "Please wait…"
+msgstr "Пожалуйста, подождите…"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2199
+msgid "Preparing Typography"
+msgstr "Подготовка типографики"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2196
+msgid "Preparing selected typefaces..."
+msgstr "Подготовка выбранных шрифтов..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1906
+msgid "Preset"
+msgstr "Пресет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1645
+msgid "Preset applied successfully."
+msgstr "Пресет успешно применен."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2526
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2089
+msgid ""
+"Primary font for all interface text — headings, body, menus, forms, and "
+"tables."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:277
+msgid "Progress End"
+msgstr "Конец индикатора выполнения"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:270
+msgid "Progress Start"
+msgstr "Начало индикатора выполнения"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:212
+msgid "Raised layer for dropdowns, modals, and tooltips."
+msgstr "Приподнятый слой для выпадающих списков, модальных окон и подсказок."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:355
+msgid "Releases:"
+msgstr "Релизы:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:140
+msgid "Reload"
+msgstr "Перезагрузить"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1888
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1894
+msgid "Reset"
+msgstr "Сбросить"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1850
+msgid ""
+"Reset /etc/config/aurora to the packaged Default preset — colors, layout, "
+"typography, branding, navigation, and toolbar. Uploaded images stay on disk; "
+"custom selections not in the Default preset are cleared."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1843
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1845
+msgid "Reset All Aurora Settings"
+msgstr "Сбросить все настройки Aurora"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1861
+msgid "Resetting..."
+msgstr "Сброс..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:744
+msgid "Resolved color"
+msgstr "Вычисленный цвет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:754
+msgid "Resolved color cannot be shown by the picker."
+msgstr "Вычисленный цвет не может быть отображен в палитре."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:972
+msgid "Resolved preview color - click to pick"
+msgstr "Вычисленный цвет предпросмотра - нажмите для выбора"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1862
+msgid "Restoring..."
+msgstr "Восстановление..."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2557
+msgid "SVG mark for the browser tab and login page."
+msgstr "SVG-значок для вкладки браузера и страницы входа."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1536
+msgid "Sage Green"
+msgstr "Шалфейный зеленый"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2084
+msgid "Sans-Serif Typeface"
+msgstr "Шрифт без засечек"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:958
+msgid "Saved or preset value"
+msgstr "Сохраненное значение или пресет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:323
+msgid "Scrim"
+msgstr "Затемнение"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:219
+msgid "Separators, dividers, and input or card borders."
+msgstr "Разделители, линии и границы полей ввода или карточек."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1871
+msgid "Settings reset successfully."
+msgstr "Настройки успешно сброшены."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2722
+msgid "Shortcut Label"
+msgstr "Название ярлыка"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2686
+msgid "Shortcut Toolbar"
+msgstr "Панель ярлыков"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2728
+msgid "Shortcut URL"
+msgstr "URL ярлыка"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2696
+msgid "Show Shortcut Toolbar"
+msgstr "Показать панель ярлыков"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2698
+msgid "Show the floating launcher on all pages."
+msgstr "Показывать плавающую панель запуска на всех страницах."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2014
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2549
+msgid "Site Branding"
+msgstr "Брендинг сайта"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1538
+msgid "Sky Blue"
+msgstr "Небесно-голубой"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1036
+msgid "Source Color Tokens"
+msgstr "Исходные токены цвета"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2021
+msgid "Spacing Scale"
+msgstr "Шкала отступов"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:400
+msgid "Status"
+msgstr "Статус"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:383
+msgid "Status Message Surfaces"
+msgstr "Поверхности сообщений о состоянии"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:243
+msgid "Subtle Brand"
+msgstr "Невыраженный цвет бренда"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:252
+msgid "Subtle Brand Hover"
+msgstr "Невыраженный цвет бренда при наведении"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:193
+msgid "Subtle Text"
+msgstr "Тонкий текст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:167
+msgid "Success"
+msgstr "Успех"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:300
+msgid "Success Surface"
+msgstr "Поверхность успеха"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:202
+msgid "Sunken Surface"
+msgstr "Утопленная поверхность"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:119
+msgid "Surface"
+msgstr "Поверхность"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1572
+msgid "System Mono"
+msgstr "Системный моноширинный"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:347
+msgid "System Surfaces"
+msgstr "Системные поверхности"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:127
+msgid "Text"
+msgstr "Текст"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:144
+msgid "Text and icons shown on filled brand backgrounds."
+msgstr "Текст и иконки, отображаемые на залитых фонах бренда."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:352
+msgid "Text, Links & Brand"
+msgstr "Текст, ссылки и бренд"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1038
+msgid ""
+"The 10 source tokens that drive the theme. Changes preview here instantly; "
+"Save or Save & Apply persists them."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:363
+msgid "Theme"
+msgstr "Тема"
+
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:13
+msgid "Theme Settings"
+msgstr "Настройки темы"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:453
+msgid "Theme stylesheet resolver timed out."
+msgstr "Истекло время ожидания обработчика таблицы стилей темы."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1941
+msgid "Theme:"
+msgstr "Тема:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:1052
+msgid ""
+"Tokens computed from the source colors. Leave a field empty to keep its "
+"automatic value; enter a color only to override it. Changes preview here "
+"instantly; Save or Save & Apply persists them."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2707
+msgid "Toolbar Shortcuts"
+msgstr "Ярлыки панели инструментов"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:278
+msgid "Trailing color for progress meters."
+msgstr "Конечный цвет для индикаторов выполнения."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2058
+msgid "Typography"
+msgstr "Типографика"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2220
+msgid "Typography preparation failed:"
+msgstr "Ошибка подготовки типографики:"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:989
+msgid "Unable to convert the selected color."
+msgstr "Не удалось преобразовать выбранный цвет."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:473
+msgid "Unable to create the theme color resolver."
+msgstr "Не удалось создать обработчик цветов темы."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:809
+msgid "Unable to generate the automatic derived value."
+msgstr "Не удалось сгенерировать автоматическое производное значение."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:21
+msgid "Unable to load %s."
+msgstr "Не удалось загрузить %s."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:482
+msgid "Unable to load the Aurora stylesheet."
+msgstr "Не удалось загрузить таблицу стилей Aurora."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:824
+msgid "Unable to resolve color expressions."
+msgstr "Не удалось разрешить цветовые выражения."
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:177
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:192
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:193
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:213
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:217
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:238
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:243
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:244
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:247
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:195
+msgid "Up to date"
+msgstr "Актуально"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:59
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:191
+msgid "Update"
+msgstr "Обновить"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:33
+msgid "Update Package"
+msgstr "Обновить пакет"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:124
+msgid ""
+"Update complete. Reload to apply the changes. If the old version persists, "
+"clear your browser cache or use a private window."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:151
+msgid "Update failed: %s"
+msgstr "Ошибка обновления: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:66
+msgid "Updating Package"
+msgstr "Обновление пакета"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2240
+msgid ""
+"Upload and manage images for icons, favicons, PWA assets, and the login "
+"background. Files are stored in <code>/www/luci-static/aurora/images/</code>."
+msgstr ""
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2399
+msgid "Upload failed"
+msgstr "Ошибка загрузки"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2371
+msgid "Upload failed (HTTP %s)"
+msgstr "Ошибка загрузки (HTTP %s)"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2388
+msgid "Upload failed: %s"
+msgstr "Ошибка загрузки: %s"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/version.js:347
+#: applications/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json:21
+msgid "Version Management"
+msgstr "Управление версиями"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:161
+msgid "Warning"
+msgstr "Предупреждение"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:293
+msgid "Warning Surface"
+msgstr "Поверхность предупреждения"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2724
+msgid "e.g., Network Interfaces"
+msgstr "например, Сетевые интерфейсы"
+
+#: applications/luci-app-aurora-config/htdocs/luci-static/resources/view/aurora/theme.js:2204
+msgid "unknown error"
+msgstr "неизвестная ошибка"
+
+#~ msgid ""
+#~ "Assign uploaded images to icons, favicons, PWA metadata, and the login \n"
+#~ "background.\n"
+#~ "Saved on Save or Save & Apply."
+#~ msgstr ""
+#~ "Назначайте загруженные изображения для иконок, фавиконов, метаданных PWA "
+#~ "и фона\n"
+#~ "страницы входа.\n"
+#~ "Сохраняется при нажатии «Сохранить» или «Сохранить и применить»."
+
+#~ msgid ""
+#~ "Branding \n"
+#~ "& Shortcuts"
+#~ msgstr ""
+#~ "Брендинг\n"
+#~ "и ярлыки"
+
+#~ msgid ""
+#~ "Check for and install updates to the Aurora theme and configuration \n"
+#~ "packages, pulled from their latest GitHub releases."
+#~ msgstr ""
+#~ "Проверка и установка обновлений для темы Aurora и пакетов конфигурации,\n"
+#~ "загружаемых из их последних релизов на GitHub."
+
+#~ msgid ""
+#~ "Configuration imported \n"
+#~ "successfully."
+#~ msgstr ""
+#~ "Конфигурация успешно\n"
+#~ "импортирована."
+
+#~ msgid ""
+#~ "Delete '%s' from /www/luci-static/aurora/images/?\n"
+#~ "Theme settings that \n"
+#~ "reference it may need updating."
+#~ msgstr ""
+#~ "Удалить «%s» из /www/luci-static/aurora/images/?\n"
+#~ "Возможно, потребуется обновить настройки темы,\n"
+#~ "которые ссылаются на этот ресурс."
+
+#~ msgid ""
+#~ "Derived from the brand color: hover states, subtle fills, focus rings, "
+#~ "and \n"
+#~ "progress meters."
+#~ msgstr ""
+#~ "Производные от цвета бренда: состояния наведения, тонкие заливки, кольца "
+#~ "фокуса и\n"
+#~ "индикаторы выполнения."
+
+#~ msgid ""
+#~ "Derived from the canvas, surface, and text colors: muted and subtle "
+#~ "text, \n"
+#~ "borders, overlays, and menu layers."
+#~ msgstr ""
+#~ "Производные от цветов холста, поверхности и текста: приглушенный и тонкий "
+#~ "текст,\n"
+#~ "границы, оверлеи и слои меню."
+
+#~ msgid ""
+#~ "Failed to check for updates: %s.\n"
+#~ "Check your internet connection."
+#~ msgstr ""
+#~ "Не удалось проверить обновления: %s.\n"
+#~ "Проверьте подключение к интернету."
+
+#~ msgid ""
+#~ "Fields accept #hex, rgb(), hsl(), lab(), and oklch().\n"
+#~ "The picker fills hex; \n"
+#~ "other formats can be typed."
+#~ msgstr ""
+#~ "Поля принимают форматы #hex, rgb(), hsl(), lab() и oklch().\n"
+#~ "Палитра заполняет hex; другие форматы можно ввести вручную."
+
+#~ msgid ""
+#~ "Full-screen login page background;\n"
+#~ "use a wide image."
+#~ msgstr ""
+#~ "Полноэкранный фон страницы входа;\n"
+#~ "используйте широкоформатное изображение."
+
+#~ msgid ""
+#~ "Hyperlinks in page content, help \n"
+#~ "text, and status output."
+#~ msgstr ""
+#~ "Гиперссылки в содержимом страницы, тексте справки\n"
+#~ "и выводе состояния."
+
+#~ msgid ""
+#~ "Importing replaces /etc/config/aurora, applies all settings, and reloads "
+#~ "the page.\n"
+#~ "Uploaded images stay on disk."
+#~ msgstr ""
+#~ "Импорт заменяет /etc/config/aurora, применяет все настройки и "
+#~ "перезагружает\n"
+#~ "страницу.\n"
+#~ "Загруженные изображения остаются на диске."
+
+#~ msgid ""
+#~ "Sans-serif and monospace typefaces used across the theme.\n"
+#~ "Save or Save & \n"
+#~ "Apply downloads and caches the selected fonts."
+#~ msgstr ""
+#~ "Шрифты без засечек и моноширинные, используемые в теме.\n"
+#~ "«Сохранить» или «Сохранить и применить» загружает и кэширует выбранные "
+#~ "шрифты."
+
+#~ msgid ""
+#~ "Maximum \n"
+#~ "width of the centered content area."
+#~ msgstr ""
+#~ "Максимальная\n"
+#~ "ширина центрированной области контента."
+
+#~ msgid ""
+#~ "Navigation, spacing, corner radius, and content width.\n"
+#~ "Takes effect after \n"
+#~ "Save & Apply."
+#~ msgstr ""
+#~ "Навигация, отступы, радиус углов и ширина контента.\n"
+#~ "Вступает в силу после нажатия «Сохранить и применить»."
+
+#~ msgid ""
+#~ "No packages found.\n"
+#~ "Please check your installation."
+#~ msgstr ""
+#~ "Пакеты не найдены.\n"
+#~ "Пожалуйста, проверьте вашу установку."
+
+#~ msgid ""
+#~ "Primary font for all interface text — headings, body, menus, forms, and \n"
+#~ "tables."
+#~ msgstr ""
+#~ "Основной шрифт для всего текста интерфейса — заголовков, тела страницы, "
+#~ "меню, форм и\n"
+#~ "таблиц."
+
+#~ msgid ""
+#~ "Reset /etc/config/aurora to the packaged Default preset — colors, "
+#~ "layout, \n"
+#~ "typography, branding, navigation, and toolbar.\n"
+#~ "Uploaded images stay on disk; \n"
+#~ "custom selections not in the Default preset are cleared."
+#~ msgstr ""
+#~ "Сбросить /etc/config/aurora к поставляемому пресету по умолчанию — цвета, "
+#~ "макет,\n"
+#~ "типографика, брендинг, навигация и панель инструментов.\n"
+#~ "Загруженные изображения останутся на диске; кастомные настройки,\n"
+#~ "не входящие в пресет по умолчанию, будут очищены."
+
+#~ msgid ""
+#~ "The 10 source tokens that drive the theme. Changes preview here "
+#~ "instantly;\n"
+#~ "Save or Save & Apply persists them."
+#~ msgstr ""
+#~ "10 исходных токенов, которые управляют темой. Изменения сразу видны в "
+#~ "предпросмотре;\n"
+#~ "«Сохранить» или «Сохранить и применить» зафиксирует их."
+
+#~ msgid ""
+#~ "Tokens computed from the source colors.\n"
+#~ "Leave a field empty to keep its \n"
+#~ "automatic value; enter a color only to override it. Changes preview "
+#~ "here \n"
+#~ "instantly;\n"
+#~ "Save or Save & Apply persists them."
+#~ msgstr ""
+#~ "Токены, вычисляемые на основе исходных цветов.\n"
+#~ "Оставьте поле пустым, чтобы сохранить автоматическое значение;\n"
+#~ "введите цвет только для его переопределения. Изменения сразу видны в "
+#~ "предпросмотре;\n"
+#~ "«Сохранить» или «Сохранить и применить» зафиксирует их."
+
+#~ msgid ""
+#~ "Update \n"
+#~ "complete. Reload to apply the changes. If the old version persists, \n"
+#~ "clear your browser cache or use a private window."
+#~ msgstr ""
+#~ "Обновление\n"
+#~ "завершено. Перезагрузите страницу, чтобы применить изменения. Если старая "
+#~ "версия осталась,\n"
+#~ "очистите кэш браузера или используйте приватное окно."
+
+#~ msgid ""
+#~ "Upload and manage images for icons, favicons, PWA assets, and the login \n"
+#~ "background.\n"
+#~ "Files are stored in <code>/www/luci-static/aurora/images/</code>."
+#~ msgstr ""
+#~ "Загружайте и управляйте изображениями для иконок, фавиконов, ресурсов PWA "
+#~ "и фона\n"
+#~ "страницы входа.\n"
+#~ "Файлы сохраняются в директории <code>/www/luci-static/aurora/images/</"
+#~ "code>."

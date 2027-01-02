@@ -1,0 +1,52 @@
+{
+  "name": "@eamonxg/luci-theme-devkit",
+  "version": "0.3.2",
+  "description": "Shared mechanism for eamonxg's LuCI themes: the theme-neutral same-document router, its page-scoped patch loader, and the Vite plugin that ships them as resources/router-<theme>.js.",
+  "keywords": [
+    "openwrt",
+    "luci",
+    "luci-theme",
+    "vite-plugin",
+    "navigation-api"
+  ],
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eamonxg/luci-theme-devkit.git",
+    "directory": "packages/devkit"
+  },
+  "exports": {
+    "./vite/router": "./vite/router.js",
+    "./runtime/*": "./runtime/*",
+    "./vite/dev": "./vite/dev.js"
+  },
+  "bin": {
+    "luci-theme-setup": "bin/setup.js",
+    "luci-theme-clean": "bin/clean.js"
+  },
+  "files": [
+    "runtime/",
+    "vite/",
+    "client/",
+    "bin/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "terser": ">=5",
+    "vite": ">=6"
+  },
+  "devDependencies": {
+    "terser": "^5.43.1",
+    "vite": "^7.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

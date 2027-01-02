@@ -1,0 +1,22 @@
+{
+  "name": "aurora-workspace",
+  "private": true,
+  "type": "module",
+  "description": "Modern LuCI themes and practical apps for OpenWrt, crafted by Aurora in one monorepo.",
+  "packageManager": "pnpm@12.4.1+sha512.2e81e399d73fe8390dab25e06aa788ab7a5908248d2f5a370f82b481147a6a7a367bf8048f9a6fdb6460f21a66f0542dedb8b94ca2c8723596741920b1656d4c",
+  "scripts": {
+    "build:tokens": "pnpm --filter @eamonxg/luci-theme-tokens build",
+    "build": "pnpm build:tokens && pnpm --filter '!@eamonxg/luci-theme-tokens' -r --if-present build",
+    "test": "pnpm build:tokens && pnpm -r --if-present test",
+    "lint:css": "stylelint 'themes/*/.dev/src/media/**/*.css' 'packages/devkit/css/*.css'",
+    "lint:css:fix": "stylelint --fix 'themes/*/.dev/src/media/**/*.css' 'packages/devkit/css/*.css'",
+    "check": "pnpm --filter luci-app-aurora-config-dev check"
+  },
+  "devDependencies": {
+    "stylelint": "^16.19.1",
+    "stylelint-config-recess-order": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
