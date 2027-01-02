@@ -41,17 +41,32 @@ entries_from_live() {
 }
 
 reuse_unchanged_i18n() {
-  local dir=$1 fmt=$2 pkg_json=$3 q out_files fobj fname pname prev_json prev_sha prev_size cached
+  local dir=$1 fmt=$2 pkg_json=$3 q out_files fobj fname pname prev_json prev_sha prev_size prev_stree cached src_name cur_sdk prev_sdk cur_stree can_reuse
   [ -f "$live" ] || { printf '%s\n' "$pkg_json"; return 0; }
   q=$(live_query_for "$dir" "$fmt")
+  src_name=$(jq -r '.pkg // empty' <<<"$pkg_json")
+  cur_sdk=$(jq -r --arg f "$fmt" '.sdk[$f] // empty' "$plan")
+  prev_sdk=$(jq -r --arg f "$fmt" '.sdk[$f] // empty' "$live" 2>/dev/null || true)
+  cur_stree=$(jq -r --arg p "$src_name" --arg f "$fmt" '
+    ([.packages // [] | .[] | select(.pkg == $p and (.formats == null or (.formats | index($f)) != null))][0].source_tree) // empty
+  ' "$plan")
   out_files='[]'
   while read -r fobj; do
     [ -n "$fobj" ] || continue
     fname=$(jq -r .file <<<"$fobj")
     pname=$(jq -r .name <<<"$fobj")
-    if [[ "$pname" == luci-i18n-* ]]; then
-      prev_json=$(jq -c --arg fn "$fname" "$q[]? | select(.file==\$fn)" "$live" 2>/dev/null | head -n1 || true)
-      if [ -n "$prev_json" ]; then
+    prev_json=$(jq -c --arg fn "$fname" "$q[]? | select(.file==\$fn)" "$live" 2>/dev/null | head -n1 || true)
+    if [ -n "$prev_json" ]; then
+      can_reuse=0
+      if [[ "$pname" == luci-i18n-* ]]; then
+        can_reuse=1
+      elif [ -n "$cur_stree" ] && [ -n "$cur_sdk" ] && [ "$cur_sdk" = "$prev_sdk" ]; then
+        prev_stree=$(jq -r '.source_tree // empty' <<<"$prev_json")
+        if [ "$cur_stree" = "$prev_stree" ]; then
+          can_reuse=1
+        fi
+      fi
+      if [ "$can_reuse" = 1 ]; then
         prev_sha=$(jq -r '.sha256 // empty' <<<"$prev_json")
         prev_size=$(jq -r '.size // empty' <<<"$prev_json")
         cached="$cache/.prev/$dir/$fname"

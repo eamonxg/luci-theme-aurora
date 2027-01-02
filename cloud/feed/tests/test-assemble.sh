@@ -86,3 +86,29 @@ STRICT_VERSION_BUMP=1 scripts/assemble.sh "$tmp/plan-i18n.json" "$tmp/art-i18n" 
 [ "$(cat "$tmp/dist-i18n/snapshots/apk/luci-i18n-foo-de-27.002~abc.apk")" = "PREV_SIGNED_I18N" ] || { echo "unchanged luci-i18n-* must reuse cached signed bytes"; exit 1; }
 [ "$(jq -r '.packages[0].files[]|select(.name=="luci-i18n-foo-de")|.sha256' "$tmp/dist-i18n/snapshots/apk/build-info.json")" = "prev-i18n-sha" ] || { echo "reused luci-i18n-* must preserve live sha256"; exit 1; }
 ! jq -e '.packages[0].files[]|has("_reuse_path")' "$tmp/dist-i18n/snapshots/apk/build-info.json" | grep -q true || { echo "_reuse_path must not leak into build-info.json"; exit 1; }
+
+# Main package rebuilt solely due to langs change (identical source_tree + sdk)
+# reuses its cached signed binary while refreshing build_key; differing source_tree
+# with identical filename MUST still fail under STRICT_VERSION_BUMP=1:
+mkdir -p "$tmp/art-langs/apk-noarch"
+printf 'RESIGNED_MAIN' > "$tmp/art-langs/apk-noarch/luci-app-foo-1.3.1-r1.apk"
+printf 'PREV_SIGNED_MAIN' > "$tmp/cache/.prev/snapshots/apk/luci-app-foo-1.3.1-r1.apk"
+cat > "$tmp/art-langs/apk-noarch/build-info.json" <<'EOS'
+{"sdk":"25.12.5","arch":"x86_64","pkg_type":"apk","packages":[{"pkg":"luci-app-foo","kind":"local","ref":"","declared_arch":"all","files":[{"file":"luci-app-foo-1.3.1-r1.apk","name":"luci-app-foo","version":"1.3.1-r1","arch":"noarch","size":13,"sha256":"resigned-nonce-sha"}]}]}
+EOS
+cat > "$tmp/live-langs.json" <<'EOS'
+{"sdk":{"apk":"25.12.5"},"channels":{"snapshots":{"apk":[{"pkg":"luci-app-foo","source":"luci-app-foo","file":"luci-app-foo-1.3.1-r1.apk","version":"1.3.1-r1","arch":"noarch","size":16,"sha256":"prev-main-sha","source_tree":"st-same","build_key":"bk-old"}],"opkg":[]}},"arches":{}}
+EOS
+cat > "$tmp/plan-langs-same.json" <<'EOS'
+{"sdk":{"apk":"25.12.5"},"packages":[{"pkg":"luci-app-foo","ref":"sha-foo","subpath":"applications/luci-app-foo","source_tree":"st-same","formats":null}],"cells":[{"id":"apk-noarch","fmt":"apk","sdk":"25.12.5","target":"noarch","arch":"x86_64","dir":"snapshots/apk","build":[{"pkg":"luci-app-foo"}],"reuse":[],"build_keys":{"luci-app-foo":"bk-new"}}]}
+EOS
+STRICT_VERSION_BUMP=1 scripts/assemble.sh "$tmp/plan-langs-same.json" "$tmp/art-langs" "$tmp/cache" "$tmp/live-langs.json" "$tmp/dist-langs-same"
+[ "$(cat "$tmp/dist-langs-same/snapshots/apk/luci-app-foo-1.3.1-r1.apk")" = "PREV_SIGNED_MAIN" ] || { echo "identical source_tree main pkg must reuse cached signed bytes"; exit 1; }
+[ "$(jq -r '.packages[0].files[0].sha256' "$tmp/dist-langs-same/snapshots/apk/build-info.json")" = "prev-main-sha" ] || { echo "reused main pkg must preserve live sha256"; exit 1; }
+[ "$(jq -r '.packages[0].files[0].build_key' "$tmp/dist-langs-same/snapshots/apk/build-info.json")" = "bk-new" ] || { echo "reused main pkg must update build_key"; exit 1; }
+
+jq '.packages[0].source_tree = "st-edited"' "$tmp/plan-langs-same.json" > "$tmp/plan-langs-diff.json"
+if STRICT_VERSION_BUMP=1 scripts/assemble.sh "$tmp/plan-langs-diff.json" "$tmp/art-langs" "$tmp/cache" "$tmp/live-langs.json" "$tmp/dist-langs-diff" 2>/dev/null; then
+  echo "edited source_tree without version bump MUST fail under STRICT_VERSION_BUMP=1"
+  exit 1
+fi

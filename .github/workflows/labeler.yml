@@ -3,7 +3,7 @@ name: Auto Label Issues & PRs
 on:
   issues:
     types: [opened, edited]
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -47,8 +47,17 @@ jobs:
                 wanted.add("area: devkit");
               }
             } else if (context.payload.pull_request) {
-              targetNumber = context.payload.pull_request.number;
-              currentLabels = (context.payload.pull_request.labels || []).map((l) =>
+              const pr = context.payload.pull_request;
+              const headRepo = pr.head?.repo?.full_name || "";
+              const baseRepo = pr.base?.repo?.full_name || `${owner}/${repo}`;
+              if (headRepo !== baseRepo) {
+                core.info(
+                  "Skipping automatic label write on external fork pull_request (read-only GITHUB_TOKEN).",
+                );
+                return;
+              }
+              targetNumber = pr.number;
+              currentLabels = (pr.labels || []).map((l) =>
                 typeof l === "string" ? l : l.name,
               );
 
